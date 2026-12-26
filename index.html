@@ -1,0 +1,1215 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}</style>
+<title>hodooa</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap">
+<style>/* الاتجاه: تطبيق هادئ بلون بحري مائل للأخضر، حروف عربية واضحة، بطاقات قليلة وفراغات مريحة */
+:root {
+  --bg: #F2F6F5; --surface: #FFFFFF; --surface2: #E8F0EE; --ink: #10302E; --muted: #577270; --line: #D3E0DD;
+  --accent: #0E7F7B; --accent-ink: #FFFFFF; --accent-soft: #D6EEEB;
+  --warn: #B8501F; --warn-soft: #F8E4DA; --good: #2A8A55; --shadow: 0 1px 2px rgba(16,48,46,.06), 0 6px 18px rgba(16,48,46,.06);
+  --f-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; --f-head: 'Readex Pro', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1514; --surface: #112321; --surface2: #172E2C; --ink: #E4F1EF; --muted: #92B2AE; --line: #23423F;
+    --accent: #3CC4BE; --accent-ink: #052321; --accent-soft: #13403D; --warn: #F08A5D; --warn-soft: #3A2218; --good: #5CCB8B;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1514; --surface: #112321; --surface2: #172E2C; --ink: #E4F1EF; --muted: #92B2AE; --line: #23423F;
+  --accent: #3CC4BE; --accent-ink: #052321; --accent-soft: #13403D; --warn: #F08A5D; --warn-soft: #3A2218; --good: #5CCB8B;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; margin: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.35; }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.05rem; }
+p { margin: 0; } .muted { color: var(--muted); } .small { font-size: .875rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+#app { max-width: 460px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding-block: 12px 96px; }
+.stack { display: flex; flex-direction: column; gap: 16px; } .stack-s { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 12px; } .between { justify-content: space-between; } .wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-head); font-weight: 600; font-size: 1.1rem; min-width: 0; }
+.brand .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--surface2); font-size: .875rem; color: var(--muted); white-space: nowrap; }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.good { background: var(--accent-soft); color: var(--good); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.card.flat { box-shadow: none; }
+.card.lift { box-shadow: var(--shadow); }
+.card.alert { border-color: var(--accent); background: var(--accent-soft); }
+.card.caution { border-color: var(--warn); background: var(--warn-soft); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-weight: 500; text-align: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.warn { background: transparent; color: var(--warn); border-color: var(--warn); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.block { width: 100%; } .btn.s { min-height: 40px; padding: 6px 14px; font-size: .9rem; border-radius: 12px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .opt:focus-visible, .tab:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+label.f { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; color: var(--muted); }
+input[type=text], input[type=number], input[type=time], input[type=tel], input[type=password], select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1rem; }
+input[type=time] { direction: ltr; text-align: right; }
+textarea { min-height: 88px; resize: vertical; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); min-height: 44px; }
+.opt[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.opt:disabled { opacity: .5; }
+.who { text-align: start; display: flex; flex-direction: column; gap: 2px; padding: 16px; width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 16px; }
+.who b { font-family: var(--f-head); font-weight: 600; font-size: 1.05rem; }
+
+.steps { display: flex; gap: 6px; } .steps i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); } .steps i.on { background: var(--accent); }
+.dots { display: flex; gap: 6px; justify-content: center; } .dots i { width: 8px; height: 8px; border-radius: 8px; background: var(--line); } .dots i.on { background: var(--accent); width: 22px; }
+
+.hero { padding-block: 28px 8px; display: flex; flex-direction: column; gap: 12px; }
+.big { font-family: var(--f-head); font-weight: 600; font-size: 2.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.slot { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.slot:last-child { border-bottom: 0; }
+.slot .t { font-family: var(--f-head); font-weight: 600; font-size: 1.15rem; min-width: 64px; font-variant-numeric: tabular-nums; direction: ltr; text-align: right; }
+.slot.done .t, .slot.skipped .t, .slot.forced .t { color: var(--muted); }
+.slot.due .t { color: var(--accent); }
+.slot-actions { display: flex; gap: 6px; }
+
+.nav { position: fixed; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); z-index: 5; }
+.nav .in { max-width: 460px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tab { border: 0; background: none; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .78rem; color: var(--muted); }
+.tab[aria-current=page] { color: var(--accent); font-weight: 600; }
+.seg { display: flex; gap: 4px; background: var(--surface2); padding: 4px; border-radius: 14px; overflow-x: auto; }
+.seg button { flex: 1; white-space: nowrap; border: 0; background: none; padding: 8px 12px; border-radius: 10px; color: var(--muted); font-size: .9rem; }
+.seg button[aria-pressed=true] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+ul.tidy { margin: 0; padding-inline-start: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kv .card { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.badge { padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+.badge.ok { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(5,20,19,.55); display: flex; align-items: flex-end; justify-content: center; padding: 0 max(0px, env(safe-area-inset-left, 0px)) 0 max(0px, env(safe-area-inset-right, 0px)); }
+.sheet { width: 100%; max-width: 460px; background: var(--bg); border-radius: 22px 22px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 92%; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.full { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-left, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.full .in { max-width: 460px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 20px; }
+.breath { width: 190px; height: 190px; margin: 8px auto; border-radius: 50%; background: var(--accent-soft); border: 2px solid var(--accent); display: grid; place-items: center; animation: breathe 10s ease-in-out infinite; }
+.breath span { font-family: var(--f-head); color: var(--accent); }
+@keyframes breathe { 0%, 100% { transform: scale(.72); } 40% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .breath { animation: none; } }
+.toast { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 12px; z-index: 40; max-width: 90%; font-size: .9rem; text-align: center; }
+.pin { letter-spacing: .6em; text-align: center; font-size: 1.6rem; direction: ltr; }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 0; width: 100%; }
+.ic24 { width: 24px; height: 24px; } .ic20 { width: 20px; height: 20px; }
+svg { max-width: 100%; }
+.link { color: var(--accent); text-decoration: underline; background: none; border: 0; padding: 0; }
+
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preset { text-align: start; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); min-height: 72px; }
+.preset b { font-family: var(--f-head); font-weight: 600; font-size: 1.05rem; }
+.preset[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.preset[aria-pressed=true] b { color: var(--accent); }
+details summary { cursor: pointer; font-weight: 500; }
+optgroup { font-style: normal; }
+
+.xo, .mem { display: grid; gap: 10px; margin: 8px auto; width: min(100%, 340px); }
+.xo { grid-template-columns: repeat(3, 1fr); } .mem { grid-template-columns: repeat(4, 1fr); }
+.cell { aspect-ratio: 1; border: 1px solid var(--line, var(--surface2)); background: var(--surface); color: var(--ink); border-radius: 14px; font-size: 2rem; font-family: var(--f-head); cursor: pointer; }
+.cell:disabled { opacity: 1; color: var(--accent); }
+.cell.ok { background: var(--accent-soft); color: var(--accent); }
+.pat { display: grid; gap: 8px; } .pat .btn:disabled { opacity: .9; }
+
+.wheelbox { position: relative; }
+.wheelbox::after { content: ""; position: absolute; inset-inline: 0; top: 144px; height: 72px; border-block: 2px solid var(--accent); border-radius: 12px; pointer-events: none; opacity: .55; }
+.wheel { height: 360px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel .wpad { height: 144px; scroll-snap-align: none; }
+.wheel .slot { height: 72px; box-sizing: border-box; padding: 0 12px; border-bottom: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+
+.btn.dim { opacity: .45; }
+
+.adbar { position: fixed; inset-inline: 0; bottom: var(--navh, 64px); z-index: 4; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: var(--surface2, var(--surface)); border-top: 1px solid var(--line); font-size: .85rem; overflow: hidden; }
+.adbar a { color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adtag { flex: none; font-size: .7rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted, var(--ink)); }</style>
+<div id="app"></div>
+<script>/* محرك الخطة - هدوء. دوال نقية بدون واجهة، قابلة للاختبار. */
+const Engine = (() => {
+  const pad = n => String(n).padStart(2, '0');
+  const toMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+  const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+  const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
+  const diffDays = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
+
+  /* النغمات: cat = melody (نغمات) | nature (طبيعة) | horror (رعب). الصوت الفعلي في الواجهة */
+  const TONES = [
+    { id: 'breeze', cat: 'melody', name: 'نسيم', notes: [[523, .18], [659, .18], [784, .32]] },
+    { id: 'bell', cat: 'melody', name: 'جرس', notes: [[880, .5], [660, .5]] },
+    { id: 'wave', cat: 'melody', name: 'موجة هادية', notes: [[392, .2], [440, .2], [494, .2], [440, .2], [392, .3]] },
+    { id: 'harp', cat: 'melody', name: 'قيثارة', notes: [[262, .12], [330, .12], [392, .12], [523, .3]] },
+    { id: 'drop', cat: 'melody', name: 'قطرة', notes: [[988, .12], [740, .3]] },
+    { id: 'dawn', cat: 'melody', name: 'فجر', notes: [[330, .3], [392, .3], [494, .5]] },
+    { id: 'chime', cat: 'melody', name: 'رنين', notes: [[1047, .15], [1319, .15], [1568, .45]] },
+    { id: 'marimba', cat: 'melody', name: 'ماريمبا', notes: [[523, .1], [659, .1], [523, .1], [784, .3]] },
+    { id: 'alert', cat: 'melody', name: 'تنبيه واضح', notes: [[880, .15], [880, .15], [880, .15], [1175, .4]] },
+    { id: 'lullaby', cat: 'melody', name: 'تهويدة', notes: [[392, .3], [330, .3], [262, .6]] },
+    { id: 'sunrise', cat: 'melody', name: 'شروق', notes: [[262, .15], [330, .15], [392, .15], [523, .15], [659, .45]] },
+    { id: 'march', cat: 'melody', name: 'مارش', notes: [[392, .18], [392, .18], [523, .18], [392, .18], [659, .4]] },
+    { id: 'rain', cat: 'nature', name: 'مطر' },
+    { id: 'waves', cat: 'nature', name: 'موج' },
+    { id: 'waterfall', cat: 'nature', name: 'شلال' },
+    { id: 'birds', cat: 'nature', name: 'طيور' },
+    { id: 'sparrow', cat: 'nature', name: 'عصفور' },
+    { id: 'whales', cat: 'nature', name: 'حيتان' },
+    { id: 'creak', cat: 'horror', name: 'صرير مخيف' },
+    { id: 'heart', cat: 'horror', name: 'نبض مرعب' }
+  ];
+  const TONE_CATS = [['melody', 'نغمات'], ['nature', 'أصوات طبيعية'], ['horror', 'أصوات رعب']];
+
+  const MEL = TONES.filter(t => t.cat === 'melody').slice(0, 8);
+
+  function isRamadan(date) {
+    try {
+      const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric' })
+        .formatToParts(date).find(x => x.type === 'month');
+      return !!p && Number(p.value) === 9;
+    } catch (e) { return false; }
+  }
+  function ramadanOn(plan, key) {
+    if (plan.ramadan === 'on') return true;
+    if (plan.ramadan === 'off') return false;
+    return isRamadan(parseKey(key));
+  }
+
+  /* الأوقات المعتادة للمستخدم (قبل أي تقليل). الوقت = دقائق من منتصف ليل يوم الاستيقاظ */
+  function habitSlots(p) {
+    if (p.habit && p.habit.length) return p.habit.slice().sort((a, b) => a.t - b.t).map((s, i) => ({ id: 'h' + i, t: s.t, diff: s.diff || 1, tone: s.tone || MEL[i % MEL.length].id }));
+    const wake = toMin(p.wake);
+    let sleep = toMin(p.sleep); if (sleep <= wake) sleep += 1440;
+    const first = wake + Math.min(Number(p.firstAfterWakeMin) || 30, 180);
+    const n = Math.max(1, Math.min(60, Number(p.perDay) || 1));
+    let list = [{ t: first, diff: (Number(p.firstAfterWakeMin) || 30) <= 15 ? 3 : 2 }];
+    (p.breaks || []).forEach(b => {
+      let t = toMin(b.time); if (t < wake) t += 1440;
+      for (let i = 0; i < (Number(b.count) || 1); i++) list.push({ t: t + i * 10, diff: 3 });
+    });
+    list = list.slice(0, n).sort((a, b) => a.t - b.t);
+    while (list.length < n) {
+      const pts = list.map(x => x.t).concat([Math.max(sleep, list[list.length - 1].t + 20)]);
+      let best = 0, at = pts[0];
+      for (let i = 0; i < pts.length - 1; i++) { const g = pts[i + 1] - pts[i]; if (g > best) { best = g; at = pts[i] + g / 2; } }
+      list.push({ t: Math.round(at), diff: 1 });
+      list.sort((a, b) => a.t - b.t);
+    }
+    return list.map((s, i) => ({ id: 'h' + i, t: s.t, diff: s.diff, tone: MEL[i % MEL.length].id }));
+  }
+
+  /* حد السجائر اليوم */
+  function allowanceFor(profile, plan, key, state) {
+    const perDay = Number(profile.perDay) || 0;
+    const ram = ramadanOn(plan, key);
+    if (ram && plan.ramadanChoice === 'stop') return 0;
+    if (ram && plan.ramadanChoice === 'keep' && state && state.lastNormalAllow != null) return state.lastNormalAllow;
+    let x;
+    let days = Number(plan.days) || 14;
+    if (plan.mode === 'smart') {
+      const slow = (Number(profile.firstAfterWakeMin) || 30) <= 5 ? 1.25 : 1;
+      days = Math.ceil(days * slow);
+      x = plan.progress || 0;
+    } else {
+      x = Math.max(0, diffDays(plan.startDate, key));
+    }
+    const pace = Number(plan.pace) || 1;
+    return Math.max(0, Math.min(perDay, Math.round(perDay * (1 - Math.pow(Math.min(1, (x + 1) / days), pace)))));
+  }
+
+  function geometry(profile, plan, key) {
+    const ram = ramadanOn(plan, key);
+    const wake = toMin(profile.wake);
+    let sleep = toMin(profile.sleep); if (sleep <= wake) sleep += 1440;
+    if (ram) {
+      const fajr = toMin(plan.fajr || '04:50'), mag = toMin(plan.maghrib || '17:00');
+      return { ram: true, boundary: fajr, winStart: mag, winEnd: fajr + 1440 - 20 };
+    }
+    const first = wake + Math.min(Number(profile.firstAfterWakeMin) || 30, 180);
+    return { ram: false, boundary: wake - 180, winStart: first, winEnd: Math.max(first, sleep - 30) };
+  }
+
+  function evenly(n, a, b) {
+    if (n <= 0) return [];
+    if (n === 1) return [Math.round((a + b) / 2)];
+    const out = []; for (let i = 0; i < n; i++) out.push(Math.round(a + (b - a) * i / (n - 1)));
+    return out;
+  }
+
+  function genSlots(profile, plan, n, geo) {
+    const habit = habitSlots(profile);
+    n = Math.min(n, habit.length);
+    if (n <= 0) return [];
+    const nearestTone = t => habit.reduce((b, h) => Math.abs(h.t - t) < Math.abs(b.t - t) ? h : b, habit[0]).tone;
+    const mk = (t, i, tone) => ({ id: 's' + i, t, tone: tone || nearestTone(t), state: 'pending' });
+    if (geo.ram || plan.mode !== 'smart') {
+      let times;
+      if (!geo.ram && n === 1) {
+        const hardest = habit.reduce((b, h) => h.diff > b.diff ? h : b, habit[0]);
+        times = [hardest.t];
+      } else times = evenly(n, geo.winStart, geo.winEnd);
+      return times.map((t, i) => mk(t, i));
+    }
+    /* الذكية: نحذف الأسهل أولاً ونحافظ على الأصعب */
+    let list = habit.slice();
+    while (list.length > n) {
+      let pick = 0, score = Infinity;
+      list.forEach((s, i) => {
+        const prev = i > 0 ? list[i - 1].t : -Infinity, next = i < list.length - 1 ? list[i + 1].t : Infinity;
+        const gap = Math.min(s.t - prev, next - s.t);
+        const sc = s.diff * 10000 + (isFinite(gap) ? gap : 5000) - i * 0.01;
+        if (sc < score) { score = sc; pick = i; }
+      });
+      list.splice(pick, 1);
+    }
+    return list.map((h, i) => mk(h.t, i, h.tone));
+  }
+
+  function ensureDay(state, key) {
+    if (state.days[key]) return state.days[key];
+    const { profile, plan } = state;
+    const geo = geometry(profile, plan, key);
+    const allow = allowanceFor(profile, plan, key, state);
+    if (!geo.ram) state.lastNormalAllow = allow;
+    const day = { key, allow, boundary: geo.boundary, ram: geo.ram, slots: genSlots(profile, plan, allow, geo), extras: 0, forced: 0, cravings: 0, resisted: 0, comfort: null, finalized: false };
+    state.days[key] = day;
+    return day;
+  }
+
+  function smokedCount(day) {
+    return day.slots.filter(s => s.state === 'done' || s.state === 'forced').length + day.extras;
+  }
+
+  function finalizeDay(state, key) {
+    const day = state.days[key]; if (!day || day.finalized) return;
+    day.slots.forEach(s => { if (s.state === 'pending') s.state = 'skipped'; });
+    day.finalized = true;
+    if (day.missed) return;
+    const compliant = smokedCount(day) <= day.allow;
+    day.compliant = compliant;
+    if (state.plan.mode === 'smart') {
+      const c = day.comfort;
+      if (compliant) state.plan.progress = (state.plan.progress || 0) + ((c != null && c <= 2) ? 0.5 : 1);
+    }
+  }
+
+  /* تحديث الأيام حتى اليوم الحالي (لو التطبيق اتقفل كام يوم) */
+  function dayKeyAt(state, now) {
+    const today = dkey(now), yest = addDays(today, -1);
+    for (const k of [today, yest]) {
+      const geo = geometry(state.profile, state.plan, k);
+      const start = parseKey(k).getTime() + geo.boundary * 60000;
+      if (now.getTime() >= start && now.getTime() < start + 1440 * 60000) return k;
+    }
+    return today;
+  }
+  function sync(state, now) {
+    const cur = dayKeyAt(state, now);
+    const keys = Object.keys(state.days).sort();
+    let last = keys.length ? keys[keys.length - 1] : null;
+    if (last && last < cur) {
+      keys.forEach(k => { if (k < cur) finalizeDay(state, k); });
+      let k = addDays(last, 1);
+      while (k < cur) {
+        const d = ensureDay(state, k); d.missed = true; d.slots.forEach(s => s.state = 'unknown'); finalizeDay(state, k);
+        k = addDays(k, 1);
+      }
+    }
+    ensureDay(state, cur);
+    return cur;
+  }
+
+  function minutesInto(key, now) { return (now.getTime() - parseKey(key).getTime()) / 60000; }
+
+  function markSlot(state, key, id, st, now) {
+    const day = state.days[key]; const s = day.slots.find(x => x.id === id);
+    if (!s || s.state !== 'pending') return;
+    s.state = st; s.at = now.getTime();
+    if (st === 'done') state.lastSmokeAt = now.getTime();
+    if (st === 'skipped') { state.points += 5; day.resisted++; }
+  }
+  /* "شربت غصب عني": تخصم من الأقرب موعد لسه ما اتسجلش، ولو مفيش تعتبر زيادة */
+  function forcedSmoke(state, key, now) {
+    const day = state.days[key]; day.forced++;
+    state.lastSmokeAt = now.getTime();
+    const pend = day.slots.filter(s => s.state === 'pending').sort((a, b) => a.t - b.t)[0];
+    if (pend) { pend.state = 'forced'; pend.at = now.getTime(); return { over: false }; }
+    day.extras++; return { over: true };
+  }
+  function applyPenalty(state, kind) {
+    if (kind === 'points') state.points = Math.max(0, state.points - 15);
+    if (kind === 'delay') {
+      if (state.plan.mode === 'smart') state.plan.progress = Math.max(0, (state.plan.progress || 0) - 1);
+      else state.plan.startDate = addDays(state.plan.startDate, 1);
+    }
+  }
+  function craving(state, key, resisted) {
+    const day = state.days[key]; day.cravings++;
+    if (resisted) { day.resisted++; state.points += 10; }
+  }
+
+  function stats(state, now) {
+    const p = state.profile, perDay = Number(p.perDay) || 0;
+    const per = (Number(p.packPrice) || 0) / Math.max(1, Number(p.packSize) || 20);
+    let avoided = 0;
+    Object.values(state.days).forEach(d => {
+      if (d.missed) return;
+      const pend = d.finalized ? 0 : d.slots.filter(s => s.state === 'pending').length;
+      avoided += Math.max(0, perDay - smokedCount(d) - pend);
+    });
+    const since = state.lastSmokeAt || (state.plan.startedAt || now.getTime());
+    const daysElapsed = Math.max(1, Object.keys(state.days).length);
+    const ratio = Math.max(0, Math.min(1, avoided / (perDay * daysElapsed || 1)));
+    const done = Object.values(state.days).filter(d => d.finalized && d.compliant).length;
+    let streak = 0; const ks = Object.keys(state.days).sort();
+    for (let i = ks.length - 1; i >= 0; i--) { const d = state.days[ks[i]]; if (!d.finalized) continue; if (d.compliant) streak++; else break; }
+    return { avoided, money: avoided * per, sinceMs: now.getTime() - since, ratio, doneDays: done, streak, per };
+  }
+
+  function badges(state, st) {
+    const resisted = Object.values(state.days).reduce((a, d) => a + d.resisted, 0);
+    return [
+      { id: 'first', name: 'أول يوم بالخطة', ok: st.doneDays >= 1 },
+      { id: 'd3', name: '3 أيام متتالية', ok: st.streak >= 3 },
+      { id: 'd7', name: 'أسبوع متتالي', ok: st.streak >= 7 },
+      { id: 'r10', name: 'قاومت 10 مرات', ok: resisted >= 10 },
+      { id: 'a50', name: 'تجنّبت 50 سيجارة', ok: st.avoided >= 50 },
+      { id: 'a200', name: 'تجنّبت 200 سيجارة', ok: st.avoided >= 200 },
+      { id: 'p100', name: '100 نقطة', ok: state.points >= 100 }
+    ];
+  }
+
+  function newState() {
+    return { v: 1, onboarded: false, profile: {}, plan: {}, prefs: { appName: 'hodooa', icon: 'leaf', pin: null, preAlert: 5, sound: true, notif: false, volume: 'loud' }, days: {}, points: 0, lastSmokeAt: null, partner: null, reason: '' };
+  }
+
+  return { TONES, TONE_CATS, toMin, fmt, dkey, parseKey, addDays, diffDays, isRamadan, ramadanOn, habitSlots, allowanceFor, geometry, genSlots, ensureDay, finalizeDay, sync, dayKeyAt, minutesInto, markSlot, forcedSmoke, applyPenalty, craving, stats, badges, smokedCount, newState };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;</script>
+<script>const IQ=[["كمّل المتتالية: 5 ، 16 ، 27 ، 38 ، ؟",["48","49","44","53"],1,1],["كمّل المتتالية: 12 ، 19 ، 26 ، 33 ، ؟",["38","40","43","36"],1,1],["كمّل المتتالية: 27 ، 34 ، 41 ، 48 ، ؟",["50","54","55","57"],2,1],["كمّل المتتالية: 16 ، 20 ، 24 ، 28 ، ؟",["36","26","32","29"],2,1],["كمّل المتتالية: 27 ، 29 ، 31 ، 33 ، ؟",["35","30","37","36"],0,1],["كمّل المتتالية: 23 ، 35 ، 47 ، 59 ، ؟",["77","66","71","68"],2,1],["كمّل المتتالية: 29 ، 39 ، 49 ، 59 ، ؟",["69","68","74","72"],0,1],["كمّل المتتالية: 5 ، 17 ، 29 ، 41 ، ؟",["54","50","58","53"],3,1],["كمّل المتتالية: 5 ، 15 ، 25 ، 35 ، ؟",["45","47","41","39"],0,1],["كمّل المتتالية: 6 ، 9 ، 12 ، 15 ، ؟",["20","14","17","18"],3,1],["كمّل المتتالية: 30 ، 33 ، 36 ، 39 ، ؟",["48","37","42","38"],2,1],["كمّل المتتالية: 15 ، 24 ، 33 ، 42 ، ؟",["57","52","51","49"],2,1],["كمّل المتتالية: 12 ، 16 ، 20 ، 24 ، ؟",["24","33","22","28"],3,1],["كمّل المتتالية: 14 ، 19 ، 24 ، 29 ، ؟",["34","30","37","28"],0,1],["كمّل المتتالية: 25 ، 37 ، 49 ، 61 ، ؟",["79","67","73","75"],2,1],["كمّل المتتالية: 21 ، 31 ، 41 ، 51 ، ؟",["61","55","62","65"],0,1],["كمّل المتتالية: 21 ، 23 ، 25 ، 27 ، ؟",["26","29","27","25"],1,1],["كمّل المتتالية: 24 ، 32 ، 40 ، 48 ، ؟",["51","62","58","56"],3,1],["كمّل المتتالية: 8 ، 18 ، 28 ، 38 ، ؟",["43","48","49","54"],1,1],["كمّل المتتالية: 24 ، 35 ، 46 ، 57 ، ؟",["63","68","66","64"],1,1],["كمّل المتتالية: 28 ، 32 ، 36 ، 40 ، ؟",["38","40","42","44"],3,1],["كمّل المتتالية: 16 ، 19 ، 22 ، 25 ، ؟",["22","31","30","28"],3,1],["كمّل المتتالية: 21 ، 30 ، 39 ، 48 ، ؟",["61","52","57","59"],2,1],["كمّل المتتالية: 22 ، 32 ، 42 ، 52 ، ؟",["57","63","62","59"],2,1],["كمّل المتتالية: 17 ، 26 ، 35 ، 44 ، ؟",["53","49","51","48"],0,1],["كمّل المتتالية: 1 ، 7 ، 13 ، 19 ، ؟",["19","25","26","24"],1,1],["كمّل المتتالية: 23 ، 30 ، 37 ، 44 ، ؟",["51","50","52","47"],0,1],["كمّل المتتالية: 4 ، 7 ، 10 ، 13 ، ؟",["20","11","16","10"],2,1],["كمّل المتتالية: 21 ، 32 ، 43 ، 54 ، ؟",["65","69","61","62"],0,1],["كمّل المتتالية: 2 ، 4 ، 6 ، 8 ، ؟",["8","5","4","10"],3,1],["كمّل المتتالية: 2 ، 6 ، 10 ، 14 ، ؟",["18","15","24","13"],0,1],["كمّل المتتالية: 7 ، 18 ، 29 ، 40 ، ؟",["54","51","53","50"],1,1],["كمّل المتتالية: 1 ، 13 ، 25 ، 37 ، ؟",["46","45","49","44"],2,1],["كمّل المتتالية: 22 ، 26 ، 30 ، 34 ، ؟",["35","44","38","40"],2,1],["كمّل المتتالية: 30 ، 40 ، 50 ، 60 ، ؟",["67","71","70","72"],2,1],["كمّل المتتالية: 24 ، 36 ، 48 ، 60 ، ؟",["78","77","72","76"],2,1],["كمّل المتتالية: 15 ، 17 ، 19 ، 21 ، ؟",["23","19","28","27"],0,1],["كمّل المتتالية: 7 ، 15 ، 23 ، 31 ، ؟",["42","40","39","44"],2,1],["كمّل المتتالية: 15 ، 25 ، 35 ، 45 ، ؟",["59","52","54","55"],3,1],["كمّل المتتالية: 15 ، 23 ، 31 ، 39 ، ؟",["51","47","52","53"],1,1],["كمّل المتتالية: 75 ، 71 ، 67 ، 63 ، ؟",["59","61","55","57"],0,1],["كمّل المتتالية: 76 ، 72 ، 68 ، 64 ، ؟",["64","60","61","55"],1,1],["كمّل المتتالية: 67 ، 63 ، 59 ، 55 ، ؟",["51","48","52","50"],0,1],["كمّل المتتالية: 63 ، 60 ، 57 ، 54 ، ؟",["54","57","51","49"],2,1],["كمّل المتتالية: 62 ، 58 ، 54 ، 50 ، ؟",["49","43","46","52"],2,1],["كمّل المتتالية: 85 ، 82 ، 79 ، 76 ، ؟",["75","78","69","73"],3,1],["كمّل المتتالية: 65 ، 63 ، 61 ، 59 ، ؟",["63","52","59","57"],3,1],["كمّل المتتالية: 66 ، 61 ، 56 ، 51 ، ؟",["46","45","40","42"],0,1],["كمّل المتتالية: 70 ، 61 ، 52 ، 43 ، ؟",["39","34","31","29"],1,1],["كمّل المتتالية: 90 ، 82 ، 74 ، 66 ، ؟",["58","55","63","64"],0,1],["كمّل المتتالية: 46 ، 40 ، 34 ، 28 ، ؟",["20","22","21","25"],1,1],["كمّل المتتالية: 41 ، 35 ، 29 ، 23 ، ؟",["17","22","13","15"],0,1],["كمّل المتتالية: 54 ، 46 ، 38 ، 30 ، ؟",["16","20","27","22"],3,1],["كمّل المتتالية: 87 ، 80 ، 73 ، 66 ، ؟",["55","60","59","56"],2,1],["كمّل المتتالية: 41 ، 32 ، 23 ، 14 ، ؟",["6","2","11","5"],3,1],["كمّل المتتالية: 47 ، 44 ، 41 ، 38 ، ؟",["41","32","36","35"],3,1],["كمّل المتتالية: 64 ، 60 ، 56 ، 52 ، ؟",["54","43","48","42"],2,1],["كمّل المتتالية: 69 ، 64 ، 59 ، 54 ، ؟",["46","51","47","49"],3,1],["كمّل المتتالية: 76 ، 71 ، 66 ، 61 ، ؟",["55","50","56","52"],2,1],["كمّل المتتالية: 81 ، 76 ، 71 ، 66 ، ؟",["66","61","62","58"],1,1],["كمّل المتتالية: 72 ، 69 ، 66 ، 63 ، ؟",["64","54","56","60"],3,1],["كمّل المتتالية: 61 ، 57 ، 53 ، 49 ، ؟",["47","39","45","48"],2,1],["كمّل المتتالية: 87 ، 85 ، 83 ، 81 ، ؟",["78","79","85","76"],1,1],["كمّل المتتالية: 54 ، 45 ، 36 ، 27 ، ؟",["18","13","12","23"],0,1],["كمّل المتتالية: 89 ، 85 ، 81 ، 77 ، ؟",["67","79","76","73"],3,1],["كمّل المتتالية: 61 ، 53 ، 45 ، 37 ، ؟",["27","28","29","34"],2,1],["كمّل المتتالية: 65 ، 60 ، 55 ، 50 ، ؟",["45","43","48","50"],0,1],["كمّل المتتالية: 71 ، 66 ، 61 ، 56 ، ؟",["46","50","56","51"],3,1],["كمّل المتتالية: 46 ، 39 ، 32 ، 25 ، ؟",["17","18","15","21"],1,1],["كمّل المتتالية: 69 ، 63 ، 57 ، 51 ، ؟",["42","45","41","44"],1,1],["كمّل المتتالية: 6 ، 18 ، 54 ، 162 ، ؟",["489","216","486","480"],2,2],["كمّل المتتالية: 5 ، 10 ، 20 ، 40 ، ؟",["81","80","75","160"],1,2],["كمّل المتتالية: 5 ، 20 ، 80 ، 320 ، ؟",["1280","2560","400","1284"],0,2],["كمّل المتتالية: 2 ، 8 ، 32 ، 128 ، ؟",["160","516","1024","512"],3,2],["كمّل المتتالية: 1 ، 4 ، 16 ، 64 ، ؟",["80","512","256","255"],2,2],["كمّل المتتالية: 4 ، 8 ، 16 ، 32 ، ؟",["65","64","128","48"],1,2],["كمّل المتتالية: 6 ، 24 ، 96 ، 384 ، ؟",["1530","1536","3072","1537"],1,2],["كمّل المتتالية: 4 ، 12 ، 36 ، 108 ، ؟",["325","648","144","324"],3,2],["كمّل المتتالية: 3 ، 9 ، 27 ، 81 ، ؟",["244","243","246","486"],1,2],["كمّل المتتالية: 1 ، 2 ، 4 ، 8 ، ؟",["18","17","16","12"],2,2],["كمّل المتتالية: 4 ، 16 ، 64 ، 256 ، ؟",["1020","1024","1028","2048"],1,2],["كمّل المتتالية: 1 ، 3 ، 9 ، 27 ، ؟",["80","36","81","162"],2,2],["كمّل المتتالية: 2 ، 4 ، 8 ، 16 ، ؟",["64","30","24","32"],3,2],["كمّل المتتالية: 5 ، 15 ، 45 ، 135 ، ؟",["810","405","406","400"],1,2],["كمّل المتتالية: 3 ، 12 ، 48 ، 192 ، ؟",["768","772","769","1536"],0,2],["كمّل المتتالية: 2 ، 6 ، 18 ، 54 ، ؟",["163","165","72","162"],3,2],["كمّل المتتالية: 6 ، 12 ، 24 ، 48 ، ؟",["192","96","90","72"],1,2],["كمّل المتتالية: 3 ، 6 ، 12 ، 24 ، ؟",["36","96","48","45"],2,2],["كمّل المتتالية: 6 ، 8 ، 11 ، 15 ، 20 ، ؟",["24","29","26","31"],2,2],["كمّل المتتالية: 8 ، 9 ، 11 ، 14 ، 18 ، ؟",["23","26","22","24"],0,2],["كمّل المتتالية: 7 ، 8 ، 10 ، 13 ، 17 ، ؟",["24","22","21","27"],1,2],["كمّل المتتالية: 3 ، 5 ، 8 ، 12 ، 17 ، ؟",["20","23","26","28"],1,2],["كمّل المتتالية: 4 ، 6 ، 9 ، 13 ، 18 ، ؟",["22","27","24","25"],2,2],["كمّل المتتالية: 7 ، 9 ، 12 ، 16 ، 21 ، ؟",["27","31","26","22"],0,2],["كمّل المتتالية: 9 ، 12 ، 16 ، 21 ، 27 ، ؟",["30","34","36","31"],1,2],["كمّل المتتالية: 5 ، 6 ، 8 ، 11 ، 15 ، ؟",["22","21","19","20"],3,2],["كمّل المتتالية: 6 ، 7 ، 9 ، 12 ، 16 ، ؟",["21","23","22","25"],0,2],["كمّل المتتالية: 2 ، 5 ، 9 ، 14 ، 20 ، ؟",["29","27","26","22"],1,2],["كمّل المتتالية: 8 ، 11 ، 15 ، 20 ، 26 ، ؟",["31","33","29","35"],1,2],["كمّل المتتالية: 2 ، 3 ، 5 ، 8 ، 12 ، ؟",["18","20","16","17"],3,2],["كمّل المتتالية: 8 ، 10 ، 13 ، 17 ، 22 ، ؟",["27","28","26","31"],1,2],["كمّل المتتالية: 1 ، 2 ، 4 ، 7 ، 11 ، ؟",["18","20","16","17"],2,2],["كمّل المتتالية: 10 ، 11 ، 13 ، 16 ، 20 ، ؟",["21","22","25","27"],2,2],["كمّل المتتالية: 10 ، 13 ، 17 ، 22 ، 28 ، ؟",["38","32","36","35"],3,2],["كمّل المتتالية: 6 ، 9 ، 13 ، 18 ، 24 ، ؟",["31","33","30","28"],0,2],["كمّل المتتالية: 3 ، 4 ، 6 ، 9 ، 13 ، ؟",["22","18","17","20"],1,2],["كمّل المتتالية: 5 ، 7 ، 10 ، 14 ، 19 ، ؟",["21","20","25","24"],2,2],["كمّل المتتالية: 3 ، 6 ، 10 ، 15 ، 21 ، ؟",["23","30","33","28"],3,2],["كمّل المتتالية: 10 ، 12 ، 15 ، 19 ، 24 ، ؟",["35","34","30","26"],2,2],["كمّل المتتالية: 5 ، 8 ، 12 ، 17 ، 23 ، ؟",["34","27","25","30"],3,2],["كمّل المتتالية: 9 ، 11 ، 14 ، 18 ، 23 ، ؟",["25","33","34","29"],3,2],["كمّل المتتالية: 9 ، 10 ، 12 ، 15 ، 19 ، ؟",["24","25","22","20"],0,2],["كمّل المتتالية: 1 ، 4 ، 8 ، 13 ، 19 ، ؟",["27","26","31","23"],1,2],["كمّل المتتالية: 1 ، 3 ، 6 ، 10 ، 15 ، ؟",["23","26","21","20"],2,2],["كمّل المتتالية: 7 ، 10 ، 14 ، 19 ، 25 ، ؟",["31","32","36","37"],1,2],["كمّل المتتالية: 2 ، 4 ، 7 ، 11 ، 16 ، ؟",["21","17","23","22"],3,2],["كمّل المتتالية: 4 ، 7 ، 11 ، 16 ، 22 ، ؟",["29","30","25","26"],0,2],["كمّل المتتالية: 4 ، 5 ، 7 ، 10 ، 14 ، ؟",["22","15","19","17"],2,2],["كمّل المتتالية: 14 ، 17 ، 19 ، 22 ، 24 ، 27 ، ؟",["31","27","28","29"],3,2],["كمّل المتتالية: 8 ، 14 ، 19 ، 25 ، 30 ، 36 ، ؟",["37","45","41","40"],2,2],["كمّل المتتالية: 10 ، 16 ، 20 ، 26 ، 30 ، 36 ، ؟",["42","40","41","39"],1,2],["كمّل المتتالية: 2 ، 9 ، 10 ، 17 ، 18 ، 25 ، ؟",["22","29","26","24"],2,2],["كمّل المتتالية: 1 ، 9 ، 11 ، 19 ، 21 ، 29 ، ؟",["32","30","31","33"],2,2],["كمّل المتتالية: 5 ، 14 ، 16 ، 25 ، 27 ، 36 ، ؟",["38","35","42","33"],0,2],["كمّل المتتالية: 5 ، 8 ، 9 ، 12 ، 13 ، 16 ، ؟",["19","17","14","18"],1,2],["كمّل المتتالية: 8 ، 16 ، 18 ، 26 ، 28 ، 36 ، ؟",["38","37","43","40"],0,2],["كمّل المتتالية: 2 ، 4 ، 10 ، 12 ، 18 ، 20 ، ؟",["26","22","29","23"],0,2],["كمّل المتتالية: 9 ، 17 ، 18 ، 26 ، 27 ، 35 ، ؟",["35","32","41","36"],3,2],["كمّل المتتالية: 1 ، 4 ، 9 ، 12 ، 17 ، 20 ، ؟",["24","30","25","21"],2,2],["كمّل المتتالية: 1 ، 8 ، 13 ، 20 ، 25 ، 32 ، ؟",["34","37","36","42"],1,2],["كمّل المتتالية: 3 ، 6 ، 11 ، 14 ، 19 ، 22 ، ؟",["27","31","24","28"],0,2],["كمّل المتتالية: 12 ، 17 ، 21 ، 26 ، 30 ، 35 ، ؟",["40","38","44","39"],3,2],["كمّل المتتالية: 3 ، 6 ، 10 ، 13 ، 17 ، 20 ، ؟",["22","23","20","24"],3,2],["كمّل المتتالية: 3 ، 10 ، 16 ، 23 ، 29 ، 36 ، ؟",["46","43","45","42"],3,2],["كمّل المتتالية: 5 ، 10 ، 16 ، 21 ، 27 ، 32 ، ؟",["42","43","40","38"],3,2],["كمّل المتتالية: 14 ، 23 ، 28 ، 37 ، 42 ، 51 ، ؟",["58","59","53","56"],3,2],["كمّل المتتالية: 9 ، 16 ، 19 ، 26 ، 29 ، 36 ، ؟",["43","34","35","39"],3,2],["كمّل المتتالية: 13 ، 21 ، 27 ، 35 ، 41 ، 49 ، ؟",["52","50","51","55"],3,2],["كمّل المتتالية: 9 ، 17 ، 20 ، 28 ، 31 ، 39 ، ؟",["44","40","42","39"],2,2],["كمّل المتتالية: 17 ، 25 ، 30 ، 38 ، 43 ، 51 ، ؟",["56","60","57","54"],0,2],["كمّل المتتالية: 13 ، 15 ، 20 ، 22 ، 27 ، 29 ، ؟",["39","33","34","30"],2,2],["كمّل المتتالية: 17 ، 19 ، 24 ، 26 ، 31 ، 33 ، ؟",["38","33","36","43"],0,2],["كمّل المتتالية: 9 ، 11 ، 17 ، 19 ، 25 ، 27 ، ؟",["38","33","36","30"],1,2],["كمّل المتتالية: 14 ، 18 ، 21 ، 25 ، 28 ، 32 ، ؟",["35","37","32","33"],0,2],["كمّل المتتالية: 13 ، 20 ، 26 ، 33 ، 39 ، 46 ، ؟",["49","53","56","52"],3,2],["كمّل المتتالية: 18 ، 27 ، 31 ، 40 ، 44 ، 53 ، ؟",["61","52","56","57"],3,2],["كمّل المتتالية: 11 ، 17 ، 21 ، 27 ، 31 ، 37 ، ؟",["40","37","45","41"],3,2],["كمّل المتتالية: 6 ، 12 ، 17 ، 23 ، 28 ، 34 ، ؟",["40","35","44","39"],3,2],["كمّل المتتالية: 6 ، 15 ، 20 ، 29 ، 34 ، 43 ، ؟",["44","48","49","43"],1,2],["كمّل المتتالية: 2 ، 9 ، 12 ، 19 ، 22 ، 29 ، ؟",["29","27","33","32"],3,2],["كمّل المتتالية: 13 ، 20 ، 21 ، 28 ، 29 ، 36 ، ؟",["33","35","32","37"],3,2],["كمّل المتتالية: 12 ، 14 ، 15 ، 17 ، 18 ، 20 ، ؟",["20","25","16","21"],3,2],["كمّل المتتالية: 5 ، 9 ، 14 ، 18 ، 23 ، 27 ، ؟",["37","36","30","32"],3,2],["كمّل المتتالية: 19 ، 22 ، 27 ، 30 ، 35 ، 38 ، ؟",["39","41","45","43"],3,2],["كمّل المتتالية: 14 ، 19 ، 21 ، 26 ، 28 ، 33 ، ؟",["38","35","39","34"],1,2],["كمّل المتتالية: 16 ، 21 ، 24 ، 29 ، 32 ، 37 ، ؟",["41","43","40","35"],2,2],["كمّل المتتالية: 16 ، 20 ، 26 ، 30 ، 36 ، 40 ، ؟",["42","46","49","41"],1,2],["كمّل المتتالية: 3 ، 12 ، 13 ، 22 ، 23 ، 32 ، ؟",["32","34","33","31"],2,2],["كمّل المتتالية: 1 ، 4 ، 9 ، 16 ، ؟",["25","30","17","24"],0,2],["كمّل المتتالية: 4 ، 9 ، 16 ، 25 ، ؟",["36","41","38","35"],0,2],["كمّل المتتالية: 9 ، 16 ، 25 ، 36 ، ؟",["48","51","49","54"],2,2],["كمّل المتتالية: 16 ، 25 ، 36 ، 49 ، ؟",["64","69","53","66"],0,2],["كمّل المتتالية: 25 ، 36 ، 49 ، 64 ، ؟",["81","100","80","86"],0,2],["كمّل المتتالية: 36 ، 49 ، 64 ، 81 ، ؟",["100","87","99","102"],0,2],["كمّل المتتالية: 49 ، 64 ، 81 ، 100 ، ؟",["126","107","121","123"],2,2],["كمّل المتتالية: 64 ، 81 ، 100 ، 121 ، ؟",["169","144","129","149"],1,2],["كمّل المتتالية: 81 ، 100 ، 121 ، 144 ، ؟",["168","169","171","174"],1,2],["كمّل المتتالية: 100 ، 121 ، 144 ، 169 ، ؟",["225","195","196","201"],2,2],["كمّل المتتالية: 121 ، 144 ، 169 ، 196 ، ؟",["230","227","225","207"],2,2],["كمّل المتتالية: 144 ، 169 ، 196 ، 225 ، ؟",["289","261","256","258"],2,2],["كمّل المتتالية: 1 ، 8 ، 27 ، 64 ، ؟",["118","84","134","125"],3,3],["كمّل المتتالية: 8 ، 27 ، 64 ، 125 ، ؟",["145","216","225","343"],1,3],["كمّل المتتالية: 27 ، 64 ، 125 ، 216 ، ؟",["352","343","236","512"],1,3],["كمّل المتتالية: 64 ، 125 ، 216 ، 343 ، ؟",["521","363","512","505"],2,3],["كمّل المتتالية: 125 ، 216 ، 343 ، 512 ، ؟",["722","729","1000","532"],1,3],["كمّل المتتالية: 216 ، 343 ، 512 ، 729 ، ؟",["1000","993","1009","749"],0,3],["كمّل المتتالية: 343 ، 512 ، 729 ، 1000 ، ؟",["1324","1728","1020","1331"],3,3],["كل رقم هو مجموع الرقمين قبله: 2 ، 2 ، 4 ، 6 ، 10 ، 16 ، ؟",["21","31","29","26"],3,3],["كل رقم هو مجموع الرقمين قبله: 4 ، 1 ، 5 ، 6 ، 11 ، 17 ، ؟",["31","33","29","28"],3,3],["كل رقم هو مجموع الرقمين قبله: 2 ، 7 ، 9 ، 16 ، 25 ، 41 ، ؟",["61","62","66","67"],2,3],["كل رقم هو مجموع الرقمين قبله: 2 ، 5 ، 7 ، 12 ، 19 ، 31 ، ؟",["55","50","47","44"],1,3],["كل رقم هو مجموع الرقمين قبله: 3 ، 2 ، 5 ، 7 ، 12 ، 19 ، ؟",["32","31","36","29"],1,3],["كل رقم هو مجموع الرقمين قبله: 3 ، 1 ، 4 ، 5 ، 9 ، 14 ، ؟",["22","28","23","19"],2,3],["كل رقم هو مجموع الرقمين قبله: 1 ، 4 ، 5 ، 9 ، 14 ، 23 ، ؟",["31","39","37","38"],2,3],["كل رقم هو مجموع الرقمين قبله: 5 ، 5 ، 10 ، 15 ، 25 ، 40 ، ؟",["67","61","69","65"],3,3],["كل رقم هو مجموع الرقمين قبله: 3 ، 7 ، 10 ، 17 ، 27 ، 44 ، ؟",["68","67","71","66"],2,3],["كل رقم هو مجموع الرقمين قبله: 4 ، 6 ، 10 ، 16 ، 26 ، 42 ، ؟",["74","68","70","62"],1,3],["كل رقم هو مجموع الرقمين قبله: 6 ، 3 ، 9 ، 12 ، 21 ، 33 ، ؟",["52","54","57","49"],1,3],["كل رقم هو مجموع الرقمين قبله: 5 ، 4 ، 9 ، 13 ، 22 ، 35 ، ؟",["57","59","63","60"],0,3],["كل رقم هو مجموع الرقمين قبله: 3 ، 4 ، 7 ، 11 ، 18 ، 29 ، ؟",["45","47","42","51"],1,3],["كل رقم هو مجموع الرقمين قبله: 1 ، 5 ، 6 ، 11 ، 17 ، 28 ، ؟",["39","43","45","44"],2,3],["كل رقم هو مجموع الرقمين قبله: 5 ، 2 ، 7 ، 9 ، 16 ، 25 ، ؟",["37","41","46","38"],1,3],["كل رقم هو مجموع الرقمين قبله: 1 ، 6 ، 7 ، 13 ، 20 ، 33 ، ؟",["53","52","57","47"],0,3],["كل رقم هو مجموع الرقمين قبله: 2 ، 6 ، 8 ، 14 ، 22 ، 36 ، ؟",["61","58","53","60"],1,3],["كل رقم هو مجموع الرقمين قبله: 6 ، 5 ، 11 ، 16 ، 27 ، 43 ، ؟",["72","66","70","71"],2,3],["كل رقم هو مجموع الرقمين قبله: 4 ، 4 ، 8 ، 12 ، 20 ، 32 ، ؟",["57","54","46","52"],3,3],["كل رقم هو مجموع الرقمين قبله: 1 ، 2 ، 3 ، 5 ، 8 ، 13 ، ؟",["27","17","21","20"],2,3],["كل رقم هو مجموع الرقمين قبله: 3 ، 5 ، 8 ، 13 ، 21 ، 34 ، ؟",["50","60","55","53"],2,3],["كل رقم هو مجموع الرقمين قبله: 1 ، 3 ، 4 ، 7 ، 11 ، 18 ، ؟",["26","29","25","24"],1,3],["كل رقم هو مجموع الرقمين قبله: 2 ، 3 ، 5 ، 8 ، 13 ، 21 ، ؟",["34","36","37","30"],0,3],["كل رقم هو مجموع الرقمين قبله: 6 ، 7 ، 13 ، 20 ، 33 ، 53 ، ؟",["86","87","89","91"],0,3],["كل رقم هو مجموع الرقمين قبله: 5 ، 1 ، 6 ، 7 ، 13 ، 20 ، ؟",["34","33","29","36"],1,3],["كمّل المتتالية: 5 ، 12 ، 26 ، 54 ، 110 ، ؟",["224","222","226","220"],1,3],["كمّل المتتالية: 5 ، 18 ، 57 ، 174 ، 525 ، ؟",["1581","1575","1578","1580"],2,3],["كمّل المتتالية: 4 ، 13 ، 40 ، 121 ، 364 ، ؟",["1093","1094","1096","1090"],0,3],["كمّل المتتالية: 4 ، 9 ، 19 ، 39 ، 79 ، ؟",["160","157","159","158"],2,3],["كمّل المتتالية: 5 ، 17 ، 53 ، 161 ، 485 ، ؟",["1463","1459","1454","1457"],3,3],["كمّل المتتالية: 2 ، 10 ، 34 ، 106 ، 322 ، ؟",["974","967","972","970"],3,3],["كمّل المتتالية: 3 ، 7 ، 15 ، 31 ، 63 ، ؟",["125","128","126","127"],3,3],["كمّل المتتالية: 5 ، 13 ، 29 ، 61 ، 125 ، ؟",["250","259","256","253"],3,3],["كمّل المتتالية: 1 ، 7 ، 25 ، 79 ، 241 ، ؟",["723","727","731","724"],1,3],["كمّل المتتالية: 1 ، 6 ، 21 ، 66 ، 201 ، ؟",["615","608","606","609"],2,3],["كمّل المتتالية: 4 ، 10 ، 22 ، 46 ، 94 ، ؟",["192","188","190","194"],2,3],["كمّل المتتالية: 1 ، 4 ، 13 ، 40 ، 121 ، ؟",["364","366","367","361"],0,3],["كمّل المتتالية: 4 ، 11 ، 25 ، 53 ، 109 ، ؟",["221","227","224","218"],0,3],["كمّل المتتالية: 4 ، 15 ، 48 ، 147 ، 444 ، ؟",["1332","1337","1335","1344"],2,3],["كمّل المتتالية: 3 ، 11 ، 35 ، 107 ، 323 ، ؟",["968","973","971","969"],2,3],["كمّل المتتالية: 3 ، 9 ، 21 ، 45 ، 93 ، ؟",["186","189","192","191"],1,3],["كمّل المتتالية: 2 ، 8 ، 26 ، 80 ، 242 ، ؟",["728","730","734","725"],0,3],["كمّل المتتالية: 4 ، 16 ، 52 ، 160 ، 484 ، ؟",["1453","1456","1458","1468"],1,3],["كمّل المتتالية: 3 ، 13 ، 43 ، 133 ، 403 ، ؟",["1217","1213","1210","1215"],1,3],["كمّل المتتالية: 5 ، 14 ، 32 ، 68 ، 140 ، ؟",["286","284","292","280"],1,3],["كمّل المتتالية: 3 ، 10 ، 31 ، 94 ، 283 ، ؟",["849","850","847","851"],1,3],["كمّل المتتالية: 5 ، 19 ، 61 ، 187 ، 565 ، ؟",["1699","1701","1695","1711"],0,3],["كمّل المتتالية: 2 ، 7 ، 17 ، 37 ، 77 ، ؟",["157","155","159","160"],0,3],["كمّل المتتالية: 4 ، 12 ، 28 ، 60 ، 124 ، ؟",["252","256","260","248"],0,3],["كمّل المتتالية: 5 ، 16 ، 49 ، 148 ، 445 ، ؟",["1336","1338","1335","1337"],0,3],["أيّ رقم لا ينتمي للمجموعة؟ 18 ، 21 ، 31 ، 9",["9","21","31","18"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 55 ، 15 ، 47 ، 20",["47","15","55","20"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 32 ، 20 ، 24 ، 64",["32","64","24","20"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 24 ، 9 ، 73 ، 21",["9","21","73","24"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 62 ، 77 ، 63",["49","62","77","63"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 21 ، 28 ، 76",["49","21","76","28"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 20 ، 40 ، 25 ، 21",["20","25","40","21"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 73 ، 21 ، 33 ، 6",["73","33","21","6"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 42 ، 14 ، 49 ، 50",["50","42","14","49"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 55 ، 10 ، 20 ، 66",["66","55","10","20"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 60 ، 48 ، 45 ، 12",["45","60","48","12"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 77 ، 70 ، 22",["49","22","77","70"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 8 ، 32 ، 24 ، 81",["32","24","8","81"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 77 ، 12 ، 16 ، 32",["12","16","32","77"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 16 ، 61 ، 24 ، 20",["20","24","16","61"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 64 ، 32 ، 80 ، 11",["32","64","80","11"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 80 ، 48 ، 88 ، 11",["80","48","11","88"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 30 ، 13 ، 25 ، 50",["25","30","50","13"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 20 ، 28 ، 12 ، 33",["12","20","28","33"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 27 ، 90 ، 56 ، 81",["27","90","81","56"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 28 ، 21 ، 12 ، 36",["12","21","36","28"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 12 ، 36 ، 48 ، 47",["48","36","12","47"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 27 ، 73 ، 99 ، 36",["36","27","99","73"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 25 ، 40 ، 10 ، 33",["10","40","33","25"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 36 ، 90 ، 58 ، 54",["58","36","90","54"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 64 ، 40 ، 80 ، 57",["64","40","80","57"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 45 ، 54 ، 72 ، 13",["72","13","54","45"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 18 ، 15 ، 30 ، 22",["30","22","18","15"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 48 ، 24 ، 56 ، 45",["45","24","48","56"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 42 ، 26 ، 21",["21","42","49","26"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 24 ، 36 ، 50 ، 16",["50","24","16","36"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 26 ، 42 ، 54 ، 24",["42","54","26","24"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 21 ، 27 ، 18 ، 41",["18","27","41","21"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 24 ، 32 ، 12 ، 6",["32","24","12","6"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 15 ، 37 ، 12 ، 6",["15","37","12","6"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 33 ، 38 ، 9 ، 21",["9","21","33","38"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 90 ، 99 ، 72 ، 26",["26","72","90","99"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 9 ، 56 ، 21 ، 24",["24","56","9","21"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 6 ، 21 ، 31 ، 18",["18","31","21","6"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 42 ، 48 ، 74 ، 60",["74","42","48","60"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 8 ، 15 ، 1 ، 17",["15","8","17","1"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 24 ، 7 ، 9 ، 3",["24","7","3","9"],0,1],["أيّ رقم لا ينتمي للمجموعة؟ 1 ، 3 ، 19 ، 16",["19","1","3","16"],3,1],["أيّ رقم لا ينتمي للمجموعة؟ 13 ، 5 ، 23 ، 10",["23","10","5","13"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 4 ، 11 ، 3 ، 25",["25","4","3","11"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 28 ، 13 ، 21 ، 7",["13","28","7","21"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 20 ، 13 ، 9 ، 5",["5","9","20","13"],2,1],["أيّ رقم لا ينتمي للمجموعة؟ 15 ، 7 ، 20 ، 11",["11","15","20","7"],2,1],["أيّ رقم لا ينتمي للمجموعة؟ 29 ، 18 ، 17 ، 23",["23","17","29","18"],3,1],["أيّ رقم لا ينتمي للمجموعة؟ 9 ، 1 ، 5 ، 10",["1","10","9","5"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 23 ، 1 ، 18 ، 21",["21","18","1","23"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 17 ، 29 ، 10 ، 3",["10","29","17","3"],0,1],["أيّ رقم لا ينتمي للمجموعة؟ 16 ، 19 ، 3 ، 29",["29","19","3","16"],3,1],["أيّ رقم لا ينتمي للمجموعة؟ 5 ، 29 ، 12 ، 9",["5","12","9","29"],1,1],["أيّ رقم لا ينتمي للمجموعة؟ 19 ، 15 ، 8 ، 21",["15","21","19","8"],3,1],["أيّ رقم لا ينتمي للمجموعة؟ 64 ، 26 ، 49 ، 25",["25","26","49","64"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 83 ، 36 ، 121 ، 100",["83","100","36","121"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 100 ، 64 ، 84",["84","49","100","64"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 16 ، 64 ، 81 ، 115",["16","64","115","81"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 4 ، 121 ، 25 ، 37",["37","25","121","4"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 4 ، 100 ، 9 ، 26",["26","100","4","9"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 49 ، 9 ، 100 ، 54",["54","100","49","9"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 93 ، 4 ، 36 ، 100",["93","100","36","4"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 81 ، 100 ، 9 ، 42",["81","42","9","100"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 64 ، 36 ، 144 ، 83",["36","144","64","83"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 71 ، 9 ، 144 ، 16",["16","144","71","9"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 67 ، 49 ، 9 ، 100",["49","67","9","100"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 60 ، 64 ، 9 ، 121",["64","121","9","60"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 123 ، 64 ، 16 ، 100",["16","100","123","64"],2,2],["أيّ رقم لا ينتمي للمجموعة؟ 100 ، 101 ، 4 ، 9",["101","100","4","9"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 4 ، 121 ، 102 ، 25",["121","102","25","4"],1,2],["أيّ رقم لا ينتمي للمجموعة؟ 36 ، 93 ، 121 ، 64",["64","121","36","93"],3,2],["أيّ رقم لا ينتمي للمجموعة؟ 16 ، 18 ، 25 ، 4",["18","4","25","16"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 56 ، 36 ، 100 ، 9",["56","100","36","9"],0,2],["أيّ رقم لا ينتمي للمجموعة؟ 36 ، 64 ، 9 ، 80",["80","64","9","36"],0,2],["8 : 16 مثل 6 : ؟",["16","15","12","10"],2,1],["4 : 8 مثل 11 : ؟",["22","20","25","16"],0,1],["9 : 27 مثل 6 : ؟",["21","24","20","18"],3,1],["5 : 35 مثل 11 : ؟",["76","74","80","77"],3,1],["2 : 6 مثل 10 : ؟",["34","33","30","29"],2,1],["7 : 21 مثل 2 : ؟",["6","1","4","0"],0,1],["7 : 21 مثل 11 : ؟",["30","31","33","29"],2,1],["9 : 18 مثل 12 : ؟",["23","30","24","28"],2,1],["5 : 20 مثل 9 : ؟",["35","36","32","31"],1,1],["8 : 24 مثل 5 : ؟",["17","15","16","14"],1,1],["2 : 8 مثل 7 : ؟",["22","30","26","28"],3,1],["9 : 54 مثل 2 : ؟",["11","12","18","7"],1,1],["3 : 12 مثل 6 : ؟",["24","21","20","30"],0,1],["9 : 63 مثل 12 : ؟",["84","83","81","87"],0,1],["9 : 72 مثل 3 : ؟",["19","24","21","25"],1,1],["8 : 16 مثل 12 : ؟",["29","21","24","28"],2,1],["3 : 6 مثل 6 : ؟",["14","9","12","16"],2,1],["9 : 36 مثل 10 : ؟",["40","34","44","37"],0,1],["5 : 10 مثل 11 : ؟",["16","22","28","26"],1,1],["6 : 18 مثل 7 : ؟",["26","22","21","25"],2,1],["4 : 28 مثل 3 : ؟",["26","15","21","27"],2,1],["6 : 54 مثل 11 : ؟",["95","99","94","104"],1,1],["2 : 4 مثل 3 : ؟",["6","2","11","5"],0,1],["2 : 16 مثل 11 : ؟",["88","93","89","82"],0,1],["7 : 56 مثل 4 : ؟",["32","31","33","29"],0,1],["8 : 69 مثل 15 : ؟",["229","239","237","230"],3,3],["8 : 66 مثل 14 : ؟",["188","201","200","198"],3,3],["9 : 85 مثل 15 : ؟",["223","229","237","228"],1,3],["3 : 13 مثل 13 : ؟",["163","173","176","166"],1,3],["2 : 10 مثل 19 : ؟",["374","367","363","361"],1,3],["2 : 8 مثل 14 : ؟",["205","200","196","202"],1,3],["7 : 51 مثل 17 : ؟",["299","291","281","285"],1,3],["4 : 21 مثل 13 : ؟",["169","165","175","174"],3,3],["7 : 54 مثل 12 : ؟",["157","141","152","149"],3,3],["3 : 13 مثل 17 : ؟",["303","283","293","295"],2,3],["9 : 85 مثل 16 : ؟",["258","251","256","260"],3,3],["2 : 8 مثل 11 : ؟",["120","125","118","121"],1,3],["5 : 29 مثل 11 : ؟",["125","121","122","131"],0,3],["7 : 55 مثل 19 : ؟",["364","362","367","366"],2,3],["7 : 52 مثل 18 : ؟",["327","331","330","322"],0,3],["كمّل: أ ، ث ، خ ، ر ، ؟  (ترتيب الحروف الهجائية)",["س","ص","ز","ش"],3,2],["كمّل: ذ ، ر ، ز ، س ، ؟  (ترتيب الحروف الهجائية)",["ش","س","ص","ط"],0,2],["كمّل: ز ، س ، ش ، ص ، ؟  (ترتيب الحروف الهجائية)",["ط","ض","ع","ص"],1,2],["كمّل: ذ ، س ، ض ، ع ، ؟  (ترتيب الحروف الهجائية)",["ق","غ","م","ك"],0,2],["كمّل: ب ، ج ، د ، ز ، ؟  (ترتيب الحروف الهجائية)",["ش","ص","ظ","س"],1,2],["كمّل: ب ، ت ، ث ، ج ، ؟  (ترتيب الحروف الهجائية)",["ج","ذ","خ","ح"],3,2],["كمّل: ح ، ذ ، س ، ض ، ؟  (ترتيب الحروف الهجائية)",["غ","ط","ع","ق"],2,2],["كمّل: أ ، ب ، ت ، ث ، ؟  (ترتيب الحروف الهجائية)",["د","ح","ث","ج"],3,2],["كمّل: ح ، خ ، د ، ذ ، ؟  (ترتيب الحروف الهجائية)",["ز","ش","ذ","ر"],3,2],["كمّل: ث ، ج ، ح ، خ ، ؟  (ترتيب الحروف الهجائية)",["ذ","خ","ز","د"],3,2],["كمّل: د ، ز ، ص ، ظ ، ؟  (ترتيب الحروف الهجائية)",["غ","ل","ف","ق"],2,2],["كمّل: ح ، د ، ر ، س ، ؟  (ترتيب الحروف الهجائية)",["ش","ض","ص","ظ"],2,2],["كمّل: ر ، س ، ص ، ط ، ؟  (ترتيب الحروف الهجائية)",["غ","ع","ق","ظ"],1,2],["كمّل: د ، ذ ، ر ، ز ، ؟  (ترتيب الحروف الهجائية)",["س","ز","ش","ض"],0,2],["كمّل: ج ، خ ، ذ ، ز ، ؟  (ترتيب الحروف الهجائية)",["س","ص","ش","ط"],2,2],["كمّل: د ، ر ، س ، ص ، ؟  (ترتيب الحروف الهجائية)",["ض","غ","ظ","ط"],3,2],["كمّل: ت ، ج ، خ ، ذ ، ؟  (ترتيب الحروف الهجائية)",["ر","ز","س","ص"],1,2],["كمّل: ز ، ص ، ظ ، ف ، ؟  (ترتيب الحروف الهجائية)",["ل","م","ك","ه"],0,2],["كمّل: ج ، د ، ز ، ص ، ؟  (ترتيب الحروف الهجائية)",["ظ","ض","ف","ع"],0,2],["كمّل: ث ، ح ، د ، ر ، ؟  (ترتيب الحروف الهجائية)",["ض","ز","س","ش"],2,2],["كمّل: خ ، د ، ذ ، ر ، ؟  (ترتيب الحروف الهجائية)",["ر","س","ز","ص"],2,2],["كمّل: ت ، ث ، ج ، ح ، ؟  (ترتيب الحروف الهجائية)",["خ","ح","ر","د"],0,2],["كمّل: ذ ، ز ، ش ، ض ، ؟  (ترتيب الحروف الهجائية)",["ع","ط","ف","ظ"],3,2],["كمّل: ب ، ث ، ح ، د ، ؟  (ترتيب الحروف الهجائية)",["ذ","ر","ز","ش"],1,2],["كمّل: خ ، ذ ، ز ، ش ، ؟  (ترتيب الحروف الهجائية)",["ع","ط","ض","ص"],2,2],["حسام أطول من طارق، وطارق أطول من علي. مين الأقصر؟",["علي","طارق","حسام","سامي"],0,1],["حسام أكبر سناً من طارق، وعلي أصغر من طارق. مين الأكبر؟",["ياسر","حسام","طارق","علي"],1,1],["ياسر أطول من وليد، ووليد أطول من حسام. مين الأقصر؟",["ياسر","وليد","حسام","كريم"],2,1],["ياسر أكبر سناً من وليد، وحسام أصغر من وليد. مين الأكبر؟",["ياسر","طارق","حسام","وليد"],0,1],["وليد أطول من أحمد، وأحمد أطول من خالد. مين الأقصر؟",["خالد","أحمد","وليد","حسام"],0,1],["وليد أكبر سناً من أحمد، وخالد أصغر من أحمد. مين الأكبر؟",["وليد","خالد","طارق","أحمد"],0,1],["عمر أطول من خالد، وخالد أطول من أحمد. مين الأقصر؟",["خالد","أحمد","مروان","عمر"],1,1],["عمر أكبر سناً من خالد، وأحمد أصغر من خالد. مين الأكبر؟",["خالد","سامي","أحمد","عمر"],3,1],["عمر أطول من حسام، وحسام أطول من أحمد. مين الأقصر؟",["عمر","أحمد","كريم","حسام"],1,1],["عمر أكبر سناً من حسام، وأحمد أصغر من حسام. مين الأكبر؟",["حسام","أحمد","خالد","عمر"],3,1],["خالد أطول من وليد، ووليد أطول من علي. مين الأقصر؟",["وليد","خالد","علي","طارق"],2,1],["خالد أكبر سناً من وليد، وعلي أصغر من وليد. مين الأكبر؟",["خالد","علي","ياسر","وليد"],0,1],["سامي أطول من مروان، ومروان أطول من هاني. مين الأقصر؟",["أحمد","مروان","هاني","سامي"],2,1],["سامي أكبر سناً من مروان، وهاني أصغر من مروان. مين الأكبر؟",["مروان","هاني","سامي","عمر"],2,1],["عمر أطول من علي، وعلي أطول من حسام. مين الأقصر؟",["علي","عمر","حسام","مروان"],2,1],["عمر أكبر سناً من علي، وحسام أصغر من علي. مين الأكبر؟",["أحمد","علي","عمر","حسام"],2,1],["ياسر أطول من خالد، وخالد أطول من طارق. مين الأقصر؟",["عمر","خالد","ياسر","طارق"],3,1],["ياسر أكبر سناً من خالد، وطارق أصغر من خالد. مين الأكبر؟",["طارق","ياسر","خالد","هاني"],1,1],["مروان أطول من خالد، وخالد أطول من حسام. مين الأقصر؟",["مروان","خالد","حسام","أحمد"],2,1],["مروان أكبر سناً من خالد، وحسام أصغر من خالد. مين الأكبر؟",["خالد","حسام","مروان","ياسر"],2,1],["سامي أطول من مروان، ومروان أطول من حسام. مين الأقصر؟",["حسام","مروان","سامي","كريم"],0,1],["سامي أكبر سناً من مروان، وحسام أصغر من مروان. مين الأكبر؟",["كريم","سامي","حسام","مروان"],1,1],["ياسر أطول من خالد، وخالد أطول من كريم. مين الأقصر؟",["مروان","خالد","ياسر","كريم"],3,1],["ياسر أكبر سناً من خالد، وكريم أصغر من خالد. مين الأكبر؟",["ياسر","حسام","خالد","كريم"],0,1],["عمر أطول من مروان، ومروان أطول من خالد. مين الأقصر؟",["مروان","عمر","خالد","سامي"],2,1],["عمر أكبر سناً من مروان، وخالد أصغر من مروان. مين الأكبر؟",["خالد","عمر","مروان","ياسر"],1,1],["كريم أطول من أحمد، وأحمد أطول من علي. مين الأقصر؟",["أحمد","كريم","خالد","علي"],3,1],["كريم أكبر سناً من أحمد، وعلي أصغر من أحمد. مين الأكبر؟",["كريم","ياسر","أحمد","علي"],0,1],["علي أطول من حسام، وحسام أطول من مروان. مين الأقصر؟",["حسام","هاني","مروان","علي"],2,1],["علي أكبر سناً من حسام، ومروان أصغر من حسام. مين الأكبر؟",["حسام","ياسر","علي","مروان"],2,1],["سامي أطول من طارق، وطارق أطول من علي. مين الأقصر؟",["طارق","ياسر","علي","سامي"],2,1],["سامي أكبر سناً من طارق، وعلي أصغر من طارق. مين الأكبر؟",["أحمد","سامي","علي","طارق"],1,1],["سامي أطول من مروان، ومروان أطول من أحمد. مين الأقصر؟",["سامي","مروان","أحمد","هاني"],2,1],["سامي أكبر سناً من مروان، وأحمد أصغر من مروان. مين الأكبر؟",["سامي","مروان","أحمد","عمر"],0,1],["وليد أطول من سامي، وسامي أطول من مروان. مين الأقصر؟",["مروان","سامي","هاني","وليد"],0,1],["وليد أكبر سناً من سامي، ومروان أصغر من سامي. مين الأكبر؟",["كريم","سامي","مروان","وليد"],3,1],["ياسر أطول من حسام، وحسام أطول من خالد. مين الأقصر؟",["خالد","حسام","مروان","ياسر"],0,1],["ياسر أكبر سناً من حسام، وخالد أصغر من حسام. مين الأكبر؟",["خالد","وليد","حسام","ياسر"],3,1],["حسام أطول من وليد، ووليد أطول من طارق. مين الأقصر؟",["حسام","هاني","طارق","وليد"],2,1],["حسام أكبر سناً من وليد، وطارق أصغر من وليد. مين الأكبر؟",["طارق","وليد","حسام","سامي"],2,1],["عمر أطول من كريم، وكريم أطول من علي. مين الأقصر؟",["كريم","خالد","عمر","علي"],3,1],["عمر أكبر سناً من كريم، وعلي أصغر من كريم. مين الأكبر؟",["عمر","كريم","علي","مروان"],0,1],["كريم أطول من وليد، ووليد أطول من حسام. مين الأقصر؟",["وليد","كريم","طارق","حسام"],3,1],["كريم أكبر سناً من وليد، وحسام أصغر من وليد. مين الأكبر؟",["كريم","خالد","حسام","وليد"],0,1],["كريم أطول من خالد، وخالد أطول من سامي. مين الأقصر؟",["سامي","كريم","عمر","خالد"],0,1],["كريم أكبر سناً من خالد، وسامي أصغر من خالد. مين الأكبر؟",["سامي","أحمد","كريم","خالد"],2,1],["عمر أطول من حسام، وحسام أطول من ياسر. مين الأقصر؟",["ياسر","عمر","سامي","حسام"],0,1],["عمر أكبر سناً من حسام، وياسر أصغر من حسام. مين الأكبر؟",["طارق","حسام","عمر","ياسر"],2,1],["سامي أطول من هاني، وهاني أطول من ياسر. مين الأقصر؟",["هاني","مروان","ياسر","سامي"],2,1],["سامي أكبر سناً من هاني، وياسر أصغر من هاني. مين الأكبر؟",["ياسر","هاني","سامي","طارق"],2,1],["هاني أطول من حسام، وحسام أطول من علي. مين الأقصر؟",["هاني","حسام","كريم","علي"],3,1],["هاني أكبر سناً من حسام، وعلي أصغر من حسام. مين الأكبر؟",["هاني","مروان","حسام","علي"],0,1],["ياسر أطول من هاني، وهاني أطول من خالد. مين الأقصر؟",["خالد","هاني","عمر","ياسر"],0,1],["ياسر أكبر سناً من هاني، وخالد أصغر من هاني. مين الأكبر؟",["وليد","خالد","ياسر","هاني"],2,1],["كريم أطول من طارق، وطارق أطول من هاني. مين الأقصر؟",["كريم","طارق","هاني","حسام"],2,1],["كريم أكبر سناً من طارق، وهاني أصغر من طارق. مين الأكبر؟",["كريم","مروان","طارق","هاني"],0,1],["وليد أطول من خالد، وخالد أطول من علي. مين الأقصر؟",["مروان","خالد","علي","وليد"],2,1],["وليد أكبر سناً من خالد، وعلي أصغر من خالد. مين الأكبر؟",["كريم","وليد","خالد","علي"],1,1],["ياسر أطول من خالد، وخالد أطول من عمر. مين الأقصر؟",["كريم","ياسر","عمر","خالد"],2,1],["ياسر أكبر سناً من خالد، وعمر أصغر من خالد. مين الأكبر؟",["خالد","عمر","ياسر","هاني"],2,1],["عمر أسرع من ياسر، وياسر أسرع من كريم، وكريم أسرع من خالد. مين في المركز الثالث (ترتيب من الأسرع)؟",["خالد","كريم","عمر","ياسر"],1,2],["وليد أسرع من علي، وعلي أسرع من مروان، ومروان أسرع من طارق. مين في المركز الثالث (ترتيب من الأسرع)؟",["طارق","وليد","علي","مروان"],3,2],["طارق أسرع من عمر، وعمر أسرع من حسام، وحسام أسرع من مروان. مين في المركز الثالث (ترتيب من الأسرع)؟",["طارق","حسام","عمر","مروان"],1,2],["هاني أسرع من كريم، وكريم أسرع من ياسر، وياسر أسرع من علي. مين في المركز الثالث (ترتيب من الأسرع)؟",["هاني","كريم","علي","ياسر"],3,2],["كريم أسرع من طارق، وطارق أسرع من سامي، وسامي أسرع من وليد. مين في المركز الثالث (ترتيب من الأسرع)؟",["سامي","وليد","كريم","طارق"],0,2],["علي أسرع من خالد، وخالد أسرع من وليد، ووليد أسرع من سامي. مين في المركز الثالث (ترتيب من الأسرع)؟",["سامي","علي","خالد","وليد"],3,2],["طارق أسرع من سامي، وسامي أسرع من حسام، وحسام أسرع من وليد. مين في المركز الثالث (ترتيب من الأسرع)؟",["سامي","طارق","حسام","وليد"],2,2],["أحمد أسرع من طارق، وطارق أسرع من مروان، ومروان أسرع من عمر. مين في المركز الثالث (ترتيب من الأسرع)؟",["أحمد","عمر","طارق","مروان"],3,2],["طارق أسرع من خالد، وخالد أسرع من كريم، وكريم أسرع من حسام. مين في المركز الثالث (ترتيب من الأسرع)؟",["كريم","طارق","حسام","خالد"],0,2],["علي أسرع من خالد، وخالد أسرع من مروان، ومروان أسرع من هاني. مين في المركز الثالث (ترتيب من الأسرع)؟",["خالد","هاني","علي","مروان"],3,2],["ياسر أسرع من حسام، وحسام أسرع من كريم، وكريم أسرع من علي. مين في المركز الثالث (ترتيب من الأسرع)؟",["ياسر","حسام","كريم","علي"],2,2],["كريم أسرع من ياسر، وياسر أسرع من مروان، ومروان أسرع من عمر. مين في المركز الثالث (ترتيب من الأسرع)؟",["عمر","كريم","ياسر","مروان"],3,2],["وليد أسرع من هاني، وهاني أسرع من ياسر، وياسر أسرع من كريم. مين في المركز الثالث (ترتيب من الأسرع)؟",["كريم","ياسر","وليد","هاني"],1,2],["خالد أسرع من سامي، وسامي أسرع من عمر، وعمر أسرع من هاني. مين في المركز الثالث (ترتيب من الأسرع)؟",["هاني","سامي","خالد","عمر"],3,2],["سامي أسرع من مروان، ومروان أسرع من ياسر، وياسر أسرع من خالد. مين في المركز الثالث (ترتيب من الأسرع)؟",["خالد","مروان","سامي","ياسر"],3,2],["أحمد أسرع من خالد، وخالد أسرع من مروان، ومروان أسرع من عمر. مين في المركز الثالث (ترتيب من الأسرع)؟",["خالد","أحمد","مروان","عمر"],2,2],["ياسر أسرع من خالد، وخالد أسرع من طارق، وطارق أسرع من وليد. مين في المركز الثالث (ترتيب من الأسرع)؟",["طارق","ياسر","وليد","خالد"],0,2],["علي أسرع من عمر، وعمر أسرع من طارق، وطارق أسرع من حسام. مين في المركز الثالث (ترتيب من الأسرع)؟",["علي","حسام","طارق","عمر"],2,2],["مروان أسرع من طارق، وطارق أسرع من ياسر، وياسر أسرع من عمر. مين في المركز الثالث (ترتيب من الأسرع)؟",["عمر","طارق","مروان","ياسر"],3,2],["مروان أسرع من علي، وعلي أسرع من عمر، وعمر أسرع من وليد. مين في المركز الثالث (ترتيب من الأسرع)؟",["عمر","مروان","علي","وليد"],0,2],["هاني أسرع من علي، وعلي أسرع من سامي، وسامي أسرع من أحمد. مين في المركز الثالث (ترتيب من الأسرع)؟",["علي","أحمد","هاني","سامي"],3,2],["هاني أسرع من حسام، وحسام أسرع من طارق، وطارق أسرع من علي. مين في المركز الثالث (ترتيب من الأسرع)؟",["علي","هاني","حسام","طارق"],3,2],["طارق أسرع من كريم، وكريم أسرع من مروان، ومروان أسرع من ياسر. مين في المركز الثالث (ترتيب من الأسرع)؟",["كريم","مروان","ياسر","طارق"],1,2],["طارق أسرع من عمر، وعمر أسرع من ياسر، وياسر أسرع من هاني. مين في المركز الثالث (ترتيب من الأسرع)؟",["عمر","طارق","هاني","ياسر"],3,2],["هاني أسرع من حسام، وحسام أسرع من مروان، ومروان أسرع من سامي. مين في المركز الثالث (ترتيب من الأسرع)؟",["سامي","مروان","حسام","هاني"],1,2],["هالة أخت سلمى الكبرى، ونور أصغر من سلمى. مين الأصغر في التلاتة؟",["نور","منى","هالة","سلمى"],0,2],["لينا أخت نور الكبرى، وسارة أصغر من نور. مين الأصغر في التلاتة؟",["سارة","لينا","نور","ياسمين"],0,2],["ريم أخت هالة الكبرى، وياسمين أصغر من هالة. مين الأصغر في التلاتة؟",["ريم","منى","هالة","ياسمين"],3,2],["ريم أخت سلمى الكبرى، وهدى أصغر من سلمى. مين الأصغر في التلاتة؟",["هدى","ريم","ياسمين","سلمى"],0,2],["دينا أخت هدى الكبرى، ولينا أصغر من هدى. مين الأصغر في التلاتة؟",["ياسمين","هدى","دينا","لينا"],3,2],["منى أخت نور الكبرى، وسلمى أصغر من نور. مين الأصغر في التلاتة؟",["نور","هدى","سلمى","منى"],2,2],["هدى أخت ياسمين الكبرى، وهالة أصغر من ياسمين. مين الأصغر في التلاتة؟",["هالة","نور","ياسمين","هدى"],0,2],["سلمى أخت هالة الكبرى، وسارة أصغر من هالة. مين الأصغر في التلاتة؟",["سارة","هالة","ريم","سلمى"],0,2],["منى أخت سلمى الكبرى، وياسمين أصغر من سلمى. مين الأصغر في التلاتة؟",["منى","هالة","سلمى","ياسمين"],3,2],["هالة أخت سلمى الكبرى، ومنى أصغر من سلمى. مين الأصغر في التلاتة؟",["منى","هالة","ريم","سلمى"],0,2],["هدى أخت لينا الكبرى، ودينا أصغر من لينا. مين الأصغر في التلاتة؟",["لينا","دينا","ياسمين","هدى"],1,2],["نور أخت دينا الكبرى، وياسمين أصغر من دينا. مين الأصغر في التلاتة؟",["ياسمين","نور","هدى","دينا"],0,2],["لينا أخت دينا الكبرى، ونور أصغر من دينا. مين الأصغر في التلاتة؟",["دينا","نور","لينا","هدى"],1,2],["سارة أخت لينا الكبرى، ودينا أصغر من لينا. مين الأصغر في التلاتة؟",["لينا","ياسمين","دينا","سارة"],2,2],["ياسمين أخت هالة الكبرى، ودينا أصغر من هالة. مين الأصغر في التلاتة؟",["دينا","هالة","ياسمين","منى"],0,2],["ترتيبك الـ 12 من الأول في صف فيه 17 طالب. ترتيبك من الآخر؟",["6","4","5","8"],0,3],["ترتيبك الـ 10 من الأول في صف فيه 40 طالب. ترتيبك من الآخر؟",["33","29","31","32"],2,3],["ترتيبك الـ 3 من الأول في صف فيه 24 طالب. ترتيبك من الآخر؟",["23","21","22","20"],2,3],["ترتيبك الـ 28 من الأول في صف فيه 39 طالب. ترتيبك من الآخر؟",["13","12","14","10"],1,3],["ترتيبك الـ 4 من الأول في صف فيه 33 طالب. ترتيبك من الآخر؟",["32","30","29","28"],1,3],["ترتيبك الـ 12 من الأول في صف فيه 29 طالب. ترتيبك من الآخر؟",["18","19","16","20"],0,3],["ترتيبك الـ 26 من الأول في صف فيه 29 طالب. ترتيبك من الآخر؟",["3","5","4","2"],2,3],["ترتيبك الـ 10 من الأول في صف فيه 21 طالب. ترتيبك من الآخر؟",["12","10","14","11"],0,3],["ترتيبك الـ 7 من الأول في صف فيه 24 طالب. ترتيبك من الآخر؟",["20","17","18","16"],2,3],["ترتيبك الـ 8 من الأول في صف فيه 30 طالب. ترتيبك من الآخر؟",["25","24","22","23"],3,3],["ترتيبك الـ 16 من الأول في صف فيه 19 طالب. ترتيبك من الآخر؟",["5","3","6","4"],3,3],["ترتيبك الـ 3 من الأول في صف فيه 34 طالب. ترتيبك من الآخر؟",["32","34","30","33"],0,3],["ترتيبك الـ 3 من الأول في صف فيه 22 طالب. ترتيبك من الآخر؟",["18","22","19","20"],3,3],["ترتيبك الـ 3 من الأول في صف فيه 25 طالب. ترتيبك من الآخر؟",["21","22","23","24"],2,3],["ترتيبك الـ 10 من الأول في صف فيه 19 طالب. ترتيبك من الآخر؟",["12","11","9","10"],3,3],["ترتيبك الـ 17 من الأول في صف فيه 34 طالب. ترتيبك من الآخر؟",["16","19","18","17"],2,3],["ترتيبك الـ 5 من الأول في صف فيه 28 طالب. ترتيبك من الآخر؟",["23","22","24","25"],2,3],["ترتيبك الـ 35 من الأول في صف فيه 38 طالب. ترتيبك من الآخر؟",["2","3","6","4"],3,3],["ترتيبك الـ 3 من الأول في صف فيه 39 طالب. ترتيبك من الآخر؟",["35","37","39","36"],1,3],["ترتيبك الـ 9 من الأول في صف فيه 17 طالب. ترتيبك من الآخر؟",["10","11","9","7"],2,3],["ترتيبك الـ 24 من الأول في صف فيه 37 طالب. ترتيبك من الآخر؟",["14","12","15","16"],0,3],["ترتيبك الـ 10 من الأول في صف فيه 34 طالب. ترتيبك من الآخر؟",["27","23","24","25"],3,3],["ترتيبك الـ 11 من الأول في صف فيه 26 طالب. ترتيبك من الآخر؟",["15","17","18","16"],3,3],["ترتيبك الـ 9 من الأول في صف فيه 16 طالب. ترتيبك من الآخر؟",["6","8","9","10"],1,3],["ترتيبك الـ 11 من الأول في صف فيه 18 طالب. ترتيبك من الآخر؟",["10","7","8","6"],2,3],["سيارة سرعتها 78 كم/س. تقطع كام كم في 5 ساعة؟",["381","380","397","390"],3,1],["سيارة سرعتها 73 كم/س. تقطع كام كم في 5 ساعة؟",["375","388","365","331"],2,1],["سيارة سرعتها 65 كم/س. تقطع كام كم في 3 ساعة؟",["169","181","195","212"],2,1],["سيارة سرعتها 73 كم/س. تقطع كام كم في 4 ساعة؟",["277","299","308","292"],3,1],["سيارة سرعتها 45 كم/س. تقطع كام كم في 5 ساعة؟",["217","259","225","203"],2,1],["سيارة سرعتها 47 كم/س. تقطع كام كم في 2 ساعة؟",["70","86","64","94"],3,1],["سيارة سرعتها 46 كم/س. تقطع كام كم في 2 ساعة؟",["112","91","92","56"],2,1],["سيارة سرعتها 61 كم/س. تقطع كام كم في 4 ساعة؟",["244","254","227","239"],0,1],["سيارة سرعتها 67 كم/س. تقطع كام كم في 2 ساعة؟",["134","113","132","144"],0,1],["سيارة سرعتها 81 كم/س. تقطع كام كم في 5 ساعة؟",["438","405","443","371"],1,1],["سيارة سرعتها 83 كم/س. تقطع كام كم في 4 ساعة؟",["363","332","336","369"],1,1],["سيارة سرعتها 53 كم/س. تقطع كام كم في 4 ساعة؟",["190","211","235","212"],3,1],["سيارة سرعتها 41 كم/س. تقطع كام كم في 3 ساعة؟",["147","152","123","112"],2,1],["سيارة سرعتها 80 كم/س. تقطع كام كم في 2 ساعة؟",["190","197","160","124"],2,1],["سيارة سرعتها 68 كم/س. تقطع كام كم في 2 ساعة؟",["109","126","170","136"],3,1],["كام 25٪ من 320؟",["80","90","88","84"],0,1],["كام 25٪ من 160؟",["34","40","43","30"],1,1],["كام 10٪ من 260؟",["36","21","26","27"],2,1],["كام 20٪ من 60؟",["22","12","11","9"],1,1],["كام 50٪ من 240؟",["115","114","118","120"],3,1],["كام 25٪ من 380؟",["95","96","94","102"],0,1],["كام 10٪ من 200؟",["28","10","20","17"],2,1],["كام 50٪ من 300؟",["143","152","159","150"],3,1],["كام 20٪ من 160؟",["25","41","32","23"],2,1],["كام 25٪ من 360؟",["99","83","95","90"],3,1],["كام 20٪ من 320؟",["74","60","66","64"],3,1],["كام 50٪ من 60؟",["30","22","39","27"],0,1],["كام 20٪ من 300؟",["69","58","60","64"],2,1],["كام 20٪ من 80؟",["16","12","7","24"],0,1],["كام 25٪ من 140؟",["42","35","44","26"],1,1],["كام 50٪ من 100؟",["50","45","54","43"],0,1],["كام 25٪ من 180؟",["35","44","45","50"],2,1],["كام 50٪ من 180؟",["90","85","93","96"],0,1],["كام 10٪ من 300؟",["35","24","30","33"],2,1],["كام 10٪ من 220؟",["12","17","28","22"],3,1],["كام 20٪ من 340؟",["78","68","77","73"],1,1],["كام 50٪ من 360؟",["170","185","180","176"],2,1],["كام 25٪ من 400؟",["91","106","100","97"],2,1],["كام 50٪ من 200؟",["99","102","96","100"],3,1],["كام 20٪ من 260؟",["52","53","45","62"],0,1],["عمر أب 25 سنة، وعمر ابنه 2 سنة. بعد 3 سنين مجموع عمريهما كام؟",["41","38","33","27"],2,2],["عمر أب 38 سنة، وعمر ابنه 2 سنة. بعد 3 سنين مجموع عمريهما كام؟",["40","52","46","50"],2,2],["عمر أب 20 سنة، وعمر ابنه 7 سنة. بعد 5 سنين مجموع عمريهما كام؟",["36","35","37","45"],2,2],["عمر أب 41 سنة، وعمر ابنه 8 سنة. بعد 6 سنين مجموع عمريهما كام؟",["61","54","55","57"],0,2],["عمر أب 31 سنة، وعمر ابنه 14 سنة. بعد 3 سنين مجموع عمريهما كام؟",["56","51","49","44"],1,2],["عمر أب 22 سنة، وعمر ابنه 11 سنة. بعد 5 سنين مجموع عمريهما كام؟",["47","36","50","43"],3,2],["عمر أب 43 سنة، وعمر ابنه 3 سنة. بعد 4 سنين مجموع عمريهما كام؟",["47","61","54","52"],2,2],["عمر أب 50 سنة، وعمر ابنه 14 سنة. بعد 2 سنين مجموع عمريهما كام؟",["70","65","62","68"],3,2],["عمر أب 57 سنة، وعمر ابنه 19 سنة. بعد 5 سنين مجموع عمريهما كام؟",["87","86","88","92"],1,2],["عمر أب 28 سنة، وعمر ابنه 4 سنة. بعد 5 سنين مجموع عمريهما كام؟",["38","42","45","46"],1,2],["عمر أب 34 سنة، وعمر ابنه 8 سنة. بعد 5 سنين مجموع عمريهما كام؟",["52","47","48","49"],0,2],["عمر أب 31 سنة، وعمر ابنه 5 سنة. بعد 5 سنين مجموع عمريهما كام؟",["46","41","43","44"],0,2],["عمر أب 56 سنة، وعمر ابنه 2 سنة. بعد 6 سنين مجموع عمريهما كام؟",["70","64","62","78"],0,2],["عمر أب 46 سنة، وعمر ابنه 2 سنة. بعد 3 سنين مجموع عمريهما كام؟",["54","56","48","58"],0,2],["عمر أب 38 سنة، وعمر ابنه 17 سنة. بعد 2 سنين مجموع عمريهما كام؟",["64","59","65","51"],1,2],["عمر أب 21 سنة، وعمر ابنه 12 سنة. بعد 5 سنين مجموع عمريهما كام؟",["46","39","42","43"],3,2],["عمر أب 21 سنة، وعمر ابنه 2 سنة. بعد 5 سنين مجموع عمريهما كام؟",["33","36","39","29"],0,2],["عمر أب 49 سنة، وعمر ابنه 10 سنة. بعد 3 سنين مجموع عمريهما كام؟",["62","63","70","65"],3,2],["عمر أب 59 سنة، وعمر ابنه 14 سنة. بعد 5 سنين مجموع عمريهما كام؟",["83","75","82","90"],0,2],["عمر أب 47 سنة، وعمر ابنه 5 سنة. بعد 5 سنين مجموع عمريهما كام؟",["63","62","67","69"],1,2],["3 عمال بيخلصوا شغلانة في 9 أيام. كام يوم هياخد 6 عمال بنفس السرعة؟",["4.5","5.5","3.5","11"],0,3],["5 عمال بيخلصوا شغلانة في 6 أيام. كام يوم هياخد 10 عمال بنفس السرعة؟",["6","3","8","2"],1,3],["2 عمال بيخلصوا شغلانة في 5 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["10","2.5","3.5","5"],1,3],["2 عمال بيخلصوا شغلانة في 7 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["4.5","14","2.5","3.5"],3,3],["2 عمال بيخلصوا شغلانة في 10 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["4","12","5","10"],2,3],["2 عمال بيخلصوا شغلانة في 4 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["3","1","6","2"],3,3],["5 عمال بيخلصوا شغلانة في 8 أيام. كام يوم هياخد 10 عمال بنفس السرعة؟",["4","3","16","10"],0,3],["2 عمال بيخلصوا شغلانة في 2 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["4","2","3","1"],3,3],["3 عمال بيخلصوا شغلانة في 3 أيام. كام يوم هياخد 6 عمال بنفس السرعة؟",["1.5","2.5","3","6"],0,3],["6 عمال بيخلصوا شغلانة في 10 أيام. كام يوم هياخد 12 عمال بنفس السرعة؟",["5","12","10","6"],0,3],["2 عمال بيخلصوا شغلانة في 3 أيام. كام يوم هياخد 4 عمال بنفس السرعة؟",["6","2.5","1.5","0.5"],2,3],["5 عمال بيخلصوا شغلانة في 4 أيام. كام يوم هياخد 10 عمال بنفس السرعة؟",["6","4","8","2"],3,3],["3 عمال بيخلصوا شغلانة في 5 أيام. كام يوم هياخد 6 عمال بنفس السرعة؟",["3.5","2.5","10","5"],1,3],["6 عمال بيخلصوا شغلانة في 2 أيام. كام يوم هياخد 12 عمال بنفس السرعة؟",["4","1","2","3"],1,3],["6 عمال بيخلصوا شغلانة في 6 أيام. كام يوم هياخد 12 عمال بنفس السرعة؟",["12","2","3","8"],2,3],["اشتريت 4 كراريس بسعر 15 جنيه للواحد ودفعت 81 جنيه. الباقي ليك كام؟",["13","26","20","21"],3,1],["اشتريت 4 كراريس بسعر 13 جنيه للواحد ودفعت 69 جنيه. الباقي ليك كام؟",["17","12","15","14"],0,1],["اشتريت 3 كراريس بسعر 26 جنيه للواحد ودفعت 101 جنيه. الباقي ليك كام؟",["29","25","23","17"],2,1],["اشتريت 4 كراريس بسعر 19 جنيه للواحد ودفعت 126 جنيه. الباقي ليك كام؟",["57","50","55","54"],1,1],["اشتريت 4 كراريس بسعر 28 جنيه للواحد ودفعت 139 جنيه. الباقي ليك كام؟",["26","27","35","23"],1,1],["اشتريت 2 كراريس بسعر 29 جنيه للواحد ودفعت 82 جنيه. الباقي ليك كام؟",["19","24","16","31"],1,1],["اشتريت 2 كراريس بسعر 22 جنيه للواحد ودفعت 76 جنيه. الباقي ليك كام؟",["38","27","32","35"],2,1],["اشتريت 6 كراريس بسعر 7 جنيه للواحد ودفعت 59 جنيه. الباقي ليك كام؟",["12","16","17","18"],2,1],["اشتريت 6 كراريس بسعر 11 جنيه للواحد ودفعت 112 جنيه. الباقي ليك كام؟",["38","46","50","52"],1,1],["اشتريت 3 كراريس بسعر 7 جنيه للواحد ودفعت 45 جنيه. الباقي ليك كام؟",["24","19","29","27"],0,1],["اشتريت 5 كراريس بسعر 14 جنيه للواحد ودفعت 86 جنيه. الباقي ليك كام؟",["22","16","24","20"],1,1],["اشتريت 2 كراريس بسعر 23 جنيه للواحد ودفعت 62 جنيه. الباقي ليك كام؟",["10","19","24","16"],3,1],["اشتريت 3 كراريس بسعر 8 جنيه للواحد ودفعت 69 جنيه. الباقي ليك كام؟",["48","45","49","41"],1,1],["اشتريت 2 كراريس بسعر 25 جنيه للواحد ودفعت 65 جنيه. الباقي ليك كام؟",["7","12","15","13"],2,1],["اشتريت 6 كراريس بسعر 29 جنيه للواحد ودفعت 219 جنيه. الباقي ليك كام؟",["45","41","52","39"],0,1],["لو 6 + 7 × 6 = ؟ (ابدأ بالضرب)",["47","49","48","19"],2,1],["لو 6 + 6 × 7 = ؟ (ابدأ بالضرب)",["47","48","19","84"],1,1],["لو 2 + 4 × 6 = ؟ (ابدأ بالضرب)",["26","14","25","27"],0,1],["لو 5 + 6 × 6 = ؟ (ابدأ بالضرب)",["41","66","40","42"],0,1],["لو 2 + 9 × 5 = ؟ (ابدأ بالضرب)",["46","47","16","55"],1,1],["لو 6 + 7 × 7 = ؟ (ابدأ بالضرب)",["56","49","55","91"],2,1],["لو 7 + 3 × 4 = ؟ (ابدأ بالضرب)",["19","14","25","18"],0,1],["لو 7 + 9 × 3 = ؟ (ابدأ بالضرب)",["35","33","48","34"],3,1],["لو 4 + 7 × 9 = ؟ (ابدأ بالضرب)",["67","68","20","37"],0,1],["لو 5 + 3 × 2 = ؟ (ابدأ بالضرب)",["11","16","17","10"],0,1],["لو 5 + 8 × 3 = ؟ (ابدأ بالضرب)",["43","39","30","29"],3,1],["لو 7 + 8 × 3 = ؟ (ابدأ بالضرب)",["30","18","32","31"],3,1],["لو 9 + 2 × 8 = ؟ (ابدأ بالضرب)",["26","24","19","25"],3,1],["لو 6 + 6 × 3 = ؟ (ابدأ بالضرب)",["25","36","24","39"],2,1],["لو 5 + 7 × 7 = ؟ (ابدأ بالضرب)",["53","42","84","54"],3,1],["لو 7 + 8 × 8 = ؟ (ابدأ بالضرب)",["120","64","71","23"],2,1],["لو 4 + 6 × 9 = ؟ (ابدأ بالضرب)",["58","33","59","19"],0,1],["لو 8 + 9 × 6 = ؟ (ابدأ بالضرب)",["61","78","62","23"],2,1],["لو 9 + 5 × 7 = ؟ (ابدأ بالضرب)",["43","52","21","44"],3,1],["لو 5 + 4 × 2 = ؟ (ابدأ بالضرب)",["22","11","12","13"],3,1],["النهارده الأحد. بعد 8 يوم هيكون يوم إيه؟",["التلات","الأربع","السبت","الإتنين"],3,2],["النهارده الخميس. بعد 6 يوم هيكون يوم إيه؟",["الأحد","الأربع","الجمعة","الخميس"],1,2],["النهارده الجمعة. بعد 4 يوم هيكون يوم إيه؟",["الأحد","الأربع","الجمعة","التلات"],3,2],["النهارده الأربع. بعد 8 يوم هيكون يوم إيه؟",["الأحد","التلات","السبت","الخميس"],3,2],["النهارده الجمعة. بعد 15 يوم هيكون يوم إيه؟",["السبت","التلات","الإتنين","الأربع"],0,2],["النهارده الأحد. بعد 9 يوم هيكون يوم إيه؟",["التلات","الجمعة","الخميس","السبت"],0,2],["النهارده الجمعة. بعد 11 يوم هيكون يوم إيه؟",["التلات","الخميس","الأحد","الجمعة"],0,2],["النهارده التلات. بعد 18 يوم هيكون يوم إيه؟",["الإتنين","الخميس","الجمعة","السبت"],3,2],["النهارده الجمعة. بعد 18 يوم هيكون يوم إيه؟",["الجمعة","التلات","الأربع","الأحد"],1,2],["النهارده الخميس. بعد 11 يوم هيكون يوم إيه؟",["الجمعة","الإتنين","الخميس","الأحد"],1,2],["النهارده الأربع. بعد 5 يوم هيكون يوم إيه؟",["السبت","الجمعة","الأحد","الإتنين"],3,2],["النهارده التلات. بعد 13 يوم هيكون يوم إيه؟",["الجمعة","الإتنين","الأحد","السبت"],1,2],["النهارده السبت. بعد 15 يوم هيكون يوم إيه؟",["الإتنين","الجمعة","الأحد","الأربع"],2,2],["النهارده السبت. بعد 12 يوم هيكون يوم إيه؟",["التلات","الأحد","الخميس","الجمعة"],2,2],["النهارده الإتنين. بعد 17 يوم هيكون يوم إيه؟",["السبت","الجمعة","الإتنين","الخميس"],3,2],["النهارده الجمعة. بعد 5 يوم هيكون يوم إيه؟",["الإتنين","الجمعة","الأربع","التلات"],2,2],["النهارده الإتنين. بعد 11 يوم هيكون يوم إيه؟",["الجمعة","السبت","الإتنين","التلات"],0,2],["النهارده الأحد. بعد 20 يوم هيكون يوم إيه؟",["الخميس","الأربع","التلات","السبت"],3,2],["النهارده الخميس. بعد 19 يوم هيكون يوم إيه؟",["الجمعة","التلات","السبت","الأربع"],1,2],["النهارده السبت. بعد 7 يوم هيكون يوم إيه؟",["الأحد","الأربع","السبت","التلات"],2,2],["النهارده الجمعة. بعد 7 يوم هيكون يوم إيه؟",["الخميس","الجمعة","السبت","الأحد"],1,2],["النهارده السبت. بعد 2 يوم هيكون يوم إيه؟",["التلات","الأحد","السبت","الإتنين"],3,2],["النهارده السبت. بعد 3 يوم هيكون يوم إيه؟",["الأربع","التلات","السبت","الأحد"],1,2],["النهارده الجمعة. بعد 10 يوم هيكون يوم إيه؟",["الإتنين","الأربع","السبت","الجمعة"],0,2],["النهارده الأربع. بعد 18 يوم هيكون يوم إيه؟",["الأربع","الأحد","الجمعة","الخميس"],1,2],["النهارده التلات. بعد 12 يوم هيكون يوم إيه؟",["السبت","التلات","الأحد","الخميس"],2,2],["النهارده الأحد. بعد 17 يوم هيكون يوم إيه؟",["الأربع","الأحد","الخميس","الجمعة"],0,2],["النهارده التلات. بعد 2 يوم هيكون يوم إيه؟",["السبت","الأربع","الخميس","التلات"],2,2],["النهارده الخميس. بعد 12 يوم هيكون يوم إيه؟",["الخميس","الأربع","التلات","الأحد"],2,2],["النهارده الخميس. بعد 8 يوم هيكون يوم إيه؟",["السبت","الخميس","الإتنين","الجمعة"],3,2],["النهارده الأربع. بعد 2 يوم هيكون يوم إيه؟",["الأربع","التلات","السبت","الجمعة"],3,2],["النهارده الجمعة. بعد 13 يوم هيكون يوم إيه؟",["الإتنين","التلات","الخميس","السبت"],2,2],["النهارده الإتنين. بعد 13 يوم هيكون يوم إيه؟",["الإتنين","السبت","الجمعة","الأحد"],3,2],["النهارده الأربع. بعد 19 يوم هيكون يوم إيه؟",["الخميس","الجمعة","التلات","الإتنين"],3,2],["النهارده السبت. بعد 13 يوم هيكون يوم إيه؟",["التلات","الإتنين","الجمعة","الأربع"],2,2],["النهارده الأربع. بعد 9 يوم هيكون يوم إيه؟",["التلات","السبت","الخميس","الجمعة"],3,2],["النهارده الأحد. بعد 15 يوم هيكون يوم إيه؟",["الإتنين","الخميس","الأحد","التلات"],0,2],["النهارده الجمعة. بعد 12 يوم هيكون يوم إيه؟",["الإتنين","الأربع","السبت","الجمعة"],1,2],["النهارده الجمعة. بعد 16 يوم هيكون يوم إيه؟",["الخميس","التلات","السبت","الأحد"],3,2],["النهارده التلات. بعد 6 يوم هيكون يوم إيه؟",["الجمعة","التلات","الأربع","الإتنين"],3,2],["النهارده التلات. من 7 يوم كان يوم إيه؟",["الأحد","الخميس","الجمعة","التلات"],3,2],["النهارده الجمعة. من 6 يوم كان يوم إيه؟",["السبت","الإتنين","الأحد","الأربع"],0,2],["النهارده الإتنين. من 2 يوم كان يوم إيه؟",["التلات","الجمعة","الخميس","السبت"],3,2],["النهارده السبت. من 20 يوم كان يوم إيه؟",["الأربع","الإتنين","الأحد","السبت"],2,2],["النهارده الخميس. من 18 يوم كان يوم إيه؟",["الأحد","الجمعة","التلات","الإتنين"],0,2],["النهارده التلات. من 16 يوم كان يوم إيه؟",["السبت","الأحد","التلات","الجمعة"],1,2],["النهارده السبت. من 10 يوم كان يوم إيه؟",["التلات","الخميس","الأربع","السبت"],2,2],["النهارده الأربع. من 10 يوم كان يوم إيه؟",["السبت","الخميس","الأربع","الأحد"],3,2],["النهارده السبت. من 11 يوم كان يوم إيه؟",["الأحد","الخميس","الإتنين","التلات"],3,2],["النهارده الإتنين. من 17 يوم كان يوم إيه؟",["الأربع","التلات","الإتنين","الجمعة"],3,2],["النهارده السبت. من 13 يوم كان يوم إيه؟",["الإتنين","الأحد","الجمعة","التلات"],1,2],["النهارده الأحد. من 15 يوم كان يوم إيه؟",["التلات","الأربع","السبت","الخميس"],2,2],["النهارده الإتنين. من 9 يوم كان يوم إيه؟",["الأربع","السبت","الخميس","التلات"],1,2],["النهارده الجمعة. من 11 يوم كان يوم إيه؟",["الإتنين","السبت","التلات","الخميس"],0,2],["النهارده الجمعة. من 17 يوم كان يوم إيه؟",["السبت","التلات","الأحد","الإتنين"],1,2],["النهارده السبت. من 18 يوم كان يوم إيه؟",["السبت","التلات","الأربع","الجمعة"],1,2],["النهارده الجمعة. من 2 يوم كان يوم إيه؟",["الإتنين","الأربع","الجمعة","التلات"],1,2],["النهارده التلات. من 19 يوم كان يوم إيه؟",["الخميس","الأحد","الجمعة","السبت"],0,2],["النهارده السبت. من 17 يوم كان يوم إيه؟",["الجمعة","الإتنين","السبت","الأربع"],3,2],["النهارده الإتنين. من 19 يوم كان يوم إيه؟",["الجمعة","الخميس","الأحد","الأربع"],3,2],["النهارده السبت. من 15 يوم كان يوم إيه؟",["الأربع","الخميس","الجمعة","التلات"],2,2],["النهارده الجمعة. من 18 يوم كان يوم إيه؟",["الأحد","السبت","الإتنين","الأربع"],2,2],["النهارده التلات. من 9 يوم كان يوم إيه؟",["الأحد","السبت","الإتنين","التلات"],0,2],["النهارده الإتنين. من 8 يوم كان يوم إيه؟",["التلات","الأربع","الأحد","الجمعة"],2,2],["النهارده الجمعة. من 14 يوم كان يوم إيه؟",["الخميس","الجمعة","الأربع","الأحد"],1,2],["النهارده الأحد. من 20 يوم كان يوم إيه؟",["الأربع","الإتنين","التلات","الأحد"],1,2],["النهارده التلات. من 17 يوم كان يوم إيه؟",["السبت","الخميس","الأربع","الجمعة"],0,2],["النهارده التلات. من 2 يوم كان يوم إيه؟",["الجمعة","السبت","الإتنين","الأحد"],3,2],["النهارده السبت. من 19 يوم كان يوم إيه؟",["الأحد","الخميس","الجمعة","الإتنين"],3,2],["النهارده الأحد. من 4 يوم كان يوم إيه؟",["الخميس","التلات","الأربع","السبت"],2,2],["النهارده التلات. من 4 يوم كان يوم إيه؟",["السبت","التلات","الأربع","الجمعة"],3,2],["النهارده الإتنين. من 6 يوم كان يوم إيه؟",["التلات","الأربع","الجمعة","الخميس"],0,2],["النهارده الأحد. من 16 يوم كان يوم إيه؟",["الإتنين","الجمعة","الخميس","الأربع"],1,2],["النهارده الخميس. من 8 يوم كان يوم إيه؟",["الأحد","التلات","الأربع","الإتنين"],2,2],["النهارده الجمعة. من 8 يوم كان يوم إيه؟",["الأحد","الإتنين","السبت","الخميس"],3,2],["النهارده الجمعة. من 16 يوم كان يوم إيه؟",["التلات","الخميس","الأربع","الإتنين"],2,2],["النهارده الأربع. من 2 يوم كان يوم إيه؟",["السبت","التلات","الإتنين","الأربع"],2,2],["النهارده الخميس. من 7 يوم كان يوم إيه؟",["الأحد","الأربع","الخميس","الجمعة"],2,2],["النهارده السبت. من 7 يوم كان يوم إيه؟",["السبت","الإتنين","الخميس","الأحد"],0,2],["النهارده الجمعة. من 3 يوم كان يوم إيه؟",["الأربع","الإتنين","التلات","الخميس"],2,2],["أيّ كلمة مختلفة عن الباقي؟ بصل ، غزال ، نمر ، أسد",["بصل","نمر","أسد","غزال"],0,1],["أيّ كلمة مختلفة عن الباقي؟ أذن ، رجل ، المغرب ، يد",["يد","أذن","رجل","المغرب"],3,1],["أيّ كلمة مختلفة عن الباقي؟ أخضر ، بنفسجي ، محامي ، برتقالي",["محامي","بنفسجي","برتقالي","أخضر"],0,1],["أيّ كلمة مختلفة عن الباقي؟ دراجة ، مركب ، سيارة ، أزرق",["سيارة","مركب","أزرق","دراجة"],2,1],["أيّ كلمة مختلفة عن الباقي؟ حصان ، ذئب ، أسد ، بطة",["بطة","أسد","ذئب","حصان"],0,1],["أيّ كلمة مختلفة عن الباقي؟ أذن ، ركبة ، بومة ، رجل",["ركبة","أذن","رجل","بومة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ المغرب ، يد ، مصر ، السعودية",["يد","مصر","المغرب","السعودية"],0,1],["أيّ كلمة مختلفة عن الباقي؟ ماركر ، قلم رصاص ، فحم ، بطة",["ماركر","قلم رصاص","بطة","فحم"],2,1],["أيّ كلمة مختلفة عن الباقي؟ محامي ، نجار ، قلم رصاص ، معلم",["نجار","قلم رصاص","معلم","محامي"],1,1],["أيّ كلمة مختلفة عن الباقي؟ الكويت ، مصر ، جمل ، تونس",["مصر","الكويت","جمل","تونس"],2,1],["أيّ كلمة مختلفة عن الباقي؟ الزهرة ، ذئب ، المشتري ، نبتون",["الزهرة","نبتون","ذئب","المشتري"],2,1],["أيّ كلمة مختلفة عن الباقي؟ كتف ، المشتري ، ركبة ، أذن",["كتف","أذن","المشتري","ركبة"],2,1],["أيّ كلمة مختلفة عن الباقي؟ غزال ، المشتري ، عطارد ، المريخ",["المشتري","المريخ","غزال","عطارد"],2,1],["أيّ كلمة مختلفة عن الباقي؟ صقر ، عصفور ، بطة ، أصفر",["صقر","بطة","أصفر","عصفور"],2,1],["أيّ كلمة مختلفة عن الباقي؟ نسر ، عصفور ، حمامة ، فلفل",["فلفل","حمامة","عصفور","نسر"],0,1],["أيّ كلمة مختلفة عن الباقي؟ عين ، المشتري ، أذن ، كتف",["أذن","المشتري","عين","كتف"],1,1],["أيّ كلمة مختلفة عن الباقي؟ زحل ، عطارد ، نبتون ، تفاح",["تفاح","نبتون","عطارد","زحل"],0,1],["أيّ كلمة مختلفة عن الباقي؟ كوسة ، طيارة ، قطار ، مركب",["قطار","مركب","طيارة","كوسة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ زحل ، حصان ، ذئب ، فيل",["فيل","ذئب","حصان","زحل"],3,1],["أيّ كلمة مختلفة عن الباقي؟ عُمان ، أحمر ، الكويت ، مصر",["عُمان","الكويت","مصر","أحمر"],3,1],["أيّ كلمة مختلفة عن الباقي؟ بطة ، سيارة ، دراجة ، أتوبيس",["دراجة","أتوبيس","بطة","سيارة"],2,1],["أيّ كلمة مختلفة عن الباقي؟ أخضر ، بنفسجي ، أزرق ، طبيب",["طبيب","أخضر","بنفسجي","أزرق"],0,1],["أيّ كلمة مختلفة عن الباقي؟ موز ، خوخ ، معلم ، رمان",["رمان","موز","خوخ","معلم"],3,1],["أيّ كلمة مختلفة عن الباقي؟ غزال ، نمر ، ذئب ، نبتون",["نمر","ذئب","نبتون","غزال"],2,1],["أيّ كلمة مختلفة عن الباقي؟ المغرب ، السعودية ، الأردن ، رمان",["الأردن","المغرب","السعودية","رمان"],3,1],["أيّ كلمة مختلفة عن الباقي؟ مركب ، بصل ، جزر ، كوسة",["مركب","جزر","بصل","كوسة"],0,1],["أيّ كلمة مختلفة عن الباقي؟ رمان ، بطة ، حمامة ، عصفور",["رمان","عصفور","بطة","حمامة"],0,1],["أيّ كلمة مختلفة عن الباقي؟ نسر ، ماركر ، قلم رصاص ، طباشير",["قلم رصاص","ماركر","طباشير","نسر"],3,1],["أيّ كلمة مختلفة عن الباقي؟ ميكانيكي ، ذئب ، جمل ، حصان",["حصان","ذئب","ميكانيكي","جمل"],2,1],["أيّ كلمة مختلفة عن الباقي؟ كتف ، أذن ، يد ، بطيخ",["كتف","بطيخ","أذن","يد"],1,1],["أيّ كلمة مختلفة عن الباقي؟ طبيب ، ميكانيكي ، حصان ، مهندس",["طبيب","ميكانيكي","مهندس","حصان"],3,1],["أيّ كلمة مختلفة عن الباقي؟ بومة ، السعودية ، مصر ، الكويت",["مصر","الكويت","بومة","السعودية"],2,1],["أيّ كلمة مختلفة عن الباقي؟ عُمان ، الأردن ، الكويت ، نمر",["الأردن","عُمان","نمر","الكويت"],2,1],["أيّ كلمة مختلفة عن الباقي؟ الزهرة ، محامي ، عطارد ، المريخ",["الزهرة","عطارد","المريخ","محامي"],3,1],["أيّ كلمة مختلفة عن الباقي؟ نبتون ، عطارد ، أذن ، المريخ",["المريخ","نبتون","أذن","عطارد"],2,1],["أيّ كلمة مختلفة عن الباقي؟ تونس ، السعودية ، أذن ، المغرب",["المغرب","السعودية","تونس","أذن"],3,1],["أيّ كلمة مختلفة عن الباقي؟ طيارة ، سيارة ، دراجة ، عنب",["دراجة","عنب","سيارة","طيارة"],1,1],["أيّ كلمة مختلفة عن الباقي؟ المغرب ، مصر ، السعودية ، بصل",["السعودية","بصل","المغرب","مصر"],1,1],["أيّ كلمة مختلفة عن الباقي؟ أذن ، يد ، جمل ، كتف",["يد","جمل","أذن","كتف"],1,1],["أيّ كلمة مختلفة عن الباقي؟ فيل ، مركب ، قطار ، سيارة",["مركب","سيارة","فيل","قطار"],2,1],["أيّ كلمة مختلفة عن الباقي؟ غزال ، نمر ، أسد ، نبتون",["نبتون","غزال","أسد","نمر"],0,1],["أيّ كلمة مختلفة عن الباقي؟ بطة ، نسر ، عصفور ، طباشير",["عصفور","بطة","نسر","طباشير"],3,1],["أيّ كلمة مختلفة عن الباقي؟ قلم رصاص ، قلم ، عنب ، فحم",["عنب","قلم","قلم رصاص","فحم"],0,1],["أيّ كلمة مختلفة عن الباقي؟ عطارد ، نبتون ، كوسة ، المريخ",["المريخ","عطارد","نبتون","كوسة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ تفاح ، الأردن ، عنب ، موز",["الأردن","عنب","موز","تفاح"],0,1],["أيّ كلمة مختلفة عن الباقي؟ المغرب ، عُمان ، الأردن ، ماركر",["عُمان","المغرب","الأردن","ماركر"],3,1],["أيّ كلمة مختلفة عن الباقي؟ رجل ، سيارة ، كتف ، عين",["سيارة","رجل","عين","كتف"],0,1],["أيّ كلمة مختلفة عن الباقي؟ كتف ، يد ، رجل ، أحمر",["كتف","يد","رجل","أحمر"],3,1],["أيّ كلمة مختلفة عن الباقي؟ حصان ، جمل ، غزال ، طماطم",["حصان","جمل","غزال","طماطم"],3,1],["أيّ كلمة مختلفة عن الباقي؟ طباشير ، قلم رصاص ، ماركر ، مصر",["مصر","ماركر","قلم رصاص","طباشير"],0,1],["أيّ كلمة مختلفة عن الباقي؟ كتف ، ركبة ، يد ، المغرب",["كتف","يد","ركبة","المغرب"],3,1],["أيّ كلمة مختلفة عن الباقي؟ خوخ ، بصل ، بطيخ ، عنب",["عنب","بطيخ","خوخ","بصل"],3,1],["أيّ كلمة مختلفة عن الباقي؟ رمان ، المريخ ، الزهرة ، المشتري",["المريخ","المشتري","رمان","الزهرة"],2,1],["أيّ كلمة مختلفة عن الباقي؟ بومة ، بطة ، كوسة ، حمامة",["كوسة","بومة","حمامة","بطة"],0,1],["أيّ كلمة مختلفة عن الباقي؟ بطة ، تفاح ، خوخ ، بطيخ",["تفاح","بطة","بطيخ","خوخ"],1,1],["أيّ كلمة مختلفة عن الباقي؟ المشتري ، نبتون ، حصان ، عطارد",["حصان","نبتون","المشتري","عطارد"],0,1],["أيّ كلمة مختلفة عن الباقي؟ خوخ ، مانجو ، تفاح ، نبتون",["تفاح","مانجو","خوخ","نبتون"],3,1],["أيّ كلمة مختلفة عن الباقي؟ طماطم ، مركب ، دراجة ، سيارة",["سيارة","دراجة","طماطم","مركب"],2,1],["أيّ كلمة مختلفة عن الباقي؟ أسد ، فلفل ، باذنجان ، طماطم",["أسد","طماطم","فلفل","باذنجان"],0,1],["أيّ كلمة مختلفة عن الباقي؟ أحمر ، أزرق ، بنفسجي ، حصان",["بنفسجي","حصان","أزرق","أحمر"],1,1],["أيّ كلمة مختلفة عن الباقي؟ فحم ، قلم رصاص ، زحل ، قلم",["قلم","فحم","زحل","قلم رصاص"],2,1],["أيّ كلمة مختلفة عن الباقي؟ موز ، المريخ ، رمان ، خوخ",["المريخ","موز","رمان","خوخ"],0,1],["أيّ كلمة مختلفة عن الباقي؟ حصان ، فحم ، فيل ، ذئب",["فحم","حصان","فيل","ذئب"],0,1],["أيّ كلمة مختلفة عن الباقي؟ باذنجان ، كوسة ، فلفل ، برتقال",["باذنجان","برتقال","كوسة","فلفل"],1,1],["أيّ كلمة مختلفة عن الباقي؟ دراجة ، سيارة ، قطار ، أصفر",["قطار","سيارة","أصفر","دراجة"],2,1],["أيّ كلمة مختلفة عن الباقي؟ فحم ، مركب ، طيارة ، سيارة",["سيارة","طيارة","فحم","مركب"],2,1],["أيّ كلمة مختلفة عن الباقي؟ طبيب ، كتف ، عين ، يد",["عين","كتف","طبيب","يد"],2,1],["أيّ كلمة مختلفة عن الباقي؟ الكويت ، السعودية ، مصر ، نسر",["مصر","الكويت","نسر","السعودية"],2,1],["أيّ كلمة مختلفة عن الباقي؟ عين ، حمامة ، كتف ، رجل",["عين","كتف","حمامة","رجل"],2,1],["أيّ كلمة مختلفة عن الباقي؟ طباشير ، بومة ، صقر ، عصفور",["بومة","صقر","طباشير","عصفور"],2,1],["أيّ كلمة مختلفة عن الباقي؟ صقر ، حمامة ، ميكانيكي ، بومة",["حمامة","ميكانيكي","صقر","بومة"],1,1],["أيّ كلمة مختلفة عن الباقي؟ الزهرة ، زحل ، عطارد ، أتوبيس",["عطارد","زحل","الزهرة","أتوبيس"],3,1],["أيّ كلمة مختلفة عن الباقي؟ أسد ، خوخ ، موز ، تفاح",["أسد","تفاح","موز","خوخ"],0,1],["أيّ كلمة مختلفة عن الباقي؟ قطار ، فحم ، دراجة ، سيارة",["دراجة","فحم","سيارة","قطار"],1,1],["أيّ كلمة مختلفة عن الباقي؟ صقر ، أصفر ، بنفسجي ، برتقالي",["صقر","برتقالي","أصفر","بنفسجي"],0,1],["أيّ كلمة مختلفة عن الباقي؟ خيار ، حمامة ، باذنجان ، فلفل",["باذنجان","حمامة","فلفل","خيار"],1,1],["أيّ كلمة مختلفة عن الباقي؟ دراجة ، نسر ، عصفور ، حمامة",["نسر","دراجة","عصفور","حمامة"],1,1],["أيّ كلمة مختلفة عن الباقي؟ ميكانيكي ، محامي ، أتوبيس ، طبيب",["محامي","أتوبيس","طبيب","ميكانيكي"],1,1],["أيّ كلمة مختلفة عن الباقي؟ زحل ، السعودية ، الكويت ، الأردن",["الأردن","زحل","السعودية","الكويت"],1,1],["أيّ كلمة مختلفة عن الباقي؟ سيارة ، معلم ، ميكانيكي ، محامي",["محامي","سيارة","معلم","ميكانيكي"],1,1],["أيّ كلمة مختلفة عن الباقي؟ المشتري ، ماركر ، فحم ، قلم",["ماركر","قلم","المشتري","فحم"],2,1],["أيّ كلمة مختلفة عن الباقي؟ ذئب ، أسد ، رجل ، فيل",["ذئب","رجل","أسد","فيل"],1,1],["أيّ كلمة مختلفة عن الباقي؟ مهندس ، نجار ، ميكانيكي ، السعودية",["مهندس","ميكانيكي","السعودية","نجار"],2,1],["أيّ كلمة مختلفة عن الباقي؟ فحم ، قلم ، قلم رصاص ، طيارة",["طيارة","قلم رصاص","فحم","قلم"],0,1],["أيّ كلمة مختلفة عن الباقي؟ أذن ، ركبة ، كتف ، الزهرة",["ركبة","أذن","كتف","الزهرة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ مركب ، جمل ، غزال ، أسد",["جمل","أسد","مركب","غزال"],2,1],["أيّ كلمة مختلفة عن الباقي؟ عُمان ، المغرب ، قطار ، السعودية",["السعودية","عُمان","قطار","المغرب"],2,1],["أيّ كلمة مختلفة عن الباقي؟ الكويت ، بنفسجي ، عُمان ، المغرب",["عُمان","المغرب","الكويت","بنفسجي"],3,1],["أيّ كلمة مختلفة عن الباقي؟ دراجة ، عين ، يد ، أذن",["أذن","عين","دراجة","يد"],2,1],["أيّ كلمة مختلفة عن الباقي؟ سيارة ، معلم ، محامي ، نجار",["معلم","نجار","سيارة","محامي"],2,1],["أيّ كلمة مختلفة عن الباقي؟ نمر ، أسد ، ذئب ، دراجة",["نمر","دراجة","أسد","ذئب"],1,1],["أيّ كلمة مختلفة عن الباقي؟ مهندس ، نجار ، محامي ، بطة",["محامي","نجار","مهندس","بطة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ خوخ ، رمان ، عنب ، كوسة",["خوخ","عنب","رمان","كوسة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ طبيب ، نجار ، معلم ، عطارد",["طبيب","معلم","نجار","عطارد"],3,1],["أيّ كلمة مختلفة عن الباقي؟ يد ، أذن ، فحم ، ركبة",["فحم","أذن","يد","ركبة"],0,1],["أيّ كلمة مختلفة عن الباقي؟ غزال ، ذئب ، تونس ، حصان",["غزال","ذئب","حصان","تونس"],3,1],["أيّ كلمة مختلفة عن الباقي؟ حصان ، سيارة ، دراجة ، أتوبيس",["سيارة","دراجة","حصان","أتوبيس"],2,1],["أيّ كلمة مختلفة عن الباقي؟ أتوبيس ، مركب ، أذن ، دراجة",["دراجة","أذن","أتوبيس","مركب"],1,1],["أيّ كلمة مختلفة عن الباقي؟ نسر ، نجار ، حمامة ، بطة",["بطة","حمامة","نسر","نجار"],3,1],["أيّ كلمة مختلفة عن الباقي؟ أتوبيس ، طيارة ، كتف ، دراجة",["طيارة","كتف","أتوبيس","دراجة"],1,1],["أيّ كلمة مختلفة عن الباقي؟ رمان ، برتقالي ، خوخ ، عنب",["عنب","رمان","خوخ","برتقالي"],3,1],["أيّ كلمة مختلفة عن الباقي؟ معلم ، نجار ، برتقال ، مهندس",["برتقال","معلم","مهندس","نجار"],0,1],["أيّ كلمة مختلفة عن الباقي؟ ماركر ، عصفور ، قلم رصاص ، فحم",["قلم رصاص","عصفور","فحم","ماركر"],1,1],["أيّ كلمة مختلفة عن الباقي؟ تفاح ، نسر ، عنب ، بطيخ",["عنب","نسر","تفاح","بطيخ"],1,1],["أيّ كلمة مختلفة عن الباقي؟ تونس ، مصر ، المريخ ، الأردن",["الأردن","مصر","تونس","المريخ"],3,1],["أيّ كلمة مختلفة عن الباقي؟ فيل ، طبيب ، غزال ، أسد",["فيل","غزال","طبيب","أسد"],2,1],["أيّ كلمة مختلفة عن الباقي؟ جزر ، بصل ، باذنجان ، المشتري",["بصل","المشتري","باذنجان","جزر"],1,1],["أيّ كلمة مختلفة عن الباقي؟ عطارد ، المشتري ، بصل ، نبتون",["بصل","عطارد","المشتري","نبتون"],0,1],["أيّ كلمة مختلفة عن الباقي؟ أخضر ، معلم ، مهندس ، طبيب",["أخضر","طبيب","معلم","مهندس"],0,1],["أيّ كلمة مختلفة عن الباقي؟ مركب ، قطار ، كتف ، أتوبيس",["كتف","قطار","أتوبيس","مركب"],0,1],["أيّ كلمة مختلفة عن الباقي؟ بطيخ ، خوخ ، مانجو ، معلم",["خوخ","بطيخ","مانجو","معلم"],3,1],["أيّ كلمة مختلفة عن الباقي؟ نجار ، ميكانيكي ، معلم ، عين",["ميكانيكي","معلم","نجار","عين"],3,1],["أيّ كلمة مختلفة عن الباقي؟ السعودية ، رجل ، عين ، ركبة",["ركبة","السعودية","عين","رجل"],1,1],["أيّ كلمة مختلفة عن الباقي؟ بومة ، ركبة ، عين ، كتف",["ركبة","عين","كتف","بومة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ أخضر ، أحمر ، مانجو ، بنفسجي",["أحمر","أخضر","مانجو","بنفسجي"],2,1],["أيّ كلمة مختلفة عن الباقي؟ قلم رصاص ، فحم ، ماركر ، مركب",["ماركر","فحم","مركب","قلم رصاص"],2,1],["أيّ كلمة مختلفة عن الباقي؟ قلم رصاص ، فحم ، برتقالي ، طباشير",["قلم رصاص","طباشير","فحم","برتقالي"],3,1],["أيّ كلمة مختلفة عن الباقي؟ تفاح ، ركبة ، عنب ، بطيخ",["تفاح","عنب","بطيخ","ركبة"],3,1],["أيّ كلمة مختلفة عن الباقي؟ نبتون ، الكويت ، مصر ، تونس",["الكويت","تونس","نبتون","مصر"],2,1],["أيّ كلمة مختلفة عن الباقي؟ برتقالي ، أصفر ، بنفسجي ، المريخ",["برتقالي","بنفسجي","أصفر","المريخ"],3,1],["مهندس يتبع أي مجموعة؟",["لون","دولة","فاكهة","مهنة"],3,1],["عصفور يتبع أي مجموعة؟",["لون","خضار","فاكهة","طائر"],3,1],["ميكانيكي يتبع أي مجموعة؟",["مهنة","كوكب","لون","فاكهة"],0,1],["جزر يتبع أي مجموعة؟",["خضار","فاكهة","لون","أداة كتابة"],0,1],["برتقالي يتبع أي مجموعة؟",["دولة","كوكب","مركبة","لون"],3,1],["بنفسجي يتبع أي مجموعة؟",["مهنة","كوكب","لون","طائر"],2,1],["زحل يتبع أي مجموعة؟",["كوكب","خضار","طائر","جزء من الجسم"],0,1],["قطار يتبع أي مجموعة؟",["مركبة","حيوان","دولة","جزء من الجسم"],0,1],["مركب يتبع أي مجموعة؟",["فاكهة","مركبة","خضار","مهنة"],1,1],["نسر يتبع أي مجموعة؟",["حيوان","لون","دولة","طائر"],3,1],["نجار يتبع أي مجموعة؟",["دولة","أداة كتابة","مهنة","لون"],2,1],["أزرق يتبع أي مجموعة؟",["لون","طائر","دولة","خضار"],0,1],["عطارد يتبع أي مجموعة؟",["خضار","كوكب","جزء من الجسم","أداة كتابة"],1,1],["طبيب يتبع أي مجموعة؟",["كوكب","فاكهة","خضار","مهنة"],3,1],["صقر يتبع أي مجموعة؟",["جزء من الجسم","كوكب","خضار","طائر"],3,1],["دراجة يتبع أي مجموعة؟",["لون","أداة كتابة","مركبة","جزء من الجسم"],2,1],["قلم رصاص يتبع أي مجموعة؟",["حيوان","جزء من الجسم","أداة كتابة","فاكهة"],2,1],["المغرب يتبع أي مجموعة؟",["مهنة","لون","دولة","فاكهة"],2,1],["المشتري يتبع أي مجموعة؟",["مهنة","دولة","كوكب","حيوان"],2,1],["خيار يتبع أي مجموعة؟",["كوكب","مهنة","خضار","طائر"],2,1],["سيارة يتبع أي مجموعة؟",["فاكهة","مركبة","حيوان","جزء من الجسم"],1,1],["طيارة يتبع أي مجموعة؟",["مركبة","خضار","حيوان","فاكهة"],0,1],["مانجو يتبع أي مجموعة؟",["فاكهة","حيوان","جزء من الجسم","دولة"],0,1],["يد يتبع أي مجموعة؟",["جزء من الجسم","حيوان","كوكب","طائر"],0,1],["غزال يتبع أي مجموعة؟",["حيوان","مهنة","جزء من الجسم","طائر"],0,1],["معلم يتبع أي مجموعة؟",["مهنة","أداة كتابة","دولة","حيوان"],0,1],["فيل يتبع أي مجموعة؟",["دولة","مركبة","حيوان","لون"],2,1],["عُمان يتبع أي مجموعة؟",["دولة","حيوان","خضار","مركبة"],0,1],["الأردن يتبع أي مجموعة؟",["طائر","خضار","دولة","كوكب"],2,1],["جمل يتبع أي مجموعة؟",["أداة كتابة","مركبة","كوكب","حيوان"],3,1],["رمان يتبع أي مجموعة؟",["طائر","مهنة","دولة","فاكهة"],3,1],["ذئب يتبع أي مجموعة؟",["طائر","مهنة","كوكب","حيوان"],3,1],["كوسة يتبع أي مجموعة؟",["أداة كتابة","خضار","فاكهة","جزء من الجسم"],1,1],["أحمر يتبع أي مجموعة؟",["خضار","لون","حيوان","جزء من الجسم"],1,1],["كتف يتبع أي مجموعة؟",["طائر","جزء من الجسم","لون","مركبة"],1,1],["بطة يتبع أي مجموعة؟",["خضار","فاكهة","مهنة","طائر"],3,1],["أذن يتبع أي مجموعة؟",["جزء من الجسم","دولة","أداة كتابة","مركبة"],0,1],["برتقال يتبع أي مجموعة؟",["خضار","طائر","كوكب","فاكهة"],3,1],["أخضر يتبع أي مجموعة؟",["فاكهة","طائر","لون","حيوان"],2,1],["مصر يتبع أي مجموعة؟",["كوكب","دولة","جزء من الجسم","مهنة"],1,1],["طائر : عش مثل نحلة : ؟",["مدرسة","خلية","صورة","قطع"],1,2],["طبيب : مستشفى مثل معلم : ؟",["خلية","حديد","مدرسة","شجرة"],2,2],["قلم : كتابة مثل سكين : ؟",["حذاء","قطع","برد","سماع"],1,2],["عين : نظر مثل أذن : ؟",["هواء","سمع","شفرة","سماع"],1,2],["صيف : حر مثل شتاء : ؟",["برد","شفرة","هواء","سماع"],0,2],["سمكة : ماء مثل طائر : ؟",["خلية","هواء","صورة","حديد"],1,2],["كتاب : قراءة مثل أغنية : ؟",["شجرة","هواء","سماع","قطع"],2,2],["باب : مفتاح مثل خزنة : ؟",["شفرة","سماع","ليل","سمع"],0,2],["نجار : خشب مثل حداد : ؟",["هواء","تبريد","حديد","حذاء"],2,2],["شمس : نهار مثل قمر : ؟",["حديد","خلية","صورة","ليل"],3,2],["يد : قفاز مثل رجل : ؟",["خلية","شفرة","حذاء","برد"],2,2],["فرن : خبز مثل ثلاجة : ؟",["خلية","تبريد","هواء","شجرة"],1,2],["راديو : صوت مثل تلفزيون : ؟",["شجرة","صورة","برد","هواء"],1,2],["مطر : سحاب مثل ثمرة : ؟",["سمع","برد","شجرة","شفرة"],2,2],["كام مربع في مستطيل مقسوم 4 × 2 مربعات صغيرة؟",["10","12","8","6"],2,1],["كام مربع في مستطيل مقسوم 5 × 4 مربعات صغيرة؟",["9","25","22","20"],3,1],["كام مربع في مستطيل مقسوم 4 × 4 مربعات صغيرة؟",["16","20","8","15"],0,1],["كام مربع في مستطيل مقسوم 5 × 3 مربعات صغيرة؟",["15","20","8","18"],0,1],["كام مربع في مستطيل مقسوم 3 × 3 مربعات صغيرة؟",["9","8","11","6"],0,1],["كام مربع في مستطيل مقسوم 4 × 5 مربعات صغيرة؟",["19","9","24","20"],3,1],["كام مربع في مستطيل مقسوم 4 × 6 مربعات صغيرة؟",["28","23","26","24"],3,1],["كام مربع في مستطيل مقسوم 3 × 2 مربعات صغيرة؟",["5","8","6","9"],2,1],["كام مربع في مستطيل مقسوم 6 × 4 مربعات صغيرة؟",["24","23","26","10"],0,1],["كام مربع في مستطيل مقسوم 6 × 3 مربعات صغيرة؟",["18","24","20","9"],0,1],["كام مربع في مستطيل مقسوم 5 × 6 مربعات صغيرة؟",["29","30","36","11"],1,1],["كام مربع في مستطيل مقسوم 2 × 5 مربعات صغيرة؟",["9","12","10","7"],2,1],["كام مربع في مستطيل مقسوم 3 × 6 مربعات صغيرة؟",["17","9","21","18"],3,1],["كام مربع في مستطيل مقسوم 2 × 3 مربعات صغيرة؟",["9","8","6","5"],2,1],["كام مربع في مستطيل مقسوم 3 × 5 مربعات صغيرة؟",["18","20","14","15"],3,1],["لو 4 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["3","6","16","10"],1,3],["لو 12 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["11","132","66","78"],2,3],["لو 8 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["64","36","28","7"],2,3],["لو 7 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["42","28","6","21"],3,3],["لو 9 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["72","45","81","36"],3,3],["لو 11 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["55","110","121","66"],0,3],["لو 5 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["15","10","4","25"],1,3],["لو 10 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["45","55","100","9"],0,3],["لو 6 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["5","15","30","21"],1,3],["لو 3 أشخاص سلّموا على بعض مرة واحدة لكل زوج، كام مصافحة؟",["2","6","3","9"],2,3],["كام عدد زوجي بين 1 و 60؟",["30","29","31","32"],0,2],["كام عدد زوجي بين 1 و 90؟",["90","36","45","44"],2,2],["كام عدد زوجي بين 1 و 30؟",["12","16","17","15"],3,2],["كام عدد زوجي بين 1 و 70؟",["35","34","70","37"],0,2],["كام عدد زوجي بين 1 و 20؟",["20","8","10","12"],2,2],["كام عدد زوجي بين 1 و 80؟",["40","39","41","80"],0,2],["كام عدد زوجي بين 1 و 40؟",["19","40","21","20"],3,2],["كام عدد زوجي بين 1 و 50؟",["27","25","26","50"],1,2],["لو 6 × س + 4 = 28، س = ؟",["1","-1","3","4"],3,2],["لو 5 × س + 16 = 76، س = ؟",["12","15","17","10"],0,2],["لو 2 × س + 19 = 23، س = ؟",["6","1","4","2"],3,2],["لو 2 × س + 8 = 30، س = ؟",["14","10","8","11"],3,2],["لو 2 × س + 9 = 21، س = ؟",["1","6","4","8"],1,2],["لو 5 × س + 4 = 19، س = ؟",["4","8","3","-2"],2,2],["لو 5 × س + 11 = 26، س = ؟",["1","2","3","4"],2,2],["لو 4 × س + 16 = 60، س = ؟",["11","7","8","16"],0,2],["لو 3 × س + 18 = 60، س = ؟",["17","13","14","12"],2,2],["لو 4 × س + 12 = 28، س = ؟",["1","7","0","4"],3,2],["لو 4 × س + 15 = 63، س = ؟",["12","13","16","8"],0,2],["لو 3 × س + 8 = 47، س = ؟",["12","14","10","13"],3,2],["لو 2 × س + 3 = 11، س = ؟",["6","4","2","9"],1,2],["لو 2 × س + 2 = 14، س = ؟",["10","1","6","7"],2,2],["لو 4 × س + 4 = 12، س = ؟",["6","-2","2","7"],2,2],["لو 2 × س + 7 = 11، س = ؟",["-1","2","1","-3"],1,2],["لو 4 × س + 11 = 35، س = ؟",["6","11","7","5"],0,2],["لو 5 × س + 3 = 68، س = ؟",["13","8","12","10"],0,2],["لو 4 × س + 3 = 39، س = ؟",["9","11","8","7"],0,2],["لو 6 × س + 12 = 54، س = ؟",["12","4","7","6"],2,2],["لو 3 × س + 12 = 42، س = ؟",["12","13","10","7"],2,2],["لو 4 × س + 6 = 14، س = ؟",["2","5","-2","0"],0,2],["لو 4 × س + 2 = 50، س = ؟",["16","7","8","12"],3,2],["لو 5 × س + 9 = 54، س = ؟",["5","7","9","14"],2,2],["لو 5 × س + 8 = 58، س = ؟",["15","10","9","14"],1,2],["لو 4 × س + 18 = 30، س = ؟",["2","7","3","-2"],2,2],["لو 4 × س + 13 = 33، س = ؟",["9","4","5","6"],2,2],["لو 2 × س + 8 = 28، س = ؟",["8","10","6","7"],1,2],["لو 2 × س + 17 = 41، س = ؟",["15","16","14","12"],3,2],["لو 4 × س + 4 = 60، س = ؟",["19","14","17","13"],1,2],["مجموع عددين 18 والفرق بينهم 6. العدد الأكبر؟",["16","12","13","9"],1,2],["مجموع عددين 17 والفرق بينهم 5. العدد الأكبر؟",["10","13","15","11"],3,2],["مجموع عددين 13 والفرق بينهم 1. العدد الأكبر؟",["5","7","11","8"],1,2],["مجموع عددين 13 والفرق بينهم 3. العدد الأكبر؟",["5","11","6","8"],3,2],["مجموع عددين 15 والفرق بينهم 9. العدد الأكبر؟",["12","8","10","15"],0,2],["مجموع عددين 14 والفرق بينهم 10. العدد الأكبر؟",["9","12","16","13"],1,2],["مجموع عددين 15 والفرق بينهم 7. العدد الأكبر؟",["11","8","7","10"],0,2],["مجموع عددين 18 والفرق بينهم 4. العدد الأكبر؟",["8","11","14","12"],1,2],["مجموع عددين 17 والفرق بينهم 7. العدد الأكبر؟",["14","16","12","11"],2,2],["مجموع عددين 11 والفرق بينهم 5. العدد الأكبر؟",["9","4","5","8"],3,2],["مجموع عددين 16 والفرق بينهم 6. العدد الأكبر؟",["8","14","11","13"],2,2],["مجموع عددين 17 والفرق بينهم 3. العدد الأكبر؟",["14","10","8","11"],1,2],["مجموع عددين 13 والفرق بينهم 7. العدد الأكبر؟",["10","7","14","9"],0,2],["مجموع عددين 11 والفرق بينهم 7. العدد الأكبر؟",["10","9","5","13"],1,2],["مجموع عددين 18 والفرق بينهم 2. العدد الأكبر؟",["6","13","10","8"],2,2],["مجموع عددين 14 والفرق بينهم 4. العدد الأكبر؟",["9","5","13","8"],0,2],["مجموع عددين 13 والفرق بينهم 9. العدد الأكبر؟",["9","11","7","13"],1,2],["مجموع عددين 10 والفرق بينهم 2. العدد الأكبر؟",["10","6","5","7"],1,2],["مجموع عددين 15 والفرق بينهم 3. العدد الأكبر؟",["7","11","9","10"],2,2],["مجموع عددين 7 والفرق بينهم 3. العدد الأكبر؟",["4","6","5","9"],2,2],["مجموع عددين 8 والفرق بينهم 2. العدد الأكبر؟",["4","1","5","8"],2,2],["مجموع عددين 21 والفرق بينهم 1. العدد الأكبر؟",["9","14","15","11"],3,2],["مجموع عددين 13 والفرق بينهم 5. العدد الأكبر؟",["11","13","5","9"],3,2],["مجموع عددين 9 والفرق بينهم 3. العدد الأكبر؟",["4","8","6","5"],2,2],["مجموع عددين 14 والفرق بينهم 6. العدد الأكبر؟",["10","11","12","8"],0,2],["لو كل الورد أزهار، وبعض الأزهار حمراء، يبقى:",["كل الأزهار ورد","ممكن بعض الورد يكون أحمر","كل الورد أحمر","لا ورد أحمر"],1,3],["لو كل المهندسين متعلمين، وسامي مهندس، يبقى سامي:",["متعلم","مش معروف","طبيب","مش متعلم"],0,1],["أب لابنين، وكل ابن عنده أخت. كام شخص في الأسرة على الأقل؟",["5","6","4","3"],0,3],["أنا في سباق وعدّيت اللي في المركز التاني. أنا في المركز:",["الأول","التاني","الأخير","التالت"],1,2],["كام شهر في السنة فيه 28 يوم؟",["2","1","6","12"],3,2],["لو عندك 3 تفاحات وأخدت منها 2، معاك كام؟",["3","1","5","2"],3,1],["ما هو الشيء الذي كلما أخذت منه كبر؟",["البحر","الجبل","الكتاب","الحفرة"],3,2],["ما هو الشيء الذي يكتب ولا يقرأ؟",["الورقة","الحبر","الكتاب","القلم"],3,1],["ما هو الشيء الذي له أسنان ولا يعض؟",["المشط","الثعبان","الكلب","السمكة"],0,1],["ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟",["القلم","الريح","السحاب","النهر"],2,2],["ما هو الشيء الذي كلما زاد نقص؟",["المال","العلم","العمر","الوزن"],2,2],["راجل بيبص على صورة وقال: أبو اللي في الصورة هو ابن أبويا ومليش إخوات. الصورة لـ:",["أبوه","ابنه","نفسه","أخوه"],1,3],["أي رقم لو ضربناه في أي رقم يطلع نفس الرقم؟ (ناتج صفر)",["1","-1","0","10"],2,2],["كام مرة تقدر تطرح 5 من 25؟",["مرة واحدة (بعدها يبقى 20)","25 مرة","4 مرات","5 مرات"],0,3],["ورقة مطوية نصفين مرتين، كام طبقة؟",["2","8","4","3"],2,2],["إيه اللي ممكن تمسكه من غير ما تلمسه؟",["الظل","الكلام (وعد)","الشمس","الهواء"],1,3],["3 أخوات: عمرو أكبر من حسن، وحسن أكبر من يوسف. من الأوسط؟",["عمرو","حسن","مش معروف","يوسف"],1,1]];</script>
+<script>/* هدوء - واجهة التطبيق (المرحلة الأولى). البيانات على الجهاز فقط. */
+(function () {
+  document.documentElement.setAttribute('dir', 'rtl'); document.documentElement.setAttribute('lang', 'ar');
+  const E = Engine;
+  const KEY = 'hodoo_v1';
+  let mem = null;
+  const $app = document.getElementById('app');
+
+  /* ---------- التخزين ---------- */
+  function load() {
+    try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {}
+    return mem ? JSON.parse(mem) : null;
+  }
+  function save() { const j = JSON.stringify(S); mem = j; try { localStorage.setItem(KEY, j); } catch (e) {} }
+  let S = load() || E.newState();
+  function ensureSup() { if (S.prefs && S.prefs.appName === 'هدوء') S.prefs.appName = 'hodooa'; if (!Array.isArray(S.supporters)) S.supporters = S.partner && S.partner.name ? [Object.assign({ id: 's1', onForced: true, onCraving: false }, S.partner)] : []; if (!Array.isArray(S.ev)) S.ev = []; }
+  ensureSup();
+  S.ob = S.ob || { s: 'tour', step: 1, ack: false };
+  const ui = { tour: 0, tab: 'today', learn: 'withdraw', modal: null, craving: null, locked: !!(S.prefs && S.prefs.pin), editing: false, brk: { time: '', count: 1 }, age: '', toast: '', setTab: 'plan' };
+
+  /* ---------- أدوات ---------- */
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+  const setPath = (o, p, v) => { const ks = p.split('.'); let c = o; ks.slice(0, -1).forEach(k => { c[k] = c[k] || {}; c = c[k]; }); c[ks[ks.length - 1]] = v; };
+  const COUNTRIES = [['EG', 'مصر', 'EGP'], ['SA', 'السعودية', 'SAR'], ['KW', 'الكويت', 'KWD'], ['AE', 'الإمارات', 'AED'], ['QA', 'قطر', 'QAR'], ['BH', 'البحرين', 'BHD'], ['OM', 'عُمان', 'OMR'], ['JO', 'الأردن', 'JOD'], ['IQ', 'العراق', 'IQD'], ['LY', 'ليبيا', 'LYD'], ['SD', 'السودان', 'SDG'], ['MA', 'المغرب', 'MAD'], ['DZ', 'الجزائر', 'DZD'], ['TN', 'تونس', 'TND'], ['LB', 'لبنان', 'LBP'], ['SY', 'سوريا', 'SYP'], ['YE', 'اليمن', 'YER'], ['PS', 'فلسطين', 'ILS'], ['TR', 'تركيا', 'TRY'], ['US', 'الولايات المتحدة', 'USD'], ['GB', 'بريطانيا', 'GBP'], ['EU', 'دول اليورو', 'EUR'], ['XX', 'بلد آخر', '']];
+  const TZ = { 'Africa/Cairo': 'EG', 'Asia/Riyadh': 'SA', 'Asia/Kuwait': 'KW', 'Asia/Dubai': 'AE', 'Asia/Qatar': 'QA', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Amman': 'JO', 'Asia/Baghdad': 'IQ', 'Africa/Tripoli': 'LY', 'Africa/Khartoum': 'SD', 'Africa/Casablanca': 'MA', 'Africa/Algiers': 'DZ', 'Africa/Tunis': 'TN', 'Asia/Beirut': 'LB', 'Asia/Damascus': 'SY', 'Asia/Aden': 'YE', 'Europe/Istanbul': 'TR' };
+  function guessCountry() { try { return TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'EG'; } catch (e) { return 'EG'; } }
+  const money = n => (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 });
+  function dur(ms) {
+    const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    if (d > 0) return d + ' يوم و' + h + ' ساعة';
+    if (h > 0) return h + ' ساعة و' + mm + ' دقيقة';
+    return mm + ' دقيقة';
+  }
+  function inMin(m) { m = Math.max(0, Math.round(m)); if (m < 60) return m + ' دقيقة'; return Math.floor(m / 60) + ' ساعة و' + (m % 60) + ' دقيقة'; }
+  const toneName = id => ((S.customTones || []).find(c => c.id === id) || {}).name ||  (E.TONES.find(t => t.id === id) || E.TONES[0]).name;
+  const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+
+  const ICONS = {
+    leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/>',
+    notes: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    today: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    progress: '<path d="M5 20v-6M12 20V6M19 20v-9"/>',
+    learn: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    play: '<path d="M8 5l11 7-11 7z"/>',
+    move: '<circle cx="15" cy="5" r="2"/><path d="M7 21l3-6 3 2 1-6M10 15l-2-4 5-3 3 3 3 1M13 11l-1 5"/>'
+  };
+  const ic = (n, c) => '<svg class="' + (c || 'ic24') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+  const ICON_CHOICES = [['leaf', 'ورقة'], ['calc', 'حاسبة'], ['notes', 'ملاحظات'], ['cloud', 'سحابة'], ['compass', 'بوصلة'], ['clock', 'ساعة']];
+
+  function applyBrand() {
+    try {
+      document.title = S.prefs.appName || 'hodooa';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0E7F7B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[S.prefs.icon || 'leaf'] + '</svg>';
+      let l = document.querySelector('link[rel=icon]'); if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l); }
+      l.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    } catch (e) {}
+  }
+
+  /* ---------- الصوت والتنبيه ---------- */
+  let ac = null;
+  function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; }
+  function masterOut(a) { const c = a.createDynamicsCompressor(); const g = a.createGain(); g.gain.value = ({ normal: 0.7, loud: 1.1, max: 1.6 })[S.prefs.volume || 'loud']; g.connect(c); c.connect(a.destination); return g; }
+  const noiseBuf = (a, sec) => { const n = Math.floor(a.sampleRate * sec), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; };
+  function noiseSrc(a, out, t, dur, filters, peak, fade) {
+    const src = a.createBufferSource(); src.buffer = noiseBuf(a, dur); let node = src;
+    filters.forEach(f => { const x = a.createBiquadFilter(); x.type = f[0]; x.frequency.value = f[1]; if (f[2]) x.Q.value = f[2]; node.connect(x); node = x; });
+    const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + fade); g.gain.setValueAtTime(peak, t + dur - fade); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    node.connect(g); g.connect(out); src.start(t); src.stop(t + dur); return g;
+  }
+  function ping(a, out, t, f0, f1, d, peak, type) {
+    const o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + d * 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.03);
+  }
+  function lfo(a, param, t, dur, hz, depth) { const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = hz; lg.gain.value = depth; l.connect(lg); lg.connect(param); l.start(t); l.stop(t + dur); }
+  const R = Math.random;
+  const SYN = {
+    rain: (a, o, t) => { noiseSrc(a, o, t, 4, [['highpass', 900], ['lowpass', 7000]], 0.55, 0.6); for (let i = 0; i < 22; i++) ping(a, o, t + R() * 3.6, 1500 + R() * 1800, 900 + R() * 500, 0.05, 0.25); },
+    waves: (a, o, t) => { const g = noiseSrc(a, o, t, 5.5, [['lowpass', 700]], 0.5, 0.4); lfo(a, g.gain, t, 5.5, 0.35, 0.3); },
+    waterfall: (a, o, t) => { noiseSrc(a, o, t, 4.5, [['highpass', 350], ['lowpass', 6500]], 0.8, 0.5); },
+    birds: (a, o, t) => { for (let i = 0; i < 10; i++) { const tt = t + i * 0.38 + R() * 0.1; ping(a, o, tt, 2400 + R() * 1400, 3600 + R() * 1200, 0.14, 0.32); if (R() > 0.5) ping(a, o, tt + 0.15, 3800, 2800, 0.1, 0.25); } },
+    sparrow: (a, o, t) => { for (let b = 0; b < 4; b++) for (let k = 0; k < 3; k++) ping(a, o, t + b * 0.9 + k * 0.12, 4300 - k * 200, 3200, 0.08, 0.32); },
+    whales: (a, o, t) => {
+      [1, 2].forEach(m => { const os = a.createOscillator(), g = a.createGain(); os.type = 'sine'; os.frequency.setValueAtTime(130 * m, t); os.frequency.linearRampToValueAtTime(210 * m, t + 2.2); os.frequency.linearRampToValueAtTime(150 * m, t + 4.5);
+        lfo(a, os.frequency, t, 4.5, 5, 6 * m); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(m === 1 ? 0.8 : 0.25, t + 1); g.gain.linearRampToValueAtTime(0.0001, t + 4.5); os.connect(g); g.connect(o); os.start(t); os.stop(t + 4.6); });
+    },
+    creak: (a, o, t) => {
+      [90, 96.5].forEach(f => { const os = a.createOscillator(), g = a.createGain(); os.type = 'sawtooth'; os.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.25, t + 0.4); g.gain.linearRampToValueAtTime(0.0001, t + 3.2); lfo(a, g.gain, t, 3.2, 7, 0.12); os.connect(g); g.connect(o); os.start(t); os.stop(t + 3.3); });
+      ping(a, o, t + 0.6, 1800, 250, 1.4, 0.35, 'sawtooth'); noiseSrc(a, o, t + 0.6, 1.2, [['bandpass', 2500, 4]], 0.25, 0.2);
+    },
+    heart: (a, o, t) => { for (let i = 0; i < 4; i++) { ping(a, o, t + i * 0.9, 75, 40, 0.28, 1.0); ping(a, o, t + i * 0.9 + 0.22, 65, 35, 0.28, 0.85); } const e = a.createOscillator(), g = a.createGain(); e.type = 'sine'; e.frequency.value = 1500; lfo(a, e.frequency, t, 3.8, 6, 25); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.07, t + 1.5); g.gain.linearRampToValueAtTime(0.0001, t + 3.8); e.connect(g); g.connect(o); e.start(t); e.stop(t + 3.9); }
+  };
+  /* نغمات من الموبايل: الملف في IndexedDB (أو الذاكرة لو مش متاح) والاسم في الحالة */
+  const audMem = {}, audUrl = {};
+  function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open('hodooa-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+  function audPut(id, blob) { audMem[id] = blob; return idb().then(d => new Promise((res, rej) => { const t = d.transaction('f', 'readwrite'); t.objectStore('f').put(blob, id); t.oncomplete = res; t.onerror = () => rej(t.error); })).catch(() => {}); }
+  function audGet(id) { return audMem[id] ? Promise.resolve(audMem[id]) : idb().then(d => new Promise(res => { const q = d.transaction('f').objectStore('f').get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); })).catch(() => null); }
+  function audDel(id) { delete audMem[id]; if (audUrl[id]) { URL.revokeObjectURL(audUrl[id]); delete audUrl[id]; } return idb().then(d => { d.transaction('f', 'readwrite').objectStore('f').delete(id); }).catch(() => {}); }
+  function audLoad(id) { if (audUrl[id]) return Promise.resolve(audUrl[id]); return audGet(id).then(b => { if (b) audUrl[id] = URL.createObjectURL(b); return audUrl[id] || null; }); }
+  function customLoadAll() { (S.customTones || []).forEach(c => audLoad(c.id)); }
+  let curAud = null;
+  function playCustom(id) {
+    const u = audUrl[id]; if (!u) { audLoad(id).then(x => { if (x) playCustom(id); else playTone('alert', true); }); return; }
+    try { if (curAud) curAud.pause(); curAud = new Audio(u); curAud.volume = { normal: 0.5, loud: 0.8, max: 1 }[S.prefs.volume || 'loud']; curAud.play().catch(() => {}); const me = curAud; setTimeout(() => { try { me.pause(); } catch (e) {} }, 30000); } catch (e) {}
+  }
+  function playTone(id, force) {
+    if (String(id).startsWith('c:') && (S.customTones || []).some(c => c.id === id)) { if (force || S.prefs.sound) playCustom(id); return; }
+    if (!force && !S.prefs.sound) return;
+    const a = audio(); if (!a) return; const out = masterOut(a);
+    const tn = E.TONES.find(t => t.id === id) || E.TONES[0]; let t = a.currentTime + 0.03;
+    if (tn.cat === 'melody') { tn.notes.forEach(n => { ping(a, out, t, n[0], n[0] * 0.995, n[1] + 0.25, 0.55, 'triangle'); t += n[1]; }); }
+    else if (SYN[tn.id]) SYN[tn.id](a, out, t);
+  }
+  function beep(f) { const a = audio(); if (!a) return; ping(a, masterOut(a), a.currentTime + 0.02, f || 880, f || 880, 0.25, 0.5, 'triangle'); }
+  const toneOptions = sel => ((S.customTones || []).length ? '<optgroup label="نغماتي من الموبايل">' + S.customTones.map(c => '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</optgroup>' : '') + E.TONE_CATS.map(c => '<optgroup label="' + c[1] + '">' + E.TONES.filter(t => t.cat === c[0]).map(t => '<option value="' + t.id + '"' + (t.id === sel ? ' selected' : '') + '>' + t.name + '</option>').join('') + '</optgroup>').join('');
+  function toast(t) { ui.toast = t; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { ui.toast = ''; render(); }, 2600); }
+
+  /* ---------- حالة اليوم ---------- */
+  function today(now) {
+    const key = E.sync(S, now), day = S.days[key], nowM = E.minutesInto(key, now);
+    return { key, day, nowM, geo: E.geometry(S.profile, S.plan, key) };
+  }
+  function effDays() { const f = (Number(S.profile.firstAfterWakeMin) || 30) <= 5 ? 1.25 : 1; return S.plan.mode === 'smart' ? Math.ceil((S.plan.days || 14) * f) : (S.plan.days || 14); }
+  function planIndex(key) { return S.plan.mode === 'smart' ? Math.floor(S.plan.progress || 0) : Math.max(0, E.diffDays(S.plan.startDate, key)); }
+  function rebuildFromToday() {
+    const now = new Date(), cur = E.dayKeyAt(S, now);
+    Object.keys(S.days).forEach(k => {
+      const d = S.days[k]; if (k < cur) return;
+      const idle = d.slots.every(s => s.state === 'pending') && !d.extras && !d.forced && !d.cravings && d.comfort == null;
+      if (idle) delete S.days[k];
+    });
+    E.sync(S, now);
+  }
+
+  /* ---------- الشاشات ---------- */
+  function topbar(now) {
+    return '<div class="top"><div class="brand"><div class="ic">' + ic(S.prefs.icon || 'leaf') + '</div><span>' + esc(S.prefs.appName || 'hodooa') + '</span></div><span class="chip accent num" aria-label="النقاط">' + S.points + ' نقطة</span></div>';
+  }
+  function dots(n, on) { let s = '<div class="dots" role="presentation">'; for (let i = 0; i < n; i++) s += '<i class="' + (i === on ? 'on' : '') + '"></i>'; return s + '</div>'; }
+
+  const TOUR = [
+    ['خطة تقليل على مقاسك', 'بتحدد عدد سجايرك ومواعيدها، وhodooa يوزّعها ويقلّلها تدريجياً في المدة اللي تختارها، لحد 6 شهور.'],
+    ['لحظة الرغبة بتعدّي', 'زر الرغبة بيشغّل عدّاد 10 دقايق وتنفّس هادي، وبيفكّرك بسبب إقلاعك. كل رغبة تقاومها بتكسبك نقاط.'],
+    ['خصوصيتك أولاً', 'بياناتك على جهازك بس. تقدر تغيّر اسم التطبيق وأيقونته، وتقفله بكلمة سر، وتمسح كل حاجة بضغطة واحدة.']
+  ];
+  function tourScreen() {
+    const [t, b] = TOUR[ui.tour];
+    return '<div class="hero"><div class="brand"><div class="ic">' + ic('leaf') + '</div><span>hodooa</span></div></div>' +
+      '<div class="stack grow" style="justify-content:center;min-height:46vh"><h1>' + t + '</h1><p class="muted">' + b + '</p>' + dots(TOUR.length, ui.tour) + '</div>' +
+      '<div class="stack-s"><button class="btn primary block" data-a="tourNext">' + (ui.tour < TOUR.length - 1 ? 'التالي' : 'ابدأ') + '</button>' + (ui.tour > 0 ? '<button class="btn ghost block" data-a="tourBack">رجوع</button>' : '') + '</div>';
+  }
+  function whoScreen() {
+    return '<div class="hero"><h1>أنت مين؟</h1><p class="muted">اختار اللي يناسبك. تقدر تغيّره بعدين.</p></div><div class="stack-s">' +
+      '<button class="who" data-a="who" data-v="quit"><b>مدخن وعايز أبطّل</b><span class="muted small">خطة تقليل تدريجية بمواعيد ونغمات</span></button>' +
+      '<button class="who" data-a="who" data-v="secret"><b>بدخّن في السر وعايز أبطّل في السر</b><span class="muted small">نفس الخطة، باسم وأيقونة عاديين وبدون أي مشاركة</span></button>' +
+      '<button class="who" data-a="who" data-v="aware"><b>مش بدخّن، عايز أفهم أو أساعد حد</b><span class="muted small">معلومات وتوعية وإرشاد للداعمين</span></button>' +
+      '<button class="who" data-a="who" data-v="teen"><b>عمري أقل من 18 سنة</b><span class="muted small">مسار وقاية ونصايح</span></button></div>';
+  }
+  function ageScreen() {
+    return '<div class="hero"><h1>عمرك كام؟</h1><p class="muted">بنسأل عشان خطة التقليل للبالغين فقط.</p></div><div class="stack"><label class="f">العمر بالسنوات<input type="number" inputmode="numeric" id="age" min="5" max="110" value="' + esc(ui.age) + '" data-age="1"></label><button class="btn primary block" data-a="ageNext">متابعة</button><button class="btn ghost block" data-a="toWho">رجوع</button></div>';
+  }
+
+  const TEEN = [
+    ['ليه الشباب بيجرّبوا؟', 'فضول، ضغط الصحاب، التقليد، الرغبة في الاستقلال، أو التوتر. لو عرفت سببك، تقدر تلاقي له بديل أحسن.'],
+    ['النيكوتين والمخ', 'النيكوتين بيسبب اعتماد، والمخ في سن المراهقة لسه بيتكوّن. "مرة واحدة بس" أصعب مما بتبان.'],
+    ['الفيب مش بديل آمن', 'السوائل في الغالب فيها نيكوتين، ومفيش استخدام خالي من المخاطر. التسويق بيصوّره أخف من حقيقته.'],
+    ['جمل رفض جاهزة', '"لا شكراً، مش مهتم." • "عندي تمرين." • "مش بحب الريحة." قولها بثقة وبدون تبرير طويل.'],
+    ['حسبة الفلوس', 'اجمع سعر علبة سجاير في الأسبوع على سنة كاملة. تشتري بيها إيه؟ جهاز؟ رحلة؟ كورس؟'],
+    ['بدائل تلبّي نفس الاحتياج', 'رياضة للتوتر، وشلة مش بتدخّن للضغط الاجتماعي، وهواية تشغل إيدك ودماغك.'],
+    ['كلّم حد كبير تثق فيه', 'أب، أم، معلم، أخ أكبر. ولو بدأت فعلاً فمفيش لوم. أحسن خطوة إنك توقف ومعاك حد موثوق وطبيب، وماتعتمدش على جدول تقليل لوحدك.']
+  ];
+  const AWARE = [
+    ['التدخين السلبي', 'غير المدخنين اللي بيتعرضوا لدخان غيرهم بيتأثروا، وخصوصاً الأطفال والحوامل. أحسن حماية إن البيت والعربية يكونوا بدون دخان.'],
+    ['إزاي تساعد مدخن من غير ضغط', 'اسأله هو عايز إيه، وقدّم دعم مش لوم. احتفل بأي تقدم صغير. ولو انتكس قوله "نكمل". اللوم بيخليه يخبي ويبعد.'],
+    ['لو شاكك إن ابنك أو بنتك بيجرّب', 'من علامات ممكن تلاحظها: ريحة دخان في الهدوم، تغيّر مفاجئ في الصحاب أو المزاج، أو أدوات غريبة. افتح الكلام بهدوء وفضول، من غير اتهام.'],
+    ['ادعم مدخن بخطوات عملية', 'اعرض تروح معاه لدكتور، ساعده يتجنب الأماكن اللي بيدخن فيها، وارسله رسالة تشجيع في الأوقات الصعبة.']
+  ];
+  const WITHDRAW = {
+    sym: ['عصبية وتوتر', 'صعوبة في التركيز', 'زيادة الشهية', 'اضطراب في النوم', 'صداع', 'رغبة شديدة في التدخين'],
+    tips: ['الرغبة غالباً بتعدّي خلال دقائق. استخدم زر الرغبة واستنى', 'اشرب مياه وامشي شوية', 'نفس عميق بطيء', 'نظّم نومك وقلّل المنبهات', 'ابعد عن الأماكن والعادات اللي بتشغّل الرغبة'],
+    doc: ['أرق شديد أو إحساس بحزن أو يأس مستمر', 'ألم في الصدر أو ضيق تنفس', 'حمل أو مرض مزمن (قلب، ضغط، سكر، ربو)', 'اعتماد عالي: أول سيجارة بعد الصحيان بدقائق']
+  };
+  const MYTHS = [
+    ['"السيجارة بتخفف التوتر"', 'اللي بيرتاح هو أعراض الانسحاب من النيكوتين نفسه. التوتر الأصلي بيفضل زي ما هو.'],
+    ['"الفيب أمان"', 'مش خالي من المخاطر، وفي الغالب فيه نيكوتين.'],
+    ['"السجاير الخفيفة أقل ضرراً"', 'مفيش نوع من السجاير مضمون الأمان.'],
+    ['"الشيشة أخف من السجاير"', 'الشيشة مش بديل آمن للسجاير.'],
+    ['"فات الأوان، أنا اتضررت خلاص"', 'الإقلاع مفيد في أي سن.'],
+    ['"لو فشلت مرة يبقى مش هقدر"', 'ناس كتير بتحاول أكتر من مرة قبل ما توقف نهائياً. كل محاولة بتعلّمك حاجة.']
+  ];
+  const cards = arr => arr.map(c => '<div class="card"><h3>' + c[0] + '</h3><p class="muted" style="margin-top:6px">' + c[1] + '</p></div>').join('');
+  const DISCLAIMER = 'hodooa منظّم وقت ومساعد على الإقلاع، وليس نصيحة طبية. هو مش بيشخّص ولا بيوصف أدوية ولا بيحل محل الطبيب. المعلومات الصحية عامة ومبنية على إرشادات صحية عامة. لو عندك مرض مزمن، أو حامل، أو بتعاني من أعراض انسحاب شديدة أو قلق أو حزن مستمر، استشر طبيب.';
+
+  function liteScreen() {
+    const teen = S.profile.path === 'teen';
+    return topbar() + '<div class="stack"><div><h1>' + (teen ? 'مسار الوقاية' : 'توعية ودعم') + '</h1><p class="muted" style="margin-top:6px">' + (teen ? 'نصايح تساعدك تبعد عن التدخين من الأول.' : 'معلومات تفيدك وتفيد اللي حواليك.') + '</p></div>' + cards(teen ? TEEN : AWARE) +
+      '<div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>' +
+      '<button class="btn block" data-a="toWho">غيّر مساري</button></div>';
+  }
+
+  /* ---------- خطوات الإعداد ---------- */
+  function stepBar(n) { let s = '<div class="stack-s"><div class="row between"><span class="muted small num">' + n + ' / 5</span></div><div class="steps">'; for (let i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return s + '</div></div>'; }
+  const opt = (a, v, label, pressed, dis) => '<button class="opt" data-a="' + a + '" data-v="' + v + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"' + (dis ? ' disabled' : '') + '>' + label + '</button>';
+
+  function step1() {
+    const p = S.profile; p.country = p.country || guessCountry(); const co = COUNTRIES.find(c => c[0] === p.country) || COUNTRIES[0];
+    if (p.currency == null) p.currency = co[2];
+    return '<div class="stack"><div><h2>بتدخّن إيه وقد إيه؟</h2><p class="muted small" style="margin-top:4px">النسخة الأولى للسجاير. الشيشة والفيب جايين بعدها.</p></div>' +
+      '<div class="opts">' + opt('prod', 'cig', 'سجاير', true) + opt('prod', 'shisha', 'شيشة (قريباً)', false, true) + opt('prod', 'vape', 'فيب (قريباً)', false, true) + opt('prod', 'roll', 'لف (قريباً)', false, true) + '</div>' +
+      '<label class="f">عدد السجاير في اليوم<input type="number" inputmode="numeric" min="1" max="60" data-f="profile.perDay" data-t="num" value="' + esc(p.perDay || '') + '"></label>' +
+      '<label class="f">البلد (لتحديد العملة)<select data-f="profile.country" data-r="country">' + COUNTRIES.map(c => '<option value="' + c[0] + '"' + (c[0] === p.country ? ' selected' : '') + '>' + c[1] + '</option>').join('') + '</select></label>' +
+      '<div class="row"><label class="f grow">سعر العلبة<input type="number" inputmode="decimal" min="0" data-f="profile.packPrice" data-t="num" value="' + esc(p.packPrice || '') + '"></label><label class="f grow">العملة<input type="text" data-f="profile.currency" value="' + esc(p.currency) + '" maxlength="6"></label></div>' +
+      '<label class="f">عدد السجاير في العلبة<input type="number" inputmode="numeric" min="1" data-f="profile.packSize" data-t="num" value="' + esc(p.packSize || 20) + '"></label></div>';
+  }
+  function step2() {
+    const p = S.profile; p.wake = p.wake || '07:00'; p.sleep = p.sleep || '23:00'; const fa = Number(p.firstAfterWakeMin) || 30;
+    const FA = [[5, 'أقل من 5 دقايق'], [20, '5 إلى 30 دقيقة'], [45, '30 إلى 60 دقيقة'], [90, 'أكتر من ساعة']];
+    return '<div class="stack"><div><h2>يومك ومواعيدك</h2></div>' +
+      '<div class="row"><label class="f grow">بتصحى الساعة<input type="time" data-f="profile.wake" value="' + p.wake + '"></label><label class="f grow">بتنام الساعة<input type="time" data-f="profile.sleep" value="' + p.sleep + '"></label></div>' +
+      '<div class="stack-s"><span class="muted small">أول سيجارة بتشربها بعد الصحيان بقد إيه؟</span><div class="opts">' + FA.map(f => opt('fa', f[0], f[1], fa === f[0])).join('') + '</div></div>' +
+      (fa <= 5 ? '<div class="card caution"><p class="small">اعتمادك على النيكوتين غالباً عالي. هنخلّي خطتك أبطأ شوية تلقائياً، وننصحك تستشير طبيب.</p></div>' : '') +
+      '<div class="stack-s"><span class="muted small">في أوقات بتشرب فيها أكتر من سيجارة؟ (بريك، قهوة، بعد الأكل)</span>' +
+      (p.breaks || []).map((b, i) => '<div class="row card flat" style="padding:10px 14px"><span class="grow num">' + b.time + ' • ' + b.count + ' سيجارة</span><button class="btn s ghost" data-a="delBreak" data-v="' + i + '" aria-label="حذف">حذف</button></div>').join('') +
+      '<div class="row"><label class="f grow">الوقت<input type="time" id="bt" data-brk="time" value="' + esc(ui.brk.time) + '"></label><label class="f" style="width:96px">العدد<input type="number" inputmode="numeric" min="1" max="6" data-brk="count" value="' + ui.brk.count + '"></label></div><button class="btn s" data-a="addBreak">إضافة بريك</button></div></div>';
+  }
+  function step3() {
+    const p = S.profile;
+    if (!p.habit) p.habit = E.habitSlots(p).map(h => ({ t: h.t, diff: h.diff, tone: h.tone }));
+    const D = [[1, 'سهلة'], [2, 'متوسطة'], [3, 'صعبة']];
+    return '<div class="stack"><div><h2>رتّب سجايرك</h2><p class="muted small" style="margin-top:4px">وزّعنا سجايرك على يومك. اضبط الوقت، وقيّم صعوبة الاستغناء عن كل واحدة (الأسهل بتتحذف الأول في الخطة الذكية)، واختار نغمة كل واحدة.</p></div>' +
+      '<div class="card flat" style="padding:4px 16px">' + p.habit.map((h, i) =>
+        '<div class="stack-s" style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><input type="time" class="grow" data-hi="' + i + '" data-hk="t" value="' + E.fmt(h.t) + '"><button class="btn s" data-a="prevTone" data-v="' + i + '" aria-label="تجربة النغمة">' + ic('play', 'ic20') + '</button></div>' +
+        '<div class="row"><div class="opts grow">' + D.map(d => '<button class="opt" style="padding:6px 12px;min-height:36px" data-a="diff" data-i="' + i + '" data-v="' + d[0] + '" aria-pressed="' + (h.diff === d[0] ? 'true' : 'false') + '">' + d[1] + '</button>').join('') + '</div></div>' +
+        '<select data-hi="' + i + '" data-hk="tone" aria-label="النغمة">' + toneOptions(h.tone) + '</select></div>').join('') + '</div></div>';
+  }
+  const DURS = [[7, 'أسبوع'], [14, 'أسبوعين'], [30, 'شهر'], [60, 'شهرين'], [90, '3 شهور'], [180, '6 شهور']];
+  const PRESETS = [['ready', 'جاهزة', 'مظبوطة على استهلاكك'], ['smart', 'ذكية', 'بتتكيّف مع التزامك'], ['easy', 'سهلة', 'بداية هادية ومدة أطول'], ['hard', 'صعبة', 'تقليل سريع من الأول']];
+  const PRESET_DESC = {
+    ready: 'خطة مظبوطة حسب عدد سجايرك: 14 يوم لو أقل من 10، و30 يوم لو من 10 إلى 19، و60 يوم لو 20 أو أكتر. وهي ذكية بتتكيّف معاك.',
+    smart: 'شهر كامل بتقليل متوازن. لو التزمت وكنت مرتاح بتكمل، ولو صعبت بتبطّأ. وبتحافظ على أصعب سجاير عندك لآخر الخطة.',
+    easy: '3 شهور بتقليل بطيء في الأول وأسرع في الآخر. مناسبة لو بتدخن كتير أو أول مرة تحاول، وبتتكيّف معاك كمان.',
+    hard: 'أسبوعين بتقليل حاد من أول يوم، بنفس الوتيرة من غير تكيّف. للي عنده إرادة قوية ومش عايز يطوّل.'
+  };
+  const PRESET_NAME = { ready: 'خطة جاهزة', smart: 'خطة ذكية', easy: 'خطة سهلة', hard: 'خطة صعبة', custom: 'خطة مخصصة' };
+  function applyPreset(id) {
+    const per = Number(S.profile.perDay) || 10; let r;
+    if (id === 'ready') r = per >= 20 ? { mode: 'smart', days: 60, pace: 1.2 } : per >= 10 ? { mode: 'smart', days: 30, pace: 1 } : { mode: 'smart', days: 14, pace: 1 };
+    else r = { smart: { mode: 'smart', days: 30, pace: 1 }, easy: { mode: 'smart', days: 90, pace: 1.5 }, hard: { mode: 'fixed', days: 14, pace: 0.6 } }[id];
+    Object.assign(S.plan, r); S.plan.preset = id;
+  }
+  const presetGrid = act => '<div class="presets">' + PRESETS.map(p => '<button class="preset" data-a="' + act + '" data-v="' + p[0] + '" aria-pressed="' + (S.plan.preset === p[0]) + '"><b>' + p[1] + '</b><span class="small muted">' + p[2] + '</span></button>').join('') + '</div>' + (PRESET_DESC[S.plan.preset] ? '<p class="small muted">' + PRESET_DESC[S.plan.preset] + '</p>' : '');
+  function step4() {
+    const pl = S.plan; if (!pl.preset) applyPreset('ready');
+    pl.ramadan = pl.ramadan || 'auto'; pl.ramadanChoice = pl.ramadanChoice || 'reduce'; pl.fajr = pl.fajr || '04:50'; pl.maghrib = pl.maghrib || '17:00';
+    const ramNow = E.isRamadan(new Date());
+    return '<div class="stack"><div><h2>اختار خطتك</h2></div>' + presetGrid('preset') +
+      '<div class="card flat"><div class="small muted">شكل الخطة: عدد السجاير في اليوم على مدى ' + effDays() + ' يوم</div><div style="padding-top:8px">' + chartSvg(-1) + '</div></div>' +
+      '<details class="card flat"><summary>تخصيص يدوي</summary><div class="stack" style="margin-top:12px"><div class="stack-s"><span class="muted small">نوع الخطة</span><div class="opts">' + opt('mode', 'smart', 'ذكية', pl.mode === 'smart') + opt('mode', 'fixed', 'ثابتة', pl.mode === 'fixed') + '</div></div>' +
+      '<div class="stack-s"><span class="muted small">المدة (أقصاها 6 شهور)</span><div class="opts">' + DURS.map(d => opt('days', d[0], d[1], pl.days === d[0])).join('') + '</div><label class="f">أو حدد بالأيام<input type="number" inputmode="numeric" min="3" max="180" data-f="plan.days" data-t="num" data-clamp="3,180" value="' + pl.days + '"></label></div></div></details>' +
+      '<div class="card"><h3>رمضان</h3><p class="small muted" style="margin:6px 0 10px">الصيام بيفرض انقطاع من الفجر للمغرب، فمواعيدك بتتجمّع بين الإفطار والسحور.' + (ramNow ? ' (إحنا في رمضان دلوقتي)' : '') + '</p>' +
+      '<div class="opts">' + opt('ram', 'auto', 'تلقائي', pl.ramadan === 'auto') + opt('ram', 'on', 'شغّله', pl.ramadan === 'on') + opt('ram', 'off', 'مش صايم', pl.ramadan === 'off') + '</div>' +
+      '<div class="stack-s" style="margin-top:10px"><span class="muted small">في رمضان:</span><div class="opts">' + opt('ramc', 'keep', 'أثبّت العدد', pl.ramadanChoice === 'keep') + opt('ramc', 'reduce', 'أكمل الخطة', pl.ramadanChoice === 'reduce') + opt('ramc', 'stop', 'أبدأ التوقف الكامل', pl.ramadanChoice === 'stop') + '</div></div>' +
+      '<div class="row" style="margin-top:10px"><label class="f grow">الفجر<input type="time" data-f="plan.fajr" value="' + pl.fajr + '"></label><label class="f grow">المغرب<input type="time" data-f="plan.maghrib" value="' + pl.maghrib + '"></label></div></div></div>';
+  }
+  function iconPicker() { return '<div class="opts">' + ICON_CHOICES.map(i => '<button class="opt" data-a="icon" data-v="' + i[0] + '" aria-pressed="' + (S.prefs.icon === i[0]) + '" aria-label="' + i[1] + '" style="padding:8px 14px">' + ic(i[0]) + '</button>').join('') + '</div>'; }
+  function step5() {
+    const secret = S.profile.path === 'secret';
+    return '<div class="stack"><div><h2>خصوصيتك وآخر خطوة</h2></div>' +
+      (secret ? '<div class="card alert"><p class="small">اخترت مسار السر. غيّرنا الاسم والأيقونة لشكل عادي، والإشعارات بتظهر بصيغة محايدة ("حان وقت استراحتك"). تقدر تغيّرهم هنا.</p></div>' : '') +
+      '<div class="stack-s"><span class="muted small">مكان حفظ بياناتك</span><div class="opts">' + opt('store', 'local', 'على جهازي فقط', true) + opt('store', 'cloud', 'مشفرة على سيرفراتكم (قريباً)', false, true) + '</div><p class="small muted">بياناتك ماتخرجش من جهازك. وفي زر "امسح بياناتي نهائياً" في الإعدادات.</p></div>' +
+      '<label class="f">اسم التطبيق على جهازك<input type="text" data-f="prefs.appName" data-r="brand" maxlength="20" value="' + esc(S.prefs.appName) + '"></label>' + iconPicker() +
+      '<label class="f">سبب إقلاعي (بيظهر لك وقت الرغبة)<textarea data-f="reason" placeholder="مثلاً: عشان أولادي، صحتي، فلوسي">' + esc(S.reason || '') + '</textarea></label>' +
+      '<div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>' +
+      '<label class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" id="ack" data-ack="1" ' + (S.ob.ack ? 'checked' : '') + ' style="width:22px;height:22px;margin-top:4px"><span>قرأت التنبيه الطبي وموافق</span></label></div>';
+  }
+  function stepScreen() {
+    const n = S.ob.step, p = S.profile;
+    const body = [null, step1, step2, step3, step4, step5][n]();
+    const last = ui.editing ? n === 4 : n === 5;
+    let ok = true;
+    if (n === 1) ok = Number(p.perDay) >= 1 && Number(p.perDay) <= 60;
+    if (n === 5) ok = !!S.ob.ack;
+    return stepBar(n) + '<div style="padding-block:20px 12px" class="grow">' + body + '</div>' +
+      '<div class="row"><button class="btn primary grow" data-a="stepNext">' + (last ? (ui.editing ? 'حفظ' : 'ابدأ') : 'التالي') + '</button><button class="btn ghost" data-a="stepBack">' + (n === 1 && !ui.editing ? 'رجوع' : (ui.editing && n <= 2 ? 'إلغاء' : 'رجوع')) + '</button></div>';
+  }
+
+  /* ---------- الرئيسية ---------- */
+  function homeTab(now) {
+    const t = today(now), day = t.day, pre = S.prefs.preAlert || 0;
+    const smoked = E.smokedCount(day), left = Math.max(0, day.allow - smoked);
+    const slots = day.slots.slice().sort((a, b) => a.t - b.t);
+    const due = slots.find(s => s.state === 'pending' && t.nowM >= s.t - pre);
+    const nextS = slots.find(s => s.state === 'pending' && t.nowM < s.t - pre) || null;
+    const idx = planIndex(t.key), ed = effDays();
+    const label = { pending: 'قادم', done: 'اتسجلت', skipped: 'تخطّيتها', forced: 'غصب عني', unknown: '—' };
+    const chipc = { pending: '', done: '', skipped: 'good', forced: 'warn', unknown: '' };
+    let h = topbar(now) + '<div class="stack">';
+    h += '<div class="row wrap"><span class="chip accent">' + (PRESET_NAME[S.plan.preset] || (S.plan.mode === 'smart' ? 'خطة ذكية' : 'خطة ثابتة')) + ' • ' + (S.plan.mode === 'smart' ? 'مرحلة ' : 'يوم ') + Math.min(idx + 1, ed) + ' من ' + ed + '</span>' + (day.ram ? '<span class="chip warn">وضع رمضان</span>' : '') + '</div>';
+    if (due) {
+      h += '<div class="card alert lift"><div class="stack-s"><h2>حان وقت استراحتك</h2><p class="muted">موعد ' + E.fmt(due.t) + ' • نغمة ' + toneName(due.tone) + '</p><div class="row"><button class="btn primary grow" data-a="slot" data-id="' + due.id + '" data-v="done">شربتها</button><button class="btn grow" data-a="slot" data-id="' + due.id + '" data-v="skipped">تخطّيتها (+5)</button></div></div></div>';
+    }
+    h += '<div class="card"><div class="row between"><div><div class="muted small">المتبقي من حصة النهارده</div><div class="big">' + left + '<span class="muted small" style="font-family:var(--f-body);font-weight:400"> من ' + day.allow + '</span></div></div><div style="text-align:end" class="small muted">اتشربت ' + smoked + (day.extras ? '<br><span style="color:var(--warn)">منها ' + day.extras + ' زيادة</span>' : '') + (nextS ? '<br>الجاي بعد ' + inMin(nextS.t - t.nowM) : '') + '</div></div></div>';
+    const dg = dangerHours(now);
+    if (dg.length) h += '<div class="card"><h3>وقتك الصعب</h3><p class="small muted" style="margin-top:6px">سجلّك بيقول إن الرغبة بتزيد حوالين ' + dg.map(hh).join(' و ') + '. هنفكّرك قبلها بـ 10 دقايق. جهّز بديلك من دلوقتي.</p><button class="btn s" data-a="goAlt" style="margin-top:8px">شوف البدائل</button></div>';
+    if (day.allow === 0) {
+      h += '<div class="card alert"><h3>مرحلة الإقلاع الكامل</h3><p class="muted small" style="margin-top:6px">مفيش مواعيد سجاير النهارده. بقالك ' + dur(E.stats(S, now).sinceMs) + ' من آخر سيجارة.</p></div>';
+    } else {
+      let wi = 0; slots.forEach((q, k) => { if (Math.abs(q.t - t.nowM) < Math.abs(slots[wi].t - t.nowM)) wi = k; }); ui.wheelInit = wi; ui.wheelKey = t.key;
+      h += '<div class="card"><h3 style="margin-bottom:8px">مواعيد النهارده <span class="small muted">(اسحب فوق وتحت)</span></h3><div class="wheelbox"><div class="wheel" id="wheel" tabindex="0" role="list" aria-label="مواعيد النهارده"><div class="wpad"></div>' + slots.map(s => {
+        const isDue = s.state === 'pending' && t.nowM >= s.t - pre;
+        return '<div class="slot ' + s.state + (isDue ? ' due' : '') + '"><div class="t">' + E.fmt(s.t) + '</div><div class="grow"><div class="small muted">نغمة ' + toneName(s.tone) + '</div></div>' +
+          (s.state === 'pending' ? '<div class="slot-actions"><button class="btn s" data-a="slot" data-id="' + s.id + '" data-v="done">شربتها</button><button class="btn s ghost' + (t.nowM < s.t ? ' dim' : '') + '" data-a="slot" data-id="' + s.id + '" data-v="skipped">تخطّي</button></div>' : '<span class="chip ' + chipc[s.state] + '">' + label[s.state] + '</span>') + '</div>';
+      }).join('') + '<div class="wpad"></div></div></div></div>';
+    }
+    h += '<button class="btn primary block" style="min-height:56px;font-size:1.1rem" data-a="craving">رغبة شديدة دلوقتي</button>' +
+      '<button class="btn warn block" data-a="forced">شربت سيجارة غصب عني</button>';
+    const needCheck = day.comfort == null && t.nowM >= t.geo.winEnd - 30;
+    h += '<div class="card' + (needCheck ? ' alert' : '') + '"><div class="row between"><div><h3>' + (day.comfort == null ? 'كنت مرتاح في الخطة النهارده؟' : 'تقييمك لليوم: ' + ['', 'صعب جداً', 'صعب', 'عادي', 'مرتاح', 'مرتاح جداً'][day.comfort]) + '</h3><p class="small muted">تقييمك بيساعد الخطة الذكية تضبط نفسها.</p></div><button class="btn s" data-a="checkin">' + (day.comfort == null ? 'قيّم' : 'عدّل') + '</button></div></div>';
+    h += '<p class="small muted" style="text-align:center">' + DISCLAIMER.split('،')[0] + '. التنبيهات بتشتغل والتطبيق مفتوح في النسخة دي.</p></div>';
+    return h;
+  }
+
+  /* ---------- التقدم ---------- */
+  function lungSvg(ratio) {
+    const c = 'rgb(' + lerp(112, 232, ratio) + ',' + lerp(100, 144, ratio) + ',' + lerp(96, 155, ratio) + ')';
+    return '<svg viewBox="0 0 120 100" role="img" aria-label="رسم توضيحي للرئة" style="width:150px;display:block;margin:0 auto"><path d="M60 6V40M60 40L44 56M60 40L76 56" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><path d="M56 38C40 34 20 48 18 72 17 88 30 94 42 90 54 86 56 70 56 38Z" fill="' + c + '" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/><path d="M64 38C80 34 100 48 102 72 103 88 90 94 78 90 66 86 64 70 64 38Z" fill="' + c + '" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/></svg>';
+  }
+  function chartSvg(curIdx) {
+    const perDay = Number(S.profile.perDay) || 1, ed = effDays(), step = Math.max(1, Math.ceil(ed / 60)); const bars = [];
+    for (let i = 0; i < ed; i += step) bars.push([i, Math.max(0, Math.min(perDay, Math.round(perDay * (1 - Math.pow(Math.min(1, (i + 1) / ed), Number(S.plan.pace) || 1)))))]);
+    const W = 300, H = 90, bw = W / bars.length;
+    return '<svg viewBox="0 0 300 100" role="img" aria-label="الحد اليومي للسجاير على مدى الخطة" style="width:100%;height:auto">' + bars.map((b, k) => {
+      const h = Math.max(2, (b[1] / perDay) * H), cur = curIdx >= b[0] && curIdx < b[0] + step;
+      return '<rect x="' + (k * bw + 1) + '" y="' + (H - h + 4) + '" width="' + Math.max(1, bw - 2) + '" height="' + h + '" rx="2" style="fill:' + (cur ? 'var(--accent)' : (b[0] < curIdx ? 'var(--accent-soft)' : 'var(--line)')) + '"/>';
+    }).join('') + '</svg>';
+  }
+  function progressTab(now) {
+    const st = E.stats(S, now), cur = S.profile.currency || '', t = today(now);
+    const b = E.badges(S, st);
+    return topbar(now) + '<div class="stack"><h2>تقدمك</h2>' +
+      '<div class="card alert"><div class="muted small">بقالك من آخر سيجارة</div><div class="big" style="font-size:1.8rem">' + dur(st.sinceMs) + '</div></div>' +
+      '<div class="kv"><div class="card"><span class="muted small">سجاير تجنّبتها</span><span class="big" style="font-size:1.8rem">' + st.avoided + '</span></div><div class="card"><span class="muted small">فلوس وفّرتها</span><span class="big" style="font-size:1.8rem">' + money(st.money) + '</span><span class="small muted">' + esc(cur) + '</span></div></div>' +
+      '<div class="card"><h3>الرئة (تمثيل توضيحي)</h3><div style="padding-block:10px">' + lungSvg(st.ratio) + '</div><p class="small muted">اللون بيتحسّن مع التزامك بالخطة. ده رسم توضيحي مش فحص طبي. معلومات التعافي الصحي التفصيلية هتتضاف بعد مراجعتها من مصادر طبية موثوقة.</p></div>' +
+      '<div class="card"><h3>خطتك</h3><div style="padding-block:10px">' + chartSvg(planIndex(t.key)) + '</div><p class="small muted">كل عمود هو الحد اليومي للسجاير، والمميّز هو موقعك الحالي.</p></div>' +
+      '<div class="card stack"><h3>شارك إنجازك</h3><p class="small muted">رسالة قصيرة بإنجازك ورابط التطبيق، بتتفتح وأنت اللي بتبعتها.</p><button class="btn primary" data-a="shareAch">شارك</button></div>' +
+      '<div class="card"><div class="row between"><h3>الشارات</h3><span class="chip accent">' + S.points + ' نقطة</span></div><div class="badges" style="margin-top:12px">' + b.map(x => '<div class="badge ' + (x.ok ? 'ok' : '') + '">' + x.name + '</div>').join('') + '</div></div></div>';
+  }
+
+  /* ---------- حركة ---------- */
+  const rep = (arr, n) => { let o = []; for (let i = 0; i < n; i++) o = o.concat(arr); return o; };
+  const home7 = (() => { const ex = ['سكوات خفيف', 'ضغط على الحيط', 'رفع ركبة في المكان', 'جسر الحوض (نايم على ضهرك)', 'بلانك على الركبة']; let o = []; for (let r = 0; r < 2; r++) ex.forEach(x => { o.push([x, 30]); o.push(['راحة', 15]); }); return o; })();
+  const WORKOUTS = [
+    { id: 'breath', name: 'تنفّس هادي', min: 3, level: 'سهل', desc: 'شهيق 4 ثواني وزفير 6. بيهدّي الرغبة والتوتر.', steps: rep([['شهيق', 4], ['زفير', 6]], 18) },
+    { id: 'crave', name: 'تمرين سريع للرغبة', min: 3, level: 'سهل', desc: '3 دقايق تشغّل جسمك وتشتّت دماغك عن الرغبة.', steps: [['امشي في مكانك', 45], ['سكوات خفيف', 30], ['ضغط على الحيط', 30], ['رفع ركبة في المكان', 30], ['تنفّس عميق', 45]] },
+    { id: 'walk', name: 'مشي 10 دقايق', min: 10, level: 'سهل', desc: 'امشي بخطوات منتظمة وتنفّس طبيعي.', steps: [['امشي بهدوء', 600]] },
+    { id: 'stretch', name: 'تمدد 5 دقايق', min: 5, level: 'سهل', desc: 'تمدد لطيف للرقبة والكتف والظهر.', steps: [['لف الرقبة لليمين ببطء', 30], ['لف الرقبة للشمال ببطء', 30], ['ارفع كتفيك وانزّلهم', 30], ['دوّر كتفيك لورا', 30], ['مد دراعك اليمين قدامك', 30], ['مد دراعك الشمال قدامك', 30], ['انحني لقدام بهدوء', 30], ['مدّ ضهرك وانت واقف', 30], ['مدّ جنبك الأيمن', 30], ['مدّ جنبك الأيسر', 30]] },
+    { id: 'home7', name: 'تمارين بدون أدوات', min: 8, level: 'متوسط', desc: 'خمس تمارين خفيفة، 30 ثانية شغل و15 راحة، مرتين.', steps: home7 }
+  ];
+  function actSeg() { return '<div class="seg">' + [['move', 'حركة'], ['games', 'ألعاب']].map(s => '<button data-a="act" data-v="' + s[0] + '" aria-pressed="' + ((ui.act || 'move') === s[0]) + '">' + s[1] + '</button>').join('') + '</div>'; }
+  function moveTab(now) {
+    if (ui.act === 'games') return topbar(now) + '<div class="stack"><h2>نشاط</h2>' + actSeg() + gamesTab() + '</div>';
+    return topbar(now) + '<div class="stack"><div><h2>نشاط</h2>' + actSeg() + '<p class="muted small" style="margin-top:4px">الحركة بتشغّل جسمك ودماغك وبتساعدك تعدّي لحظة الرغبة. كل تمرين تخلّصه بيكسبك 10 نقاط.</p></div>' +
+      '<div class="card caution"><p class="small">لو عندك مرض في القلب أو الصدر أو ضغط أو ضيق تنفس، استشر طبيبك قبل التمرين. وقف فوراً لو حسيت بدوخة أو ألم.</p></div>' +
+      WORKOUTS.map(w => '<div class="card"><div class="row between"><h3>' + w.name + '</h3><span class="chip">' + w.min + ' دقايق • ' + w.level + '</span></div><p class="muted small" style="margin:6px 0 12px">' + w.desc + '</p><button class="btn primary block" data-a="startWork" data-v="' + w.id + '">ابدأ</button></div>').join('') +
+      '<p class="small muted" style="text-align:center">تمارين خلّصتها: ' + (S.workouts || 0) + '</p></div>';
+  }
+  function workHtml() {
+    const w = ui.work; if (!w) return '';
+    const W = WORKOUTS.find(x => x.id === w.id), st = W.steps[w.i], nx = W.steps[w.i + 1], left = Math.max(0, Math.ceil((w.end - Date.now()) / 1000));
+    return '<div class="full" role="dialog" aria-modal="true"><div class="in"><div class="row between"><h2>' + W.name + '</h2><button class="btn s ghost" data-a="endWork">إنهاء</button></div>' +
+      '<div style="text-align:center;margin-block:auto"><div class="muted small num">خطوة ' + (w.i + 1) + ' من ' + W.steps.length + '</div><div class="big" style="font-size:2.1rem;margin-block:12px">' + esc(st[0]) + '</div><div class="big num" id="wcd">' + left + '</div><p class="muted small">ثانية</p></div>' +
+      '<div class="muted" style="text-align:center">' + (nx ? 'الجاي: ' + esc(nx[0]) : 'آخر خطوة') + '</div></div></div>';
+  }
+  function workTick() {
+    const w = ui.work; if (!w) return;
+    if (Date.now() < w.end) { const c = document.getElementById('wcd'); if (c) c.textContent = Math.max(0, Math.ceil((w.end - Date.now()) / 1000)); return; }
+    const W = WORKOUTS.find(x => x.id === w.id); w.i++;
+    if (w.i >= W.steps.length) { ui.work = null; S.points += 10; S.workouts = (S.workouts || 0) + 1; save(); beep(1175); render(); toast('برافو! خلّصت التمرين (+10)'); return; }
+    w.end = Date.now() + W.steps[w.i][1] * 1000; beep(W.steps[w.i][0] === 'راحة' ? 660 : 880); render();
+  }
+
+
+  function guardianNote() {
+    if (S.profile.path !== 'secret' && S.profile.path !== 'teen') return '';
+    return '<div class="card caution"><h3>داعم بالغ</h3><p class="small" style="margin-top:6px">لو أنت تحت 18 أو بتقلّع في السر، الأفضل جداً يكون معاك شخص بالغ واعي تثق فيه. اكتب بياناته فوق وابعتله رسالة دعوة.</p></div>';
+  }
+
+  /* ---------- شريط الإعلان والتبرع (بيتحكم فيهم ملف ads.json بجنب التطبيق) ---------- */
+  let REMOTE = {};
+  const safeUrl = u => (/^https:\/\/[^\s"'<>]+$/.test(String(u || '')) ? u : '');
+  function loadRemote() { if (!/^https?:/.test(location.protocol)) return; try { fetch('ads.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(j => { REMOTE = j || {}; render(); }).catch(() => {}); } catch (e) {} }
+  function adBar() {
+    const a = REMOTE.ad; if (!a || !a.enabled || !safeUrl(a.url) || !a.text || S.profile.path !== 'quit') return '';
+    return '<div class="adbar"><span class="adtag">إعلان</span><a href="' + esc(a.url) + '" target="_blank" rel="noopener sponsored nofollow">' + esc(String(a.text).slice(0, 90)) + '</a></div>';
+  }
+  function donateCard() {
+    const d = REMOTE.donate; if (!d || !safeUrl(d.url)) return '';
+    return '<div class="card stack"><h3>ادعم ' + esc(S.prefs.appName || 'hodooa') + '</h3><p class="small muted">التطبيق مجاني وهيفضل مجاني. التبرع اختياري تماماً ومش بيفتح أي مزايا ولا بيأثر على استخدامك.</p><a class="btn primary block" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.text || 'تبرع (اختياري)') + '</a></div>';
+  }
+
+  /* ---------- بدائل حسب الموقف ---------- */
+  const ALT = [
+    { id: 'stress', n: 'توتر أو ضغط', tips: ['خد 10 أنفاس بطيئة: شهيق 4 ثواني وزفير 6.', 'اشرب مية باردة على مهل.', 'اكتب في سطر إيه اللي مضايقك، وبعدين اقفل الموضوع شوية.'], act: [['تنفس هادي', 'work', 'breath'], ['صوت مطر', 'snd', 'rain']] },
+    { id: 'bored', n: 'ملل أو انتظار', tips: ['العب دور سريع في لعبة تشغّل مخك.', 'كلّم حد أو ابعت رسالة لصديق.', 'قوم اتحرك دقيقتين.'], act: [['العب XO', 'game', 'xo'], ['لعبة ذاكرة', 'game', 'mem']] },
+    { id: 'meal', n: 'بعد الأكل', tips: ['قوم اغسل سنانك أو اتمضمض فوراً، الطعم الجديد بيكسر العادة.', 'امشي 5 دقايق بعد الأكل.', 'خد علكة أو نعناع بدون سكر.'], act: [['مشي 10 دقايق', 'work', 'walk']] },
+    { id: 'coffee', n: 'مع القهوة أو الشاي', tips: ['غيّر الكوباية أو المكان اللي بتشرب فيه.', 'امسك الكوباية بالإيد اللي كنت بتمسك بيها السيجارة.', 'جرّب مشروب تاني مؤقتاً (ينسون أو نعناع).'], act: [['تمدد 5 دقايق', 'work', 'stretch']] },
+    { id: 'friends', n: 'مع الشلة', tips: ['قول لهم بوضوح إنك بتقلّل وإنك محتاج دعمهم.', 'ابعد عن اللي بيدخّن شوية أو قف في الجهة التانية.', 'خليك ماسك حاجة في إيدك (مية، موبايل).'], act: [['كلّم داعمك', 'share', 'help']] },
+    { id: 'alone', n: 'وأنا لوحدي', tips: ['شغّل صوت هادي أو موسيقى.', 'اتصل بحد قريب.', 'اتحرك واطلع مكان فيه ناس.'], act: [['صوت أمواج', 'snd', 'waves'], ['كلّم داعمك', 'share', 'help']] },
+    { id: 'hands', n: 'إيدي فاضية', tips: ['امسك قلم أو سبحة أو كرة ضغط.', 'اشتغل بإيدك: رتّب حاجة أو اكتب.', 'العب لعبة سريعة بإيدك.'], act: [['لعبة ذاكرة', 'game', 'mem'], ['ألغاز أرقام', 'game', 'pat']] },
+    { id: 'mouth', n: 'عايز حاجة في بقّي', tips: ['اتخانق مع نفسك بلطف: خيار أو جزر أو مكسرات قليلة.', 'علكة أو نعناع بدون سكر.', 'كوباية مية بالتمصمص.'], act: [] },
+    { id: 'work', n: 'ضغط شغل أو دراسة', tips: ['خد بريك دقيقتين بعيد عن الشاشة.', 'قسّم الشغل لحتت صغيرة وخلّص واحدة.', 'تمدد للرقبة والكتف.'], act: [['تمدد 5 دقايق', 'work', 'stretch'], ['تنفس هادي', 'work', 'breath']] },
+    { id: 'pray', n: 'بعد الصلاة أو الأذكار', tips: ['كمّل بأذكار أو تلاوة بدل ما تقوم على طول.', 'اقعد دقيقتين بهدوء قبل ما تتحرك.', 'اشرب مية.'], act: [['صوت هادي', 'snd', 'birds']] },
+    { id: 'drive', n: 'سواقة أو مواصلات', tips: ['خلّي في العربية علكة أو نعناع.', 'شغّل بودكاست أو قرآن أو أغاني بتحبها.', 'متسيبش علبة أو ولاعة في العربية.'], act: [] },
+    { id: 'wake', n: 'أول حاجة الصبح', tips: ['اشرب كوباية مية قبل أي حاجة.', 'قوم اتحرك واغسل وشك وسنانك.', 'أخّر أول سيجارة دقايق، كل دقيقة بتفرق.'], act: [['تمدد 5 دقايق', 'work', 'stretch']] }
+  ];
+  function altCard(a) {
+    return '<div class="card"><h3>' + a.n + '</h3><ul class="tidy" style="margin-top:8px">' + a.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+      (a.act.length ? '<div class="row wrap" style="margin-top:10px">' + a.act.map(x => '<button class="btn s" data-a="alt" data-k="' + x[1] + '" data-v="' + x[2] + '">' + x[0] + '</button>').join('') + '</div>' : '') + '</div>';
+  }
+
+  /* ---------- الألعاب الفردية ---------- */
+  const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  function xoWinner(b) { for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return b[l[0]]; return b.every(Boolean) ? 'D' : null; }
+  function minimax(b, turn) {
+    const w = xoWinner(b); if (w === 'O') return 1; if (w === 'X') return -1; if (w === 'D') return 0;
+    let best = turn === 'O' ? -2 : 2;
+    for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = turn; const v = minimax(b, turn === 'O' ? 'X' : 'O'); b[i] = null; best = turn === 'O' ? Math.max(best, v) : Math.min(best, v); }
+    return best;
+  }
+  function aiMove(b, lvl) {
+    const free = []; for (let i = 0; i < 9; i++) if (!b[i]) free.push(i);
+    const rnd = () => free[Math.floor(Math.random() * free.length)];
+    if (lvl === 'easy' || (lvl === 'mid' && Math.random() < 0.5)) return rnd();
+    let best = -2, mv = free[0], pool = [];
+    for (const i of free) { b[i] = 'O'; const v = minimax(b, 'X'); b[i] = null; if (v > best) { best = v; pool = [i]; } else if (v === best) pool.push(i); }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  const XO_PTS = { easy: 3, mid: 5, hard: 10 };
+  function award(n) { if (n > 0) { S.points += n; S.games = (S.games || 0) + 1; save(); } }
+  const SHAPES = ['●', '▲', '■', '★', '♥', '◆'];
+  function memNew() { const c = SHAPES.concat(SHAPES).map((x, i) => ({ s: x, id: i })); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return { t: 'mem', c, open: [], done: {}, moves: 0, lock: false }; }
+  function patQ() {
+    const k = Math.floor(Math.random() * 4), a = 1 + Math.floor(Math.random() * 9); let seq, ans;
+    if (k === 0) { const d = 2 + Math.floor(Math.random() * 6); seq = [0, 1, 2, 3].map(i => a + d * i); ans = a + d * 4; }
+    else if (k === 1) { seq = [a, a * 2, a * 4, a * 8]; ans = a * 16; }
+    else if (k === 2) { const x = 2 + Math.floor(Math.random() * 3), y = 1 + Math.floor(Math.random() * 3); seq = [a]; for (let i = 0; i < 4; i++) seq.push(seq[i] + (i % 2 ? y : x)); ans = seq.pop(); }
+    else { const n = 1 + Math.floor(Math.random() * 5); seq = [0, 1, 2, 3].map(i => (n + i) * (n + i)); ans = (n + 4) * (n + 4); }
+    const o = new Set([ans]); while (o.size < 4) { const v = ans + (Math.floor(Math.random() * 9) - 4) * (1 + Math.floor(Math.random() * 2)); if (v > 0 && v !== ans) o.add(v); }
+    return { seq, ans, opts: Array.from(o).sort(() => Math.random() - 0.5) };
+  }
+  function patNew() { return { t: 'pat', q: patQ(), i: 0, score: 0, picked: null, N: 5 }; }
+  function iqNew(lvl) {
+    S.iqSeen = S.iqSeen || [];
+    let pool = []; IQ.forEach((q, i) => { if ((lvl === 0 || q[3] === lvl) && !S.iqSeen.includes(i)) pool.push(i); });
+    if (pool.length < 10) { S.iqSeen = S.iqSeen.filter(i => lvl !== 0 && IQ[i][3] !== lvl); IQ.forEach((q, i) => { if ((lvl === 0 || q[3] === lvl) && !S.iqSeen.includes(i)) pool.push(i); }); pool = Array.from(new Set(pool)); }
+    pool.sort(() => Math.random() - 0.5);
+    return { t: 'iq', l: lvl, ids: pool.slice(0, 10), i: 0, score: 0, picked: null };
+  }
+  function gamesTab() {
+    const G = [['xo', 'XO', 'ضد الكمبيوتر. اختار المستوى.'], ['mem', 'لعبة الذاكرة', 'اقلب الكروت وهات الأزواج. +8 نقاط.'], ['pat', 'ألغاز أرقام', '5 أسئلة، +2 لكل إجابة صح.']];
+    return '<div class="card"><p class="small muted">لعبة قصيرة بتشغل مخك 5 دقايق لحد ما الرغبة تعدّي. النقاط بتتضاف لرصيدك. الألعاب أونلاين (ضد لاعب تاني) جاية بعد ما نجهّز الخادم.</p></div>' +
+      '<div class="card stack"><h3>XO</h3><p class="muted small">ضد الكمبيوتر.</p><div class="row wrap"><button class="btn s" data-a="gstart" data-v="xo" data-l="easy">سهل (+3)</button><button class="btn s" data-a="gstart" data-v="xo" data-l="mid">متوسط (+5)</button><button class="btn s" data-a="gstart" data-v="xo" data-l="hard">صعب (+10)</button></div></div>' +
+'<div class="card stack"><h3>اختبار ذكاء</h3><p class="muted small">' + IQ.length + ' سؤال: متتاليات، منطق، مسائل، علاقات. 10 أسئلة في الجولة، +2 لكل إجابة صح.</p><div class="row wrap"><button class="btn s" data-a="gstart" data-v="iq" data-l="1">سهل</button><button class="btn s" data-a="gstart" data-v="iq" data-l="2">متوسط</button><button class="btn s" data-a="gstart" data-v="iq" data-l="3">صعب</button><button class="btn s" data-a="gstart" data-v="iq" data-l="0">مختلط</button></div></div>' +
+      G.slice(1).map(g => '<div class="card"><div class="row between"><div><h3>' + g[1] + '</h3><p class="muted small">' + g[2] + '</p></div><button class="btn primary s" data-a="gstart" data-v="' + g[0] + '">العب</button></div></div>').join('') +
+      '<p class="small muted" style="text-align:center">ألعاب لعبتها: ' + (S.games || 0) + '</p>';
+  }
+  function gameHtml() {
+    const g = ui.game; if (!g) return ''; let body = '', title = '';
+    if (g.t === 'xo') {
+      title = 'XO • ' + { easy: 'سهل', mid: 'متوسط', hard: 'صعب' }[g.l];
+      const msg = g.res === 'X' ? 'كسبت! +' + XO_PTS[g.l] : g.res === 'O' ? 'الكمبيوتر كسب. جرّب تاني' : g.res === 'D' ? 'تعادل (+2)' : 'دورك: أنت X';
+      body = '<p class="big" style="font-size:1.3rem;text-align:center" role="status">' + msg + '</p><div class="xo">' + g.b.map((v, i) => '<button class="cell" data-a="gx" data-v="' + i + '" aria-label="خانة ' + (i + 1) + '"' + (v || g.res ? ' disabled' : '') + '>' + (v || '') + '</button>').join('') + '</div>';
+    } else if (g.t === 'mem') {
+      title = 'لعبة الذاكرة'; const all = Object.keys(g.done).length === 12;
+      body = '<p class="muted" style="text-align:center">حركات: <span class="num">' + g.moves + '</span>' + (all ? ' • خلّصت! +' + (g.moves <= 10 ? 10 : 8) : '') + '</p><div class="mem">' + g.c.map((c, i) => { const show = g.done[i] || g.open.includes(i); return '<button class="cell mc' + (g.done[i] ? ' ok' : '') + '" data-a="gmem" data-v="' + i + '" aria-label="كارت ' + (i + 1) + '">' + (show ? c.s : '؟') + '</button>'; }).join('') + '</div>';
+    } else if (g.t === 'iq') {
+      title = 'اختبار ذكاء';
+      if (g.i >= g.ids.length) body = '<p class="big" style="font-size:1.4rem;text-align:center">خلّصت: ' + g.score + ' من ' + g.ids.length + ' (+' + g.score * 2 + ')</p><p class="muted small" style="text-align:center">الأسئلة اللي جاوبت عليها مش هتتكرر لحد ما تخلّصهم كلهم.</p>';
+      else { const q = IQ[g.ids[g.i]]; body = '<p class="muted num" style="text-align:center">سؤال ' + (g.i + 1) + ' من ' + g.ids.length + '</p><div class="card"><p style="font-size:1.1rem;line-height:1.9">' + esc(q[0]) + '</p></div><div class="pat">' + q[1].map((o, i) => '<button class="btn block' + (g.picked != null ? (i === q[2] ? ' primary' : (i === g.picked ? ' warn' : '')) : '') + '" data-a="giq" data-v="' + i + '"' + (g.picked != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>'; }
+    } else {
+      title = 'ألغاز أرقام';
+      if (g.i >= g.N) body = '<p class="big" style="font-size:1.4rem;text-align:center">خلّصت: ' + g.score + ' من ' + g.N + ' (+' + g.score * 2 + ')</p>';
+      else { const q = g.q; body = '<p class="muted num" style="text-align:center">سؤال ' + (g.i + 1) + ' من ' + g.N + '</p><div class="big num" style="font-size:1.8rem;text-align:center;direction:ltr">' + q.seq.join(' ، ') + ' ، ؟</div><div class="pat">' + q.opts.map((o, i) => '<button class="btn block' + (g.picked != null ? (o === q.ans ? ' primary' : (i === g.picked ? ' warn' : '')) : '') + '" data-a="gpat" data-v="' + i + '"' + (g.picked != null ? ' disabled' : '') + '>' + o + '</button>').join('') + '</div>'; }
+    }
+    return '<div class="full" style="z-index:40" role="dialog" aria-modal="true"><div class="in"><div class="row between"><h2>' + title + '</h2><button class="btn s ghost" data-a="gend">خروج</button></div>' + body +
+      '<div class="stack-s" style="margin-top:auto"><button class="btn block" data-a="gstart" data-v="' + g.t + '" data-l="' + (g.l != null ? g.l : '') + '">لعبة جديدة</button></div></div></div>';
+  }
+
+  /* ---------- تعلّم ---------- */
+  function learnTab(now) {
+    const L = ui.learn;
+    const seg = [['withdraw', 'الانسحاب'], ['myths', 'خرافات'], ['alt', 'بدائل'], ['support', 'للداعمين'], ['doctors', 'الأطباء']];
+    let body = '';
+    if (L === 'withdraw') body = '<div class="card"><h3>أعراض ممكن تحس بيها</h3><ul class="tidy" style="margin-top:8px">' + WITHDRAW.sym.map(x => '<li>' + x + '</li>').join('') + '</ul><p class="small muted" style="margin-top:8px">غالباً بتكون أصعب في الأيام والأسابيع الأولى وبعدين بتخف.</p></div><div class="card"><h3>إزاي تتعامل معاها</h3><ul class="tidy" style="margin-top:8px">' + WITHDRAW.tips.map(x => '<li>' + x + '</li>').join('') + '</ul></div><div class="card caution"><h3>استشر طبيب لو</h3><ul class="tidy" style="margin-top:8px">' + WITHDRAW.doc.map(x => '<li>' + x + '</li>').join('') + '</ul><p class="small" style="margin-top:8px">ولو جاتلك أفكار إنك تأذي نفسك، اتصل بالطوارئ أو كلّم حد قريب منك فوراً.</p></div>';
+    if (L === 'myths') body = cards(MYTHS) + '<p class="small muted">المصادر الطبية هتتراجع وتتوثّق قبل النشر.</p>';
+    if (L === 'alt') body = '<div class="card"><p class="small muted">اختار الموقف اللي بتحس فيه بالرغبة وجرّب بديل من دول. كل بديل بيحتاج دقايق بس.</p></div>' + ALT.map(altCard).join('');
+    if (L === 'support') body = cards(AWARE);
+    if (L === 'doctors') body = '<div class="card"><h3>قريباً: متابعة مع طبيب</h3><p class="muted small" style="margin-top:6px">طبيبك يقدر يتابع تقدمك والتزامك، بموافقتك أنت وتقدر توقفها في أي وقت.</p></div><div class="card"><h3>قريباً: أطباء متطوعون</h3><p class="muted small" style="margin-top:6px">استشارات مجانية من أطباء متطوعين بعد التحقق من هويتهم.</p></div><div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>';
+    return topbar(now) + '<div class="stack"><h2>تعلّم</h2><div class="seg" role="tablist">' + seg.map(s => '<button data-a="learn" data-v="' + s[0] + '" aria-pressed="' + (L === s[0]) + '">' + s[1] + '</button>').join('') + '</div>' + body + '</div>';
+  }
+
+  /* ---------- الإعدادات ---------- */
+  function settingsTab(now) {
+    const pl = S.plan;
+    const seg = [['plan', 'الخطة'], ['alerts', 'التنبيهات'], ['privacy', 'الخصوصية'], ['support', 'الداعم'], ['data', 'بياناتي']];
+    let b = '';
+    if (ui.setTab === 'plan') b = '<div class="card stack"><h3>نوع الخطة</h3>' + presetGrid('setPreset') + '<p class="small muted">التغيير بيسري من النهارده.</p></div>' +
+      '<button class="btn block" data-a="editPlan">تعديل المواعيد والمدة ورمضان</button>' + '<button class="btn block" data-a="restartPlan">ابدأ الخطة من جديد (بيحافظ على نقاطك)</button>';
+    if (ui.setTab === 'alerts') b = '<div class="card stack"><div class="row between"><span>الصوت</span>' + opt('sound', S.prefs.sound ? 0 : 1, S.prefs.sound ? 'شغّال' : 'مقفول', S.prefs.sound) + '</div><div class="row between"><span>إشعارات المتصفح</span>' + opt('notif', 1, S.prefs.notif ? 'شغّال' : 'مقفول', S.prefs.notif) + '</div><label class="f">مستوى الصوت<select data-f="prefs.volume" data-r="1"><option value="normal"' + (S.prefs.volume === 'normal' ? ' selected' : '') + '>عادي</option><option value="loud"' + ((S.prefs.volume || 'loud') === 'loud' ? ' selected' : '') + '>عالي</option><option value="max"' + (S.prefs.volume === 'max' ? ' selected' : '') + '>عالي جداً</option></select></label><button class="btn s" data-a="testSound">جرّب الصوت</button><label class="f">التنبيه المسبق<select data-f="prefs.preAlert" data-t="num" data-r="1">' + [0, 5, 10, 15].map(m => '<option value="' + m + '"' + (S.prefs.preAlert === m ? ' selected' : '') + '>' + (m ? 'قبل الموعد بـ ' + m + ' دقيقة' : 'في الموعد بالظبط') + '</option>').join('') + '</select></label><p class="small muted">نص التنبيه محايد ("حان وقت استراحتك") وما فيهوش كلمة تدخين. التنبيهات بتشتغل والتطبيق مفتوح. في نسخة الموبايل هتشتغل في الخلفية.</p></div>' + '<div class="card stack"><h3>نغماتي من الموبايل</h3><p class="small muted">اختار ملف صوت من موبايلك (حتى 6 ميجا). هتلاقيها في قايمة النغمات لكل موعد. بتتحفظ على الجهاز ومش بتدخل في النسخة الاحتياطية.</p><label class="btn block" style="cursor:pointer">اختيار ملف صوت<input type="file" accept="audio/*" data-aud="1" style="position:absolute;opacity:0;width:1px;height:1px"></label>' + (S.customTones || []).map(c => '<div class="row between"><span>' + esc(c.name) + '</span><span class="row"><button class="btn s" data-a="playCustom" data-v="' + esc(c.id) + '">تشغيل</button><button class="btn s warn" data-a="delCustom" data-v="' + esc(c.id) + '">حذف</button></span></div>').join('') + '</div>';
+    if (ui.setTab === 'privacy') b = '<div class="card stack"><h3>المظهر</h3><div class="seg">' + [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(x => '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + ((S.prefs.theme || 'auto') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="card stack"><label class="f">اسم التطبيق<input type="text" data-f="prefs.appName" data-r="brand" maxlength="20" value="' + esc(S.prefs.appName) + '"></label>' + iconPicker() + '<p class="small muted">الاسم والأيقونة بيتغيروا جوا التطبيق وفي تبويب المتصفح. في نسخة الموبايل بأندرويد هيتغيروا على الشاشة الرئيسية كمان.</p></div>' +
+      '<div class="card"><div class="row between"><div><h3>قفل بكلمة سر</h3><p class="small muted">' + (S.prefs.pin ? 'مفعّل' : 'مش مفعّل') + '</p></div><button class="btn s" data-a="pin">' + (S.prefs.pin ? 'إزالة' : 'ضبط') + '</button></div></div>' +
+      '<label class="f card">رابط التطبيق (بيتحط في رسايل المشاركة)<input type="url" data-f="prefs.appLink" value="' + esc(S.prefs.appLink || '') + '" placeholder="https://..."></label>' +
+      '<label class="f card">سبب إقلاعي<textarea data-f="reason">' + esc(S.reason || '') + '</textarea></label>';
+    if (ui.setTab === 'support') b = '<div class="card"><p class="small muted">ضيف كل الناس اللي بتثق فيهم، من غير حد أقصى. أنت بتحدد كل واحد يتبلّغ إمتى. التبليغ بيتجهّز في واتساب بتاعك وأنت اللي بتضغط إرسال، لأن الإرسال التلقائي محتاج خادم مدفوع.</p></div>' + S.supporters.map((x, k) => '<div class="card stack"><div class="row between"><h3>' + esc(x.name || 'داعم جديد') + '</h3><button class="btn s warn" data-a="supDel" data-v="' + k + '">حذف</button></div><label class="f">الاسم<input type="text" data-f="supporters.' + k + '.name" value="' + esc(x.name || '') + '"></label><label class="f">صلتك بيه<select data-f="supporters.' + k + '.rel"><option value="">اختار</option>' + ['أب', 'أم', 'زوجة', 'زوج', 'شريك حياة', 'أخ أو أخت', 'صديق', 'دكتور'].map(r => '<option' + (x.rel === r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select></label><label class="f">رقم واتساب مع كود الدولة<input type="tel" inputmode="tel" data-f="supporters.' + k + '.phone" value="' + esc(x.phone || '') + '" placeholder="مثال: 201001234567"></label>' +
+      '<div class="row between"><span class="small">يتبلّغ لما أدوس "شربت غصب عني"</span>' + opt('supTog', k + ':onForced', x.onForced ? 'شغّال' : 'مقفول', x.onForced) + '</div><div class="row between"><span class="small">يتبلّغ لما أدوس "رغبة"</span>' + opt('supTog', k + ':onCraving', x.onCraving ? 'شغّال' : 'مقفول', x.onCraving) + '</div>' +
+      (x.name ? '<div class="stack-s"><button class="btn s" data-a="share" data-v="invite" data-s="' + k + '">دعوة: ممكن تكون داعم ليا؟</button><div class="row"><button class="btn s grow" data-a="share" data-v="ok" data-s="' + k + '">أنا ماشي كويس</button><button class="btn s grow" data-a="share" data-v="help" data-s="' + k + '">محتاج دعم</button></div><button class="btn s" data-a="share" data-v="day" data-s="' + k + '">ملخص اليوم</button></div>' : '') + '</div>').join('') +
+      '<button class="btn block" data-a="supAdd">+ إضافة داعم</button>' + guardianNote();
+    if (ui.setTab === 'data') b = donateCard() + '<div class="card stack"><h3>نسخة احتياطية</h3><p class="small muted">انسخ النص واحفظه في مكان آمن. ولاسترجاعه الصقه في الخانة تحت.</p><button class="btn" data-a="backup">نسخ بياناتي</button><textarea id="restore" placeholder="الصق النسخة الاحتياطية هنا"></textarea><button class="btn" data-a="restore">استرجاع</button></div>' +
+      '<div class="card caution stack"><h3>مسح كل بياناتي</h3><p class="small">بيمسح بياناتك من الجهاز نهائياً ومش بيتراجع عنه.</p><button class="btn warn" data-a="wipe">امسح بياناتي نهائياً</button></div>' +
+      '<div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>';
+    return topbar(now) + '<div class="stack"><h2>الإعدادات</h2><div class="seg">' + seg.map(s => '<button data-a="setTab" data-v="' + s[0] + '" aria-pressed="' + (ui.setTab === s[0]) + '">' + s[1] + '</button>').join('') + '</div>' + b + '</div>';
+  }
+
+  /* ---------- النوافذ ---------- */
+  function sheet(inner) { return '<div class="overlay" data-a="noop"><div class="sheet" role="dialog" aria-modal="true">' + inner + '</div></div>'; }
+  function modalHtml() {
+    const m = ui.modal; if (!m) return '';
+    if (m.t === 'checkin') return sheet('<h2>كنت مرتاح في الخطة النهارده؟</h2><div class="stack-s">' + ['صعب جداً', 'صعب', 'عادي', 'مرتاح', 'مرتاح جداً'].map((l, i) => '<button class="btn block" data-a="comfort" data-v="' + (i + 1) + '">' + l + '</button>').join('') + '</div><button class="btn ghost block" data-a="close">إغلاق</button>');
+    if (m.t === 'penalty') return sheet('<h2>السيجارة دي فوق حصة النهارده</h2><p class="muted">مفيش لوم. اختار اللي يساعدك تكمل:</p><div class="stack-s"><button class="btn block" data-a="pen" data-v="points">خصم 15 نقطة</button><button class="btn block" data-a="pen" data-v="delay">تأخير الخطة يوم</button><button class="btn block" data-a="pen" data-v="none">سجّلها بس بدون عقوبة</button></div>');
+    if (m.t === 'notify') { const L = notifyList(m.kind), text = shareText(m.kind); return sheet('<h2>بلّغ داعميك</h2><p class="muted">الداعم لازم يعرف. اضغط على كل واحد، هيفتح واتساب برسالة جاهزة وأنت بتضغط إرسال.</p><div class="stack-s">' + L.map(x => '<a class="btn primary block" href="' + esc(waLink(x, text)) + '" target="_blank" rel="noopener">ابعت لـ ' + esc(x.name) + '</a>').join('') + '<button class="btn ghost block" data-a="close">مش دلوقتي</button></div>'); }
+    if (m.t === 'share') return sheet('<h2>رسالة جاهزة</h2><div class="card flat"><p id="shtext">' + esc(m.text) + '</p></div><div class="stack-s"><button class="btn primary block" data-a="copyShare">نسخ الرسالة</button>' + (m.native ? '<button class="btn block" data-a="nativeShare">مشاركة بتطبيق تاني</button>' : '') + (m.link ? '<a class="btn block" href="' + esc(m.link) + '" target="_blank" rel="noopener">فتح واتساب</a>' : '') + '<button class="btn ghost block" data-a="close">إغلاق</button></div>');
+    if (m.t === 'pin') return sheet('<h2>كلمة سر من 4 أرقام</h2><input type="password" inputmode="numeric" maxlength="4" class="pin" id="newpin" autocomplete="off"><button class="btn primary block" data-a="pinSave">حفظ</button><button class="btn ghost block" data-a="close">إلغاء</button>');
+    if (m.t === 'wipe') return sheet('<h2>متأكد؟</h2><p class="muted">كل بياناتك هتتمسح من الجهاز ومش هتقدر ترجّعها إلا لو عندك نسخة احتياطية.</p><button class="btn warn block" data-a="wipeYes">امسح كل حاجة</button><button class="btn ghost block" data-a="close">لا، إلغاء</button>');
+    if (m.t === 'restart') return sheet('<h2>نبدأ الخطة من جديد؟</h2><p class="muted">الخطة هتبدأ من أول يوم، ونقاطك وشاراتك محفوظة.</p><button class="btn primary block" data-a="restartYes">ابدأ من جديد</button><button class="btn ghost block" data-a="close">إلغاء</button>');
+    return '';
+  }
+  function altBlock(c) {
+    const cur = ALT.find(a => a.id === c.why);
+    return '<div class="card stack"><h3>إيه اللي مسبّب الرغبة؟</h3><div class="opts">' + ALT.map(a => '<button class="opt" data-a="why" data-v="' + a.id + '" aria-pressed="' + (c.why === a.id) + '">' + a.n + '</button>').join('') + '</div>' + (cur ? '<ul class="tidy">' + cur.tips.map(x => '<li>' + x + '</li>').join('') + '</ul>' + (cur.act.length ? '<div class="row wrap">' + cur.act.map(x => '<button class="btn s primary" data-a="alt" data-k="' + x[1] + '" data-v="' + x[2] + '">' + x[0] + '</button>').join('') + '</div>' : '') : '') + '<button class="btn s" data-a="alt" data-k="game" data-v="xo">العب لعبة تشغّلك</button></div>';
+  }
+  function cravingHtml() {
+    const c = ui.craving; if (!c) return '';
+    const left = Math.max(0, c.end - Date.now()), mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
+    return '<div class="full" role="dialog" aria-modal="true"><div class="in"><div class="row between"><h2>الرغبة هتعدّي</h2><button class="btn s ghost" data-a="cravingClose">إغلاق</button></div>' +
+      '<div class="breath" aria-hidden="true"><span>شهيق ... زفير</span></div><div style="text-align:center"><div class="big num" id="cd">' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0') + '</div><p class="muted small">خد نفس عميق وبطيء. الرغبة غالباً بتضعف مع الوقت.</p></div>' +
+      altBlock(c) + (S.reason ? '<div class="card alert"><div class="small muted">سبب إقلاعك</div><p style="margin-top:4px">' + esc(S.reason) + '</p></div>' : '') +
+      '<div class="stack-s" style="margin-top:auto"><button class="btn primary block" data-a="resisted">الرغبة عدّت (+10)</button>' + S.supporters.filter(x => x.name).map((x, k) => '<button class="btn block" data-a="share" data-v="craving" data-s="' + S.supporters.indexOf(x) + '">كلّم ' + esc(x.name) + '</button>').join('') + '<button class="btn warn block" data-a="forcedFromCraving">شربت غصب عني</button></div></div></div>';
+  }
+  function lockHtml() {
+    return '<div class="full"><div class="in" style="justify-content:center;text-align:center"><div class="brand" style="justify-content:center"><div class="ic">' + ic(S.prefs.icon || 'leaf') + '</div><span>' + esc(S.prefs.appName) + '</span></div><h2>اكتب كلمة السر</h2><input type="password" inputmode="numeric" maxlength="4" class="pin" id="pinin" autocomplete="off" autofocus><p class="small muted" id="pinmsg"></p></div></div>';
+  }
+  function navHtml() {
+    const T = [['today', 'اليوم', 'today'], ['progress', 'التقدم', 'progress'], ['move', 'نشاط', 'move'], ['learn', 'تعلّم', 'learn'], ['settings', 'الإعدادات', 'settings']];
+    return '<nav class="nav" aria-label="التنقل"><div class="in">' + T.map(t => '<button class="tab" data-a="tab" data-v="' + t[0] + '"' + (ui.tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[2]) + '<span>' + t[1] + '</span></button>').join('') + '</div></nav>';
+  }
+
+  /* ---------- الرسم ---------- */
+  function render() {
+    if (!S) return; ensureSup();
+    { const th = S.prefs && S.prefs.theme; if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); else document.documentElement.removeAttribute('data-theme'); }
+    applyBrand();
+    const now = new Date(); let h = '';
+    if (ui.locked) { $app.innerHTML = lockHtml(); const p = document.getElementById('pinin'); if (p) p.focus(); return; }
+    if (!S.onboarded) {
+      const s = S.ob.s;
+      h = s === 'tour' ? tourScreen() : s === 'who' ? whoScreen() : s === 'age' ? ageScreen() : s === 'step' ? stepScreen() : s === 'lite' ? liteScreen() : tourScreen();
+    } else if (ui.editing) h = stepScreen();
+    else if (S.profile.path === 'teen' || S.profile.path === 'aware') h = liteScreen();
+    else h = ui.tab === 'today' ? homeTab(now) : ui.tab === 'progress' ? progressTab(now) : ui.tab === 'move' ? moveTab(now) : ui.tab === 'learn' ? learnTab(now) : settingsTab(now);
+    const showNav = S.onboarded && !ui.editing && S.profile.path !== 'teen' && S.profile.path !== 'aware';
+    if (showNav && S.onboarded) h += '<p class="small muted" style="text-align:center;padding:8px 16px ' + (adBar() ? 140 : 96) + 'px">hodooa منظّم وقت ومساعد على الإقلاع، وليس نصيحة طبية.</p>';
+    $app.innerHTML = h + (showNav ? adBar() + navHtml() : '') + modalHtml() + cravingHtml() + workHtml() + gameHtml() + (ui.toast ? '<div class="toast" role="status">' + esc(ui.toast) + '</div>' : '');
+    { const nv = document.querySelector('.nav'); if (nv) document.documentElement.style.setProperty('--navh', nv.offsetHeight + 'px'); }
+    const wh = document.getElementById('wheel'); if (wh) { if (ui.wheelTop == null || ui.wheelDayShown !== ui.wheelKey) { ui.wheelTop = (ui.wheelInit || 0) * 72; ui.wheelDayShown = ui.wheelKey; } wh.scrollTop = ui.wheelTop; }
+  }
+
+  /* ---------- الأحداث ---------- */
+  function go(s, step) { S.ob.s = s; if (step) S.ob.step = step; save(); render(); window.scrollTo(0, 0); }
+  function finishOnboarding() {
+    const now = new Date(); const key = E.dkey(now);
+    S.plan.startDate = key; S.plan.progress = 0; S.plan.startedAt = now.getTime();
+    S.days = {}; S.lastSmokeAt = null; S.onboarded = true; ui.tab = 'today'; E.sync(S, now); save(); render(); window.scrollTo(0, 0);
+  }
+  async function sha(s) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hodoo:' + s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return 'x' + btoa(unescape(encodeURIComponent(s))); } }
+  function dayLine() {
+    try { const t = today(new Date()), d = t.day, sm = E.smokedCount(d); return 'خطتي النهارده: استهلكت ' + sm + ' من ' + d.allow + ' مسموحين.'; } catch (e) { return 'ماشي في خطتي النهارده.'; }
+  }
+  function shareText(kind) {
+    if (kind === 'invite') return 'أنا بحاول أقلّل عاداتي وبستخدم تطبيق ' + (S.prefs.appName || 'hodooa') + '. ممكن تكون داعم ليا؟ ساعات هبعتلك رسالة قصيرة أحتاج فيها كلمة طيبة، ومش مطلوب منك غير إنك ترد عليا.';
+    if (kind === 'day') return dayLine() + ' حبيت أشاركك.';
+    if (kind === 'forced') return 'شربت سيجارة برّه موعدي دلوقتي. محتاج كلمة منك تساعدني أكمّل.';
+    if (kind === 'craving') return 'عندي رغبة قوية دلوقتي وبحاول أعدّيها. ممكن تكلمني شوية؟';
+    return shareText0(kind);
+  }
+  function shareText0(kind) { const n = S.prefs.appName || 'hodooa'; return kind === 'ok' ? 'أنا ماشي كويس في خطتي النهارده وحبيت أطمّنك.' : 'محتاج دعمك دلوقتي، ممكن نتكلم شوية؟'; }
+  function waLink(p, text) { const num = String((p && p.phone) || '').replace(/[^0-9]/g, ''); return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text); }
+  function openShare(kind, idx) { const p = S.supporters[Number(idx) || 0] || {}; const text = shareText(kind); ui.craving = null; ui.modal = { t: 'share', text, link: waLink(p, text) }; render(); }
+  function notifyList(kind) { return S.supporters.filter(x => x.name && (kind === 'forced' ? x.onForced : x.onCraving)); }
+  function appLink() { return S.prefs.appLink || (/^https?:/.test(location.href) ? location.href : ''); }
+  function achText() { const st = E.stats(S, new Date()), cur = S.profile.currency || ''; const l = appLink(); return 'أنا في رحلتي مع ' + (S.prefs.appName || 'hodooa') + ': تجنّبت ' + st.avoided + ' سيجارة' + (st.money > 0 ? ' ووفّرت ' + Math.round(st.money) + ' ' + cur : '') + (st.streak ? '، و' + st.streak + ' يوم متتالي ملتزم' : '') + '. لو حابب تجرّب معايا:' + (l ? ' ' + l : ''); }
+  function copy(text) { try { return navigator.clipboard.writeText(text).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } }
+  function logEv(k, now) { S.ev = (S.ev || []).concat([{ d: E.dkey(now), m: now.getHours() * 60 + now.getMinutes(), k }]).slice(-400); }
+  function dangerHours(now) {
+    const cut = E.dkey(new Date(now.getTime() - 30 * 86400000)), sc = {};
+    (S.ev || []).forEach(e => { if (e.d >= cut) { const h = Math.floor(e.m / 60); sc[h] = (sc[h] || 0) + (e.k === 'f' ? 2 : 1); } });
+    return Object.keys(sc).map(Number).filter(h => sc[h] >= 4).sort((a, b) => sc[b] - sc[a]).slice(0, 2);
+  }
+  function hh(h) { return E.fmt(h * 60); }
+  function doForced() {
+    const now = new Date(), t = today(now); const r = E.forcedSmoke(S, t.key, now); logEv('f', now); save();
+    if (r.over) { ui.modal = { t: 'penalty' }; render(); } else { const left = Math.max(0, t.day.allow - E.smokedCount(t.day)); ui.modal = notifyList('forced').length ? { t: 'notify', kind: 'forced' } : null; toast('اتسجلت واتخصمت من النهارده. المتبقي ' + left); }
+  }
+
+  const A = {
+    noop: el => {},
+    tourNext: () => { if (ui.tour < TOUR.length - 1) { ui.tour++; render(); } else go('who'); },
+    tourBack: () => { ui.tour = Math.max(0, ui.tour - 1); render(); },
+    toWho: () => { if (S.onboarded) { S.onboarded = false; } go('who'); },
+    who: el => {
+      const v = el.dataset.v; S.profile.path = v;
+      if (v === 'quit' || v === 'secret') { if (v === 'secret') { S.prefs.appName = 'مفكرتي'; S.prefs.icon = 'notes'; } ui.age = ''; go('age'); }
+      else { S.onboarded = true; save(); render(); }
+    },
+    ageNext: () => { const a = Number(ui.age); if (!a || a < 5) { toast('اكتب عمرك'); return; } if (a < 18) { S.profile.path = 'teen'; S.onboarded = true; save(); render(); } else { S.profile.age = a; go('step', 1); } },
+    prod: () => {},
+    fa: el => { S.profile.firstAfterWakeMin = Number(el.dataset.v); delete S.profile.habit; save(); render(); },
+    addBreak: () => { const b = ui.brk; if (!b.time) { toast('اختار وقت البريك'); return; } S.profile.breaks = (S.profile.breaks || []).concat([{ time: b.time, count: Math.max(1, Math.min(6, Number(b.count) || 1)) }]); ui.brk = { time: '', count: 1 }; delete S.profile.habit; save(); render(); },
+    delBreak: el => { S.profile.breaks.splice(Number(el.dataset.v), 1); delete S.profile.habit; save(); render(); },
+    diff: el => { S.profile.habit[Number(el.dataset.i)].diff = Number(el.dataset.v); save(); render(); },
+    prevTone: el => { playTone(S.profile.habit[Number(el.dataset.v)].tone, true); },
+    preset: el => { applyPreset(el.dataset.v); save(); render(); },
+    setPreset: el => { applyPreset(el.dataset.v); rebuildFromToday(); save(); render(); toast('اتغيّرت الخطة من النهارده'); },
+    mode: el => { S.plan.mode = el.dataset.v; S.plan.preset = 'custom'; save(); render(); },
+    days: el => { S.plan.days = Number(el.dataset.v); S.plan.preset = 'custom'; save(); render(); },
+    ram: el => { S.plan.ramadan = el.dataset.v; save(); render(); },
+    ramc: el => { S.plan.ramadanChoice = el.dataset.v; save(); render(); },
+    icon: el => { S.prefs.icon = el.dataset.v; save(); render(); },
+    stepNext: () => {
+      const n = S.ob.step;
+      if (n === 1 && !(Number(S.profile.perDay) >= 1 && Number(S.profile.perDay) <= 60)) { toast('اكتب عدد السجاير في اليوم (من 1 إلى 60)'); return; }
+      if (n === 5 && !S.ob.ack) { toast('وافق على التنبيه الطبي الأول'); return; }
+      if (n === 2) { delete S.profile.habit; }
+      if (n === 3 && S.plan.preset === 'ready') applyPreset('ready');
+      if (ui.editing && n === 4) { ui.editing = false; rebuildFromToday(); save(); render(); toast('اتحفظت التعديلات'); return; }
+      if (n < 5) { S.ob.step = n + 1; save(); render(); window.scrollTo(0, 0); } else finishOnboarding();
+    },
+    stepBack: () => {
+      const n = S.ob.step;
+      if (ui.editing && n <= 2) { ui.editing = false; render(); return; }
+      if (n > 1) { S.ob.step = n - 1; save(); render(); } else go('age');
+    },
+    goAlt: () => { ui.tab = 'learn'; ui.learn = 'alt'; render(); window.scrollTo(0, 0); },
+    supAdd: () => { S.supporters.push({ id: 's' + Date.now(), name: '', rel: '', phone: '', onForced: true, onCraving: false }); save(); render(); },
+    supDel: el => { S.supporters.splice(Number(el.dataset.v), 1); save(); render(); },
+    supTog: el => { const [k, f] = el.dataset.v.split(':'); S.supporters[Number(k)][f] = !S.supporters[Number(k)][f]; save(); render(); },
+    shareAch: () => { const text = achText(); ui.modal = { t: 'share', text, link: 'https://wa.me/?text=' + encodeURIComponent(text), native: !!navigator.share }; render(); },
+    nativeShare: () => { try { navigator.share({ text: ui.modal.text }); } catch (e) { toast('المشاركة مش متاحة هنا'); } },
+    theme: el => { S.prefs.theme = el.dataset.v; save(); render(); },
+    act: el => { ui.act = el.dataset.v; render(); },
+    why: el => { if (ui.craving) { ui.craving.why = el.dataset.v; render(); } },
+    alt: el => {
+      const k = el.dataset.k, v = el.dataset.v;
+      if (k === 'work') A.startWork({ dataset: { v: v === 'breath' ? WORKOUTS[0].id : v } });
+      else if (k === 'snd') { playTone(v, true); toast('شغّلت الصوت'); }
+      else if (k === 'game') A.gstart({ dataset: { v, l: 'mid' } });
+      else if (k === 'share') openShare(v);
+    },
+    gstart: el => {
+      const v = el.dataset.v, l = el.dataset.l || 'mid';
+      ui.game = v === 'xo' ? { t: 'xo', l, b: Array(9).fill(null), res: null } : v === 'mem' ? memNew() : v === 'iq' ? iqNew(Number(el.dataset.l || 0)) : patNew(); render();
+    },
+    giq: el => {
+      const g = ui.game; if (!g || g.picked != null) return; const i = Number(el.dataset.v), id = g.ids[g.i], q = IQ[id];
+      g.picked = i; if (i === q[2]) g.score++; (S.iqSeen = S.iqSeen || []).push(id); save(); render();
+      setTimeout(() => { if (ui.game !== g) return; g.i++; g.picked = null; if (g.i >= g.ids.length) award(g.score * 2); render(); }, 1100);
+    },
+    gend: () => { ui.game = null; render(); },
+    gx: el => {
+      const g = ui.game; const i = Number(el.dataset.v); if (!g || g.res || g.b[i]) return;
+      g.b[i] = 'X'; let w = xoWinner(g.b);
+      if (!w) { g.b[aiMove(g.b, g.l)] = 'O'; w = xoWinner(g.b); }
+      if (w) { g.res = w; award(w === 'X' ? XO_PTS[g.l] : w === 'D' ? 2 : 0); }
+      render();
+    },
+    gmem: el => {
+      const g = ui.game; const i = Number(el.dataset.v); if (!g || g.lock || g.done[i] || g.open.includes(i)) return;
+      g.open.push(i);
+      if (g.open.length === 2) {
+        g.moves++; const [a, b] = g.open;
+        if (g.c[a].s === g.c[b].s) { g.done[a] = g.done[b] = true; g.open = []; if (Object.keys(g.done).length === 12) award(g.moves <= 10 ? 10 : 8); }
+        else { g.lock = true; setTimeout(() => { if (ui.game === g) { g.open = []; g.lock = false; render(); } }, 700); }
+      }
+      render();
+    },
+    gpat: el => {
+      const g = ui.game; if (!g || g.picked != null) return; const i = Number(el.dataset.v);
+      g.picked = i; if (g.q.opts[i] === g.q.ans) g.score++;
+      render();
+      setTimeout(() => { if (ui.game !== g) return; g.i++; g.picked = null; if (g.i >= g.N) award(g.score * 2); else g.q = patQ(); render(); }, 900);
+    },
+    tab: el => { ui.tab = el.dataset.v; ui.wheelTop = null; render(); window.scrollTo(0, 0); },
+    learn: el => { ui.learn = el.dataset.v; render(); },
+    setTab: el => { ui.setTab = el.dataset.v; render(); },
+    slot: el => { const now = new Date(), t = today(now); if (el.dataset.v === 'skipped') { const q = t.day.slots.find(x => x.id === el.dataset.id); if (q && q.state === 'pending' && t.nowM < q.t) { toast('لسه ماعدّاش موعدها (' + E.fmt(q.t) + '). تقدر تتخطاها بعد ما يعدّي'); return; } } E.markSlot(S, t.key, el.dataset.id, el.dataset.v, now); save(); render(); if (el.dataset.v === 'skipped') toast('أحسنت! +5 نقاط'); },
+    forced: () => doForced(),
+    forcedFromCraving: () => { ui.craving = null; doForced(); },
+    playCustom: el => playTone(el.dataset.v, true),
+    delCustom: el => { const id = el.dataset.v; S.customTones = S.customTones.filter(c => c.id !== id); (S.profile.habit || []).forEach(h => { if (h.tone === id) h.tone = 'alert'; }); try { Object.values(S.days || {}).forEach(d => (d.slots || []).forEach(q => { if (q.tone === id) q.tone = 'alert'; })); } catch (e) {} audDel(id); save(); render(); },
+    testSound: () => { playTone('alert', true); },
+    startWork: el => { audio(); const W = WORKOUTS.find(x => x.id === el.dataset.v); ui.work = { id: W.id, i: 0, end: Date.now() + W.steps[0][1] * 1000 }; beep(880); render(); },
+    endWork: () => { ui.work = null; render(); },
+    craving: () => { audio(); ui.craving = { end: Date.now() + 10 * 60000 }; render(); },
+    cravingClose: () => { const now = new Date(); E.craving(S, today(now).key, false); logEv('c', now); ui.craving = null; save(); render(); },
+    resisted: () => { const now = new Date(); E.craving(S, today(now).key, true); logEv('c', now); ui.craving = null; save(); render(); toast('برافو! +10 نقاط'); },
+    checkin: () => { ui.modal = { t: 'checkin' }; render(); },
+    comfort: el => { const now = new Date(), t = today(now); t.day.comfort = Number(el.dataset.v); ui.modal = null; save(); render(); toast(t.day.comfort <= 2 ? 'تمام. الخطة هتخف عليك لو كانت ذكية' : 'ممتاز، كمّل'); },
+    pen: el => { E.applyPenalty(S, el.dataset.v); ui.modal = notifyList('forced').length ? { t: 'notify', kind: 'forced' } : null; save(); render(); },
+    close: () => { ui.modal = null; render(); },
+    setMode: el => { S.plan.mode = el.dataset.v; rebuildFromToday(); save(); render(); toast('اتغيّرت الخطة'); },
+    editPlan: () => { ui.editing = true; S.ob.step = 2; render(); window.scrollTo(0, 0); },
+    restartPlan: () => { ui.modal = { t: 'restart' }; render(); },
+    restartYes: () => { const now = new Date(); S.plan.startDate = E.dkey(now); S.plan.progress = 0; rebuildFromToday(); ui.modal = null; save(); render(); toast('بدأت خطة جديدة'); },
+    sound: () => { S.prefs.sound = !S.prefs.sound; save(); render(); },
+    notif: () => {
+      if (S.prefs.notif) { S.prefs.notif = false; save(); render(); return; }
+      try { if (!('Notification' in window)) { toast('المتصفح ده مش بيدعم الإشعارات'); return; } Notification.requestPermission().then(p => { S.prefs.notif = p === 'granted'; save(); render(); if (p !== 'granted') toast('الإذن مش متاح هنا'); }); } catch (e) { toast('الإشعارات مش متاحة هنا'); }
+    },
+    pin: () => { if (S.prefs.pin) { S.prefs.pin = null; save(); render(); toast('اتشالت كلمة السر'); } else { ui.modal = { t: 'pin' }; render(); } },
+    pinSave: async () => { const v = (document.getElementById('newpin') || {}).value || ''; if (!/^\d{4}$/.test(v)) { toast('لازم 4 أرقام'); return; } S.prefs.pin = await sha(v); ui.modal = null; save(); render(); toast('اتفعّل القفل'); },
+    share: el => openShare(el.dataset.v, el.dataset.s),
+    copyShare: async () => { const ok = await copy(ui.modal.text); toast(ok ? 'اتنسخت' : 'انسخها يدوياً من الخانة'); },
+    backup: async () => { const ok = await copy(JSON.stringify(S)); toast(ok ? 'اتنسخت بياناتك' : 'النسخ مش متاح هنا'); },
+    restore: () => { const v = (document.getElementById('restore') || {}).value || ''; try { const o = JSON.parse(v); if (!o || !o.profile || !o.days) throw 0; S = o; S.ob = S.ob || { s: 'tour', step: 1, ack: true }; save(); render(); toast('اتسترجعت البيانات'); } catch (e) { toast('النص مش صالح'); } },
+    wipe: () => { ui.modal = { t: 'wipe' }; render(); },
+    wipeYes: () => { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; S = E.newState(); S.ob = { s: 'tour', step: 1, ack: false }; ui.modal = null; ui.tour = 0; ui.locked = false; render(); }
+  };
+
+  document.addEventListener('pointerdown', () => { ui.down = true; clearTimeout(ui.downT); ui.downT = setTimeout(() => { ui.down = false; }, 4000); }, true);
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => { ui.down = false; }, true));
+  document.addEventListener('scroll', e => { if (e.target && e.target.id === 'wheel') ui.wheelTop = e.target.scrollTop; }, true);
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-a]'); if (!el) return;
+    if (el.classList.contains('overlay') && e.target !== el) return;
+    if (el.dataset.a === 'noop') { if (e.target === el) { ui.modal = null; render(); } return; }
+    const f = A[el.dataset.a]; if (f) { audio(); f(el); }
+  });
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.dataset.age) { ui.age = el.value; return; }
+    if (el.dataset.brk) { ui.brk[el.dataset.brk] = el.value; return; }
+    if (el.dataset.ack) { S.ob.ack = el.checked; save(); render(); return; }
+    if (el.id === 'pinin') { if (el.value.length === 4) sha(el.value).then(h => { if (h === S.prefs.pin) { ui.locked = false; render(); } else { el.value = ''; document.getElementById('pinmsg').textContent = 'كلمة السر غلط'; } }); return; }
+    if (el.dataset.hi != null) { const h = S.profile.habit[Number(el.dataset.hi)]; if (el.dataset.hk === 'tone') { h.tone = el.value; playTone(h.tone, true); } else if (el.value) { let t = E.toMin(el.value); if (t < E.toMin(S.profile.wake)) t += 1440; h.t = t; } save(); return; }
+    if (el.dataset.f) {
+      let v = el.value; if (el.dataset.t === 'num') v = v === '' ? '' : Number(v);
+      setPath(S, el.dataset.f, v);
+      if (/^profile\.(perDay|wake|sleep)$/.test(el.dataset.f)) delete S.profile.habit;
+      save();
+    }
+  });
+  document.addEventListener('change', e => {
+    const fi = e.target; if (fi && fi.dataset && fi.dataset.aud) {
+      const f = fi.files && fi.files[0]; fi.value = ''; if (!f) return;
+      if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|opus|amr)$/i.test(f.name)) { toast('الملف ده مش صوت'); return; }
+      if (f.size > 6 * 1024 * 1024) { toast('الملف كبير، اختار ملف أقل من 6 ميجا'); return; }
+      const id = 'c:' + Date.now(); (S.customTones = S.customTones || []).push({ id, name: f.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'نغمتي' });
+      audPut(id, f).then(() => audLoad(id)).then(() => { save(); render(); toast('اتضافت النغمة'); }); return;
+    }
+    const el = e.target;
+    if (el.dataset.f && el.dataset.f === 'profile.country') { const co = COUNTRIES.find(c => c[0] === el.value); if (co && co[2]) S.profile.currency = co[2]; save(); render(); return; }
+    if (el.dataset.clamp) { const [a, b] = el.dataset.clamp.split(',').map(Number); let v = Math.max(a, Math.min(b, Number(el.value) || a)); setPath(S, el.dataset.f, v); save(); render(); return; }
+    if (el.dataset.hi != null) { render(); return; }
+    if (el.dataset.r) { save(); render(); }
+    else if (el.dataset.f && /^profile\.(perDay)$/.test(el.dataset.f)) render();
+  });
+
+  /* ---------- حلقة التنبيه ---------- */
+  const alerted = new Set();
+  function tick() {
+    if (!S.onboarded || ui.locked || S.profile.path === 'teen' || S.profile.path === 'aware' || !S.plan.startDate) return;
+    const now = new Date(), t = today(now), pre = S.prefs.preAlert || 0;
+    t.day.slots.forEach(s => {
+      if (s.state !== 'pending') return; const id = t.key + s.id;
+      if (!alerted.has(id) && t.nowM >= s.t - pre && t.nowM < s.t + 60) {
+        alerted.add(id); playTone(s.tone);
+        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+        try { if (S.prefs.notif && Notification.permission === 'granted') new Notification(S.prefs.appName || 'hodooa', { body: 'حان وقت استراحتك' }); } catch (e) {}
+      }
+    });
+    dangerHours(now).forEach(h => { const id = t.key + 'dg' + h; if (!alerted.has(id) && t.nowM >= h * 60 - 10 && t.nowM < h * 60) { alerted.add(id); playTone('alert'); try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {} try { if (S.prefs.notif && Notification.permission === 'granted') new Notification(S.prefs.appName || 'hodooa', { body: 'وقت صعب جاي. جرّب بديل' }); } catch (e) {} } });
+    save();
+    if (ui.work || ui.game || ui.down) return;
+    const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (ui.craving) { const cd = document.getElementById('cd'); const left = Math.max(0, ui.craving.end - Date.now()); if (cd) cd.textContent = String(Math.floor(left / 60000)).padStart(2, '0') + ':' + String(Math.floor((left % 60000) / 1000)).padStart(2, '0'); return; }
+    if (!ui.modal && !typing && !ui.editing) render();
+  }
+  setInterval(() => { if (ui.craving) tick(); if (ui.work) workTick(); }, 1000);
+  setInterval(tick, 20000);
+
+  customLoadAll();
+  loadRemote();
+  render();
+  if (S.onboarded && !ui.locked && S.plan.startDate) tick();
+  window.__hodoo = { S: () => S, ui, render, E, A, xoWinner, aiMove, minimax, patQ };
+})();</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
