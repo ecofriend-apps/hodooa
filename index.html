@@ -138,7 +138,33 @@ optgroup { font-style: normal; }
 
 .adbar { position: fixed; inset-inline: 0; bottom: var(--navh, 64px); z-index: 4; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: var(--surface2, var(--surface)); border-top: 1px solid var(--line); font-size: .85rem; overflow: hidden; }
 .adbar a { color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.adtag { flex: none; font-size: .7rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted, var(--ink)); }</style>
+.adtag { flex: none; font-size: .7rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted, var(--ink)); }
+:root[data-color="green"]{--accent:#1E7B34;--accent-soft:#D9F0D8}
+@media (prefers-color-scheme:dark){:root[data-color="green"]:not([data-theme="light"]){--accent:#59C46C;--accent-soft:#174222;--accent-ink:#05230D}}
+:root[data-color="green"][data-theme="dark"]{--accent:#59C46C;--accent-soft:#174222;--accent-ink:#05230D}
+:root[data-color="teal"]{--accent:#0E7F7B;--accent-soft:#D6EEEB}
+@media (prefers-color-scheme:dark){:root[data-color="teal"]:not([data-theme="light"]){--accent:#3CC4BE;--accent-soft:#13403D;--accent-ink:#0b1210}}
+:root[data-color="teal"][data-theme="dark"]{--accent:#3CC4BE;--accent-soft:#13403D;--accent-ink:#0b1210}
+:root[data-color="blue"]{--accent:#1D5FA8;--accent-soft:#DCEAFA}
+@media (prefers-color-scheme:dark){:root[data-color="blue"]:not([data-theme="light"]){--accent:#6FB0F5;--accent-soft:#17334F;--accent-ink:#0b1210}}
+:root[data-color="blue"][data-theme="dark"]{--accent:#6FB0F5;--accent-soft:#17334F;--accent-ink:#0b1210}
+:root[data-color="purple"]{--accent:#6B3FA0;--accent-soft:#EADFF7}
+@media (prefers-color-scheme:dark){:root[data-color="purple"]:not([data-theme="light"]){--accent:#B694E8;--accent-soft:#33224D;--accent-ink:#0b1210}}
+:root[data-color="purple"][data-theme="dark"]{--accent:#B694E8;--accent-soft:#33224D;--accent-ink:#0b1210}
+:root[data-color="brown"]{--accent:#8A5A22;--accent-soft:#F4E7D5}
+@media (prefers-color-scheme:dark){:root[data-color="brown"]:not([data-theme="light"]){--accent:#E0AA6A;--accent-soft:#43301A;--accent-ink:#0b1210}}
+:root[data-color="brown"][data-theme="dark"]{--accent:#E0AA6A;--accent-soft:#43301A;--accent-ink:#0b1210}
+:root[data-color="rose"]{--accent:#A8325F;--accent-soft:#F8DEE8}
+@media (prefers-color-scheme:dark){:root[data-color="rose"]:not([data-theme="light"]){--accent:#F08CB0;--accent-soft:#4C1C30;--accent-ink:#0b1210}}
+:root[data-color="rose"][data-theme="dark"]{--accent:#F08CB0;--accent-soft:#4C1C30;--accent-ink:#0b1210}
+.sw[data-c="green"]{background:#1E7B34}
+.sw[data-c="teal"]{background:#0E7F7B}
+.sw[data-c="blue"]{background:#1D5FA8}
+.sw[data-c="purple"]{background:#6B3FA0}
+.sw[data-c="brown"]{background:#8A5A22}
+.sw[data-c="rose"]{background:#A8325F}
+.sw{width:40px;height:40px;border-radius:50%;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+</style>
 <div id="app"></div>
 <script>/* محرك الخطة - هدوء. دوال نقية بدون واجهة، قابلة للاختبار. */
 const Engine = (() => {
@@ -677,7 +703,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     return '<div class="stack"><div><h2>خصوصيتك وآخر خطوة</h2></div>' +
       (secret ? '<div class="card alert"><p class="small">اخترت مسار السر. غيّرنا الاسم والأيقونة لشكل عادي، والإشعارات بتظهر بصيغة محايدة ("حان وقت استراحتك"). تقدر تغيّرهم هنا.</p></div>' : '') +
       '<div class="stack-s"><span class="muted small">مكان حفظ بياناتك</span><div class="opts">' + opt('store', 'local', 'على جهازي فقط', true) + opt('store', 'cloud', 'مشفرة على سيرفراتكم (قريباً)', false, true) + '</div><p class="small muted">بياناتك ماتخرجش من جهازك. وفي زر "امسح بياناتي نهائياً" في الإعدادات.</p></div>' +
-      '<label class="f">اسم التطبيق على جهازك<input type="text" data-f="prefs.appName" data-r="brand" maxlength="20" value="' + esc(S.prefs.appName) + '"></label>' + iconPicker() +
+      iconPicker() +
       '<label class="f">سبب إقلاعي (بيظهر لك وقت الرغبة)<textarea data-f="reason" placeholder="مثلاً: عشان أولادي، صحتي، فلوسي">' + esc(S.reason || '') + '</textarea></label>' +
       '<div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>' +
       '<label class="row" style="align-items:flex-start;gap:10px"><input type="checkbox" id="ack" data-ack="1" ' + (S.ob.ack ? 'checked' : '') + ' style="width:22px;height:22px;margin-top:4px"><span>قرأت التنبيه الطبي وموافق</span></label></div>';
@@ -910,13 +936,14 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
 
   /* ---------- الإعدادات ---------- */
   function settingsTab(now) {
+    if (!ui.inSettings) return topbar(now) + '<div class="stack"><button class="btn primary block" data-a="openSettings" data-v="1">⚙️ الإعدادات</button><div class="card stack"><h3>تطبيقات أخرى من تصميمنا</h3><div class="row between"><b>صلاتي</b><span class="chip">قريباً</span></div></div></div>';
     const pl = S.plan;
     const seg = [['plan', 'الخطة'], ['alerts', 'التنبيهات'], ['privacy', 'الخصوصية'], ['support', 'الداعم'], ['data', 'بياناتي']];
     let b = '';
     if (ui.setTab === 'plan') b = '<div class="card stack"><h3>نوع الخطة</h3>' + presetGrid('setPreset') + '<p class="small muted">التغيير بيسري من النهارده.</p></div>' +
       '<button class="btn block" data-a="editPlan">تعديل المواعيد والمدة ورمضان</button>' + '<button class="btn block" data-a="restartPlan">ابدأ الخطة من جديد (بيحافظ على نقاطك)</button>';
     if (ui.setTab === 'alerts') b = '<div class="card stack"><div class="row between"><span>الصوت</span>' + opt('sound', S.prefs.sound ? 0 : 1, S.prefs.sound ? 'شغّال' : 'مقفول', S.prefs.sound) + '</div><div class="row between"><span>إشعارات المتصفح</span>' + opt('notif', 1, S.prefs.notif ? 'شغّال' : 'مقفول', S.prefs.notif) + '</div><label class="f">مستوى الصوت<select data-f="prefs.volume" data-r="1"><option value="normal"' + (S.prefs.volume === 'normal' ? ' selected' : '') + '>عادي</option><option value="loud"' + ((S.prefs.volume || 'loud') === 'loud' ? ' selected' : '') + '>عالي</option><option value="max"' + (S.prefs.volume === 'max' ? ' selected' : '') + '>عالي جداً</option></select></label><button class="btn s" data-a="testSound">جرّب الصوت</button><label class="f">التنبيه المسبق<select data-f="prefs.preAlert" data-t="num" data-r="1">' + [0, 5, 10, 15].map(m => '<option value="' + m + '"' + (S.prefs.preAlert === m ? ' selected' : '') + '>' + (m ? 'قبل الموعد بـ ' + m + ' دقيقة' : 'في الموعد بالظبط') + '</option>').join('') + '</select></label><p class="small muted">نص التنبيه محايد ("حان وقت استراحتك") وما فيهوش كلمة تدخين. التنبيهات بتشتغل والتطبيق مفتوح. في نسخة الموبايل هتشتغل في الخلفية.</p></div>' + '<div class="card stack"><h3>نغماتي من الموبايل</h3><p class="small muted">اختار ملف صوت من موبايلك (حتى 6 ميجا). هتلاقيها في قايمة النغمات لكل موعد. بتتحفظ على الجهاز ومش بتدخل في النسخة الاحتياطية.</p><label class="btn block" style="cursor:pointer">اختيار ملف صوت<input type="file" accept="audio/*" data-aud="1" style="position:absolute;opacity:0;width:1px;height:1px"></label>' + (S.customTones || []).map(c => '<div class="row between"><span>' + esc(c.name) + '</span><span class="row"><button class="btn s" data-a="playCustom" data-v="' + esc(c.id) + '">تشغيل</button><button class="btn s warn" data-a="delCustom" data-v="' + esc(c.id) + '">حذف</button></span></div>').join('') + '</div>';
-    if (ui.setTab === 'privacy') b = '<div class="card stack"><h3>المظهر</h3><div class="seg">' + [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(x => '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + ((S.prefs.theme || 'auto') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="card stack"><label class="f">اسم التطبيق<input type="text" data-f="prefs.appName" data-r="brand" maxlength="20" value="' + esc(S.prefs.appName) + '"></label>' + iconPicker() + '<p class="small muted">الاسم والأيقونة بيتغيروا جوا التطبيق وفي تبويب المتصفح. في نسخة الموبايل بأندرويد هيتغيروا على الشاشة الرئيسية كمان.</p></div>' +
+    if (ui.setTab === 'privacy') b = '<div class="card stack"><h3>المظهر</h3><div class="seg">' + [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(x => '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + ((S.prefs.theme || 'auto') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="card stack"><h3>لون التطبيق</h3><div class="row wrap">' + ['green', 'teal', 'blue', 'purple', 'brown', 'rose'].map(c => '<button class="sw" data-a="color" data-v="' + c + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + ((S.prefs.color || 'green') === c) + '"></button>').join('') + '</div><button class="btn" data-a="big" aria-pressed="' + !!S.prefs.big + '">خط كبير: ' + (S.prefs.big ? 'شغّال' : 'مقفول') + '</button>' + iconPicker() + '<p class="small muted">الأيقونة بتتغير جوا التطبيق وفي تبويب المتصفح. في نسخة الموبايل بأندرويد هيتغيروا على الشاشة الرئيسية كمان.</p></div>' +
       '<div class="card"><div class="row between"><div><h3>قفل بكلمة سر</h3><p class="small muted">' + (S.prefs.pin ? 'مفعّل' : 'مش مفعّل') + '</p></div><button class="btn s" data-a="pin">' + (S.prefs.pin ? 'إزالة' : 'ضبط') + '</button></div></div>' +
       '<label class="f card">رابط التطبيق (بيتحط في رسايل المشاركة)<input type="url" data-f="prefs.appLink" value="' + esc(S.prefs.appLink || '') + '" placeholder="https://..."></label>' +
       '<label class="f card">سبب إقلاعي<textarea data-f="reason">' + esc(S.reason || '') + '</textarea></label>';
@@ -927,7 +954,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     if (ui.setTab === 'data') b = donateCard() + '<div class="card stack"><h3>نسخة احتياطية</h3><p class="small muted">انسخ النص واحفظه في مكان آمن. ولاسترجاعه الصقه في الخانة تحت.</p><button class="btn" data-a="backup">نسخ بياناتي</button><textarea id="restore" placeholder="الصق النسخة الاحتياطية هنا"></textarea><button class="btn" data-a="restore">استرجاع</button></div>' +
       '<div class="card caution stack"><h3>مسح كل بياناتي</h3><p class="small">بيمسح بياناتك من الجهاز نهائياً ومش بيتراجع عنه.</p><button class="btn warn" data-a="wipe">امسح بياناتي نهائياً</button></div>' +
       '<div class="card caution"><h3>تنبيه طبي</h3><p class="small" style="margin-top:6px">' + DISCLAIMER + '</p></div>';
-    return topbar(now) + '<div class="stack"><h2>الإعدادات</h2><div class="seg">' + seg.map(s => '<button data-a="setTab" data-v="' + s[0] + '" aria-pressed="' + (ui.setTab === s[0]) + '">' + s[1] + '</button>').join('') + '</div>' + b + '</div>';
+    return topbar(now) + '<div class="stack"><button class="btn" data-a="openSettings" data-v="">رجوع</button><h2>الإعدادات</h2><div class="seg">' + seg.map(s => '<button data-a="setTab" data-v="' + s[0] + '" aria-pressed="' + (ui.setTab === s[0]) + '">' + s[1] + '</button>').join('') + '</div>' + b + '</div>';
   }
 
   /* ---------- النوافذ ---------- */
@@ -959,13 +986,14 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     return '<div class="full"><div class="in" style="justify-content:center;text-align:center"><div class="brand" style="justify-content:center"><div class="ic">' + ic(S.prefs.icon || 'leaf') + '</div><span>' + esc(S.prefs.appName) + '</span></div><h2>اكتب كلمة السر</h2><input type="password" inputmode="numeric" maxlength="4" class="pin" id="pinin" autocomplete="off" autofocus><p class="small muted" id="pinmsg"></p></div></div>';
   }
   function navHtml() {
-    const T = [['today', 'اليوم', 'today'], ['progress', 'التقدم', 'progress'], ['move', 'نشاط', 'move'], ['learn', 'تعلّم', 'learn'], ['settings', 'الإعدادات', 'settings']];
+    const T = [['today', 'اليوم', 'today'], ['progress', 'التقدم', 'progress'], ['move', 'نشاط', 'move'], ['learn', 'تعلّم', 'learn'], ['settings', 'المزيد', 'settings']];
     return '<nav class="nav" aria-label="التنقل"><div class="in">' + T.map(t => '<button class="tab" data-a="tab" data-v="' + t[0] + '"' + (ui.tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[2]) + '<span>' + t[1] + '</span></button>').join('') + '</div></nav>';
   }
 
   /* ---------- الرسم ---------- */
   function render() {
     if (!S) return; ensureSup();
+    document.documentElement.dataset.color = (S.prefs && S.prefs.color) || 'green'; document.documentElement.style.fontSize = S.prefs && S.prefs.big ? '19px' : '';
     { const th = S.prefs && S.prefs.theme; if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); else document.documentElement.removeAttribute('data-theme'); }
     applyBrand();
     const now = new Date(); let h = '';
@@ -1107,7 +1135,10 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
       render();
       setTimeout(() => { if (ui.game !== g) return; g.i++; g.picked = null; if (g.i >= g.N) award(g.score * 2); else g.q = patQ(); render(); }, 900);
     },
-    tab: el => { ui.tab = el.dataset.v; ui.wheelTop = null; render(); window.scrollTo(0, 0); },
+    openSettings: el => { ui.inSettings = !!el.dataset.v; render(); window.scrollTo(0, 0); },
+    color: el => { S.prefs.color = el.dataset.v; save(); render(); },
+    big: () => { S.prefs.big = !S.prefs.big; save(); render(); },
+    tab: el => { ui.inSettings = false; ui.tab = el.dataset.v; ui.wheelTop = null; render(); window.scrollTo(0, 0); },
     learn: el => { ui.learn = el.dataset.v; render(); },
     setTab: el => { ui.setTab = el.dataset.v; render(); },
     slot: el => { const now = new Date(), t = today(now); if (el.dataset.v === 'skipped') { const q = t.day.slots.find(x => x.id === el.dataset.id); if (q && q.state === 'pending' && t.nowM < q.t) { toast('لسه ماعدّاش موعدها (' + E.fmt(q.t) + '). تقدر تتخطاها بعد ما يعدّي'); return; } } E.markSlot(S, t.key, el.dataset.id, el.dataset.v, now); save(); render(); if (el.dataset.v === 'skipped') toast('أحسنت! +5 نقاط'); },
