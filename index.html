@@ -942,7 +942,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     if (ui.setTab === 'plan') b = '<div class="card stack"><h3>نوع الخطة</h3>' + presetGrid('setPreset') + '<p class="small muted">التغيير بيسري من النهارده.</p></div>' +
       '<button class="btn block" data-a="editPlan">تعديل المواعيد والمدة ورمضان</button>' + '<button class="btn block" data-a="restartPlan">ابدأ الخطة من جديد (بيحافظ على نقاطك)</button>';
     if (ui.setTab === 'alerts') b = '<div class="card stack"><div class="row between"><span>الصوت</span>' + opt('sound', S.prefs.sound ? 0 : 1, S.prefs.sound ? 'شغّال' : 'مقفول', S.prefs.sound) + '</div><div class="row between"><span>إشعارات المتصفح</span>' + opt('notif', 1, S.prefs.notif ? 'شغّال' : 'مقفول', S.prefs.notif) + '</div><label class="f">مستوى الصوت<select data-f="prefs.volume" data-r="1"><option value="normal"' + (S.prefs.volume === 'normal' ? ' selected' : '') + '>عادي</option><option value="loud"' + ((S.prefs.volume || 'loud') === 'loud' ? ' selected' : '') + '>عالي</option><option value="max"' + (S.prefs.volume === 'max' ? ' selected' : '') + '>عالي جداً</option></select></label><button class="btn s" data-a="testSound">جرّب الصوت</button><label class="f">التنبيه المسبق<select data-f="prefs.preAlert" data-t="num" data-r="1">' + [0, 5, 10, 15].map(m => '<option value="' + m + '"' + (S.prefs.preAlert === m ? ' selected' : '') + '>' + (m ? 'قبل الموعد بـ ' + m + ' دقيقة' : 'في الموعد بالظبط') + '</option>').join('') + '</select></label><p class="small muted">نص التنبيه محايد ("حان وقت استراحتك") وما فيهوش كلمة تدخين. التنبيهات بتشتغل والتطبيق مفتوح. في نسخة الموبايل هتشتغل في الخلفية.</p></div>' + '<div class="card stack"><h3>نغماتي من الموبايل</h3><p class="small muted">اختار ملف صوت من موبايلك (حتى 6 ميجا). هتلاقيها في قايمة النغمات لكل موعد. بتتحفظ على الجهاز ومش بتدخل في النسخة الاحتياطية.</p><label class="btn block" style="cursor:pointer">اختيار ملف صوت<input type="file" accept="audio/*" data-aud="1" style="position:absolute;opacity:0;width:1px;height:1px"></label>' + (S.customTones || []).map(c => '<div class="row between"><span>' + esc(c.name) + '</span><span class="row"><button class="btn s" data-a="playCustom" data-v="' + esc(c.id) + '">تشغيل</button><button class="btn s warn" data-a="delCustom" data-v="' + esc(c.id) + '">حذف</button></span></div>').join('') + '</div>';
-    if (ui.setTab === 'privacy') b = '<div class="card stack"><h3>المظهر</h3><div class="seg">' + [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(x => '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + ((S.prefs.theme || 'auto') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="card stack"><h3>لون التطبيق</h3><div class="row wrap">' + ['green', 'teal', 'blue', 'purple', 'brown', 'rose'].map(c => '<button class="sw" data-a="color" data-v="' + c + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + ((S.prefs.color || 'green') === c) + '"></button>').join('') + '</div><button class="btn" data-a="big" aria-pressed="' + !!S.prefs.big + '">خط كبير: ' + (S.prefs.big ? 'شغّال' : 'مقفول') + '</button>' + iconPicker() + '<p class="small muted">الأيقونة بتتغير جوا التطبيق وفي تبويب المتصفح. في نسخة الموبايل بأندرويد هيتغيروا على الشاشة الرئيسية كمان.</p></div>' +
+    if (ui.setTab === 'privacy') b = '<div class="card stack"><h3>المظهر</h3><div class="seg">' + [['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(x => '<button data-a="theme" data-v="' + x[0] + '" aria-pressed="' + ((S.prefs.theme || 'auto') === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div><div class="card stack"><h3>لون التطبيق</h3><div class="row wrap">' + ['green', 'teal', 'blue', 'purple', 'brown', 'rose'].map(c => '<button class="sw" data-a="color" data-v="' + c + '" data-c="' + c + '" aria-label="' + c + '" aria-pressed="' + (!S.prefs.custom && (S.prefs.color || 'green') === c) + '"></button>').join('') + '</div><label class="row">لون من اختيارك <input type="color" id="custom" value="' + (S.prefs.custom || '#1e7b34') + '" style="width:56px;height:40px"></label><button class="btn" data-a="big" aria-pressed="' + !!S.prefs.big + '">خط كبير: ' + (S.prefs.big ? 'شغّال' : 'مقفول') + '</button>' + iconPicker() + '<p class="small muted">الأيقونة بتتغير جوا التطبيق وفي تبويب المتصفح. في نسخة الموبايل بأندرويد هيتغيروا على الشاشة الرئيسية كمان.</p></div>' +
       '<div class="card"><div class="row between"><div><h3>قفل بكلمة سر</h3><p class="small muted">' + (S.prefs.pin ? 'مفعّل' : 'مش مفعّل') + '</p></div><button class="btn s" data-a="pin">' + (S.prefs.pin ? 'إزالة' : 'ضبط') + '</button></div></div>' +
       '<label class="f card">رابط التطبيق (بيتحط في رسايل المشاركة)<input type="url" data-f="prefs.appLink" value="' + esc(S.prefs.appLink || '') + '" placeholder="https://..."></label>' +
       '<label class="f card">سبب إقلاعي<textarea data-f="reason">' + esc(S.reason || '') + '</textarea></label>';
@@ -990,9 +990,18 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
   }
 
   /* ---------- الرسم ---------- */
+  function tint(c, th) {
+    const s = document.documentElement.style; ['--accent', '--accent-ink', '--accent-soft'].forEach(p => s.removeProperty(p));
+    if (!/^#[0-9a-f]{6}$/i.test(c || '')) return;
+    const dark = th === 'dark' || (th !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const lum = [1, 3, 5].reduce((n, i, k) => n + parseInt(c.substr(i, 2), 16) / 255 * [0.3, 0.59, 0.11][k], 0);
+    s.setProperty('--accent', dark ? 'color-mix(in srgb, ' + c + ' 60%, white)' : lum > 0.45 ? 'color-mix(in srgb, ' + c + ' 55%, black)' : c);
+    s.setProperty('--accent-ink', dark ? '#0b1210' : '#ffffff');
+    s.setProperty('--accent-soft', 'color-mix(in srgb, ' + c + ' 20%, var(--surface))');
+  }
   function render() {
     if (!S) return; ensureSup();
-    document.documentElement.dataset.color = (S.prefs && S.prefs.color) || 'green'; document.documentElement.style.fontSize = S.prefs && S.prefs.big ? '19px' : '';
+    document.documentElement.dataset.color = (S.prefs && S.prefs.color) || 'green'; tint(S.prefs && S.prefs.custom, S.prefs && S.prefs.theme); document.documentElement.style.fontSize = S.prefs && S.prefs.big ? '19px' : '';
     { const th = S.prefs && S.prefs.theme; if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th); else document.documentElement.removeAttribute('data-theme'); }
     applyBrand();
     const now = new Date(); let h = '';
@@ -1135,7 +1144,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
       setTimeout(() => { if (ui.game !== g) return; g.i++; g.picked = null; if (g.i >= g.N) award(g.score * 2); else g.q = patQ(); render(); }, 900);
     },
     openSettings: el => { ui.inSettings = !!el.dataset.v; render(); window.scrollTo(0, 0); },
-    color: el => { S.prefs.color = el.dataset.v; save(); render(); },
+    color: el => { S.prefs.color = el.dataset.v; S.prefs.custom = ''; save(); render(); },
     big: () => { S.prefs.big = !S.prefs.big; save(); render(); },
     tab: el => { ui.inSettings = false; ui.tab = el.dataset.v; ui.wheelTop = null; render(); window.scrollTo(0, 0); },
     learn: el => { ui.learn = el.dataset.v; render(); },
@@ -1198,6 +1207,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     }
   });
   document.addEventListener('change', e => {
+    if (e.target.id === 'custom') { S.prefs.custom = e.target.value; save(); render(); return; }
     const fi = e.target; if (fi && fi.dataset && fi.dataset.aud) {
       const f = fi.files && fi.files[0]; fi.value = ''; if (!f) return;
       if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|opus|amr)$/i.test(f.name)) { toast('الملف ده مش صوت'); return; }
