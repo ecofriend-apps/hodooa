@@ -164,6 +164,16 @@ optgroup { font-style: normal; }
 .sw[data-c="rose"]{background:#A8325F}
 .sw{width:40px;height:40px;border-radius:50%;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 </style>
+<style>/* hodooa's own look */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--accent);opacity:.11;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27140%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2030C100%200%20200%2060%20300%2030S400%2030%20400%2030M0%2070C100%2040%20200%20100%20300%2070S400%2070%20400%2070M0%20110C100%2080%20200%20140%20300%20110S400%20110%20400%20110%27/%3E%3C/svg%3E") repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27140%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2030C100%200%20200%2060%20300%2030S400%2030%20400%2030M0%2070C100%2040%20200%20100%20300%2070S400%2070%20400%2070M0%20110C100%2080%20200%20140%20300%20110S400%20110%20400%20110%27/%3E%3C/svg%3E") repeat}
+.top{background:linear-gradient(120deg,var(--accent-soft),var(--surface));border:1px solid var(--line);border-radius:999px;padding:8px 10px;margin-block-end:12px}
+.brand .ic{border-radius:50% 4px 50% 4px;background:var(--accent);color:var(--accent-ink)}
+.card{border-radius:28px;border-color:transparent;box-shadow:0 6px 24px rgb(0 0 0 / .08)}
+.btn{border-radius:999px}
+.nav{inset:auto 10px calc(8px + env(safe-area-inset-bottom,0px)) 10px;max-width:460px;margin:0 auto;border:1px solid var(--line);border-radius:999px;padding:4px 8px;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
+.tab{border-radius:999px}.tab[aria-current=page]{background:var(--accent-soft)}
+</style>
+
 <div id="app"></div>
 <script>/* محرك الخطة - هدوء. دوال نقية بدون واجهة، قابلة للاختبار. */
 const Engine = (() => {
@@ -935,7 +945,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
 
   /* ---------- الإعدادات ---------- */
   function settingsTab(now) {
-    if (!ui.inSettings) return topbar(now) + '<div class="stack"><button class="btn primary block" data-a="openSettings" data-v="1">⚙️ الإعدادات</button><div class="card stack"><h3>تطبيقات أخرى من تصميمنا</h3><div class="row between"><b>صلاتي</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/salaty/">افتح</a></div><div class="row between"><b>صدى الذكر</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/sada-dhikr/">افتح</a></div></div></div>';
+    if (!ui.inSettings) return topbar(now) + '<div class="stack"><button class="btn primary block" data-a="openSettings" data-v="1">⚙️ الإعدادات</button><p class="small muted">الإصدار 5</p><div class="card stack"><h3>تطبيقات أخرى من تصميمنا</h3><div class="row between"><b>صلاتي</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/salaty/">افتح</a></div><div class="row between"><b>صدى الذكر</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/sada-dhikr/">افتح</a></div></div></div>';
     const pl = S.plan;
     const seg = [['plan', 'الخطة'], ['alerts', 'التنبيهات'], ['privacy', 'الخصوصية'], ['support', 'الداعم'], ['data', 'بياناتي']];
     let b = '';
