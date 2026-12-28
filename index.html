@@ -165,6 +165,8 @@ optgroup { font-style: normal; }
 .sw{width:40px;height:40px;border-radius:50%;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 <style>/* hodooa's own look */
+.nowc{text-align:center;display:flex;flex-direction:column;gap:8px}.huge{font-size:2rem;font-weight:600;color:var(--accent)}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kv2 .card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:12px}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:url(bg.jpg) center bottom/cover no-repeat}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background-image:linear-gradient(rgb(6 18 12/.84),rgb(6 18 12/.7)),url(bg.jpg)}}
 :root[data-theme="dark"] body::before{background-image:linear-gradient(rgb(6 18 12/.84),rgb(6 18 12/.7)),url(bg.jpg)}
@@ -747,24 +749,28 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     if (due) {
       h += '<div class="card alert lift"><div class="stack-s"><h2>حان وقت استراحتك</h2><p class="muted">موعد ' + E.fmt(due.t) + ' • نغمة ' + toneName(due.tone) + '</p><div class="row"><button class="btn primary grow" data-a="slot" data-id="' + due.id + '" data-v="done">شربتها</button><button class="btn grow" data-a="slot" data-id="' + due.id + '" data-v="skipped">تخطّيتها (+5)</button></div></div></div>';
     }
-    h += '<div class="card"><div class="row between"><div><div class="muted small">المتبقي من حصة النهارده</div><div class="big">' + left + '<span class="muted small" style="font-family:var(--f-body);font-weight:400"> من ' + day.allow + '</span></div></div><div style="text-align:end" class="small muted">اتشربت ' + smoked + (day.extras ? '<br><span style="color:var(--warn)">منها ' + day.extras + ' زيادة</span>' : '') + (nextS ? '<br>الجاي بعد ' + inMin(nextS.t - t.nowM) : '') + '</div></div></div>';
+    const st = E.stats(S, now), cur = S.profile.currency || '';
+    h += '<div class="card nowc">' + (due ? '<div class="muted small">لو الرغبة شديدة، استنى 10 دقايق معانا</div>' : nextS ? '<div class="muted small">السيجارة الجاية بعد</div><div class="huge">' + inMin(nextS.t - t.nowM) + '</div>' : '<div class="muted small">مفيش مواعيد تانية النهارده</div><div class="huge">برافو</div>') +
+      '<button class="btn primary block" style="min-height:56px;font-size:1.1rem" data-a="craving">رغبة شديدة دلوقتي</button></div>';
+    h += '<div class="kv2"><div class="card"><span class="muted small">المتبقي النهارده</span><span class="big">' + left + '<span class="muted small"> من ' + day.allow + '</span></span><span class="muted small">اتشربت ' + smoked + (day.extras ? ' (' + day.extras + ' زيادة)' : '') + '</span></div>' +
+      '<div class="card"><span class="muted small">فلوس وفّرتها</span>' + (Number(S.profile.packPrice) ? '<span class="big">' + money(st.money) + '</span><span class="muted small">' + esc(cur) + '</span>' : '<span class="small">اكتب سعر العلبة في خطتك علشان نحسبها</span>') + '</div></div>';
     const dg = dangerHours(now);
     if (dg.length) h += '<div class="card"><h3>وقتك الصعب</h3><p class="small muted" style="margin-top:6px">سجلّك بيقول إن الرغبة بتزيد حوالين ' + dg.map(hh).join(' و ') + '. هنفكّرك قبلها بـ 10 دقايق. جهّز بديلك من دلوقتي.</p><button class="btn s" data-a="goAlt" style="margin-top:8px">شوف البدائل</button></div>';
     if (day.allow === 0) {
       h += '<div class="card alert"><h3>مرحلة الإقلاع الكامل</h3><p class="muted small" style="margin-top:6px">مفيش مواعيد سجاير النهارده. بقالك ' + dur(E.stats(S, now).sinceMs) + ' من آخر سيجارة.</p></div>';
     } else {
       let wi = 0; slots.forEach((q, k) => { if (Math.abs(q.t - t.nowM) < Math.abs(slots[wi].t - t.nowM)) wi = k; }); ui.wheelInit = wi; ui.wheelKey = t.key;
-      h += '<div class="card"><h3 style="margin-bottom:8px">مواعيد النهارده <span class="small muted">(اسحب فوق وتحت)</span></h3><div class="wheelbox"><div class="wheel" id="wheel" tabindex="0" role="list" aria-label="مواعيد النهارده"><div class="wpad"></div>' + slots.map(s => {
+      h += '<button class="btn block" data-a="sched" aria-expanded="' + !!ui.sched + '">' + (ui.sched ? '▲ اقفل' : '▼ اعرض') + ' مواعيد النهارده</button>';
+      if (ui.sched) h += '<div class="card"><h3 style="margin-bottom:8px">مواعيد النهارده <span class="small muted">(اسحب فوق وتحت)</span></h3><div class="wheelbox"><div class="wheel" id="wheel" tabindex="0" role="list" aria-label="مواعيد النهارده"><div class="wpad"></div>' + slots.map(s => {
         const isDue = s.state === 'pending' && t.nowM >= s.t - pre;
         return '<div class="slot ' + s.state + (isDue ? ' due' : '') + '"><div class="t">' + E.fmt(s.t) + '</div><div class="grow"><div class="small muted">نغمة ' + toneName(s.tone) + '</div></div>' +
           (s.state === 'pending' ? '<div class="slot-actions"><button class="btn s" data-a="slot" data-id="' + s.id + '" data-v="done">شربتها</button><button class="btn s ghost' + (t.nowM < s.t ? ' dim' : '') + '" data-a="slot" data-id="' + s.id + '" data-v="skipped">تخطّي</button></div>' : '<span class="chip ' + chipc[s.state] + '">' + label[s.state] + '</span>') + '</div>';
       }).join('') + '<div class="wpad"></div></div></div></div>';
     }
-    h += '<button class="btn primary block" style="min-height:56px;font-size:1.1rem" data-a="craving">رغبة شديدة دلوقتي</button>' +
-      '<button class="btn warn block" data-a="forced">شربت سيجارة غصب عني</button>';
+    h += '<button class="btn warn block" data-a="forced">شربت سيجارة غصب عني</button>';
     const needCheck = day.comfort == null && t.nowM >= t.geo.winEnd - 30;
     h += '<div class="card' + (needCheck ? ' alert' : '') + '"><div class="row between"><div><h3>' + (day.comfort == null ? 'كنت مرتاح في الخطة النهارده؟' : 'تقييمك لليوم: ' + ['', 'صعب جداً', 'صعب', 'عادي', 'مرتاح', 'مرتاح جداً'][day.comfort]) + '</h3><p class="small muted">تقييمك بيساعد الخطة الذكية تضبط نفسها.</p></div><button class="btn s" data-a="checkin">' + (day.comfort == null ? 'قيّم' : 'عدّل') + '</button></div></div>';
-    h += '<p class="small muted" style="text-align:center">' + DISCLAIMER.split('،')[0] + '. التنبيهات بتشتغل والتطبيق مفتوح في النسخة دي.</p></div>';
+    h += '<p class="small muted" style="text-align:center;background:var(--surface);border-radius:16px;padding:8px 12px">' + DISCLAIMER.split('،')[0] + '. التنبيهات بتشتغل والتطبيق مفتوح في النسخة دي.</p></div>';
     return h;
   }
 
@@ -949,7 +955,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
 
   /* ---------- الإعدادات ---------- */
   function settingsTab(now) {
-    if (!ui.inSettings) return topbar(now) + '<div class="stack"><button class="btn primary block" data-a="openSettings" data-v="1">⚙️ الإعدادات</button><p class="small muted">الإصدار 6</p><div class="card stack"><h3>تطبيقات أخرى من تصميمنا</h3><div class="row between"><b>صلاتي</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/salaty/">افتح</a></div><div class="row between"><b>صدى الذكر</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/sada-dhikr/">افتح</a></div></div></div>';
+    if (!ui.inSettings) return topbar(now) + '<div class="stack"><button class="btn primary block" data-a="openSettings" data-v="1">⚙️ الإعدادات</button><p class="small muted">الإصدار 7</p><div class="card stack"><h3>تطبيقات أخرى من تصميمنا</h3><div class="row between"><b>صلاتي</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/salaty/">افتح</a></div><div class="row between"><b>صدى الذكر</b><a class="btn" target="_blank" rel="noopener" href="https://ecofriend-apps.github.io/sada-dhikr/">افتح</a></div></div></div>';
     const pl = S.plan;
     const seg = [['plan', 'الخطة'], ['alerts', 'التنبيهات'], ['privacy', 'الخصوصية'], ['support', 'الداعم'], ['data', 'بياناتي']];
     let b = '';
@@ -1171,6 +1177,7 @@ if (typeof module !== 'undefined') module.exports = Engine;</script>
     testSound: () => { playTone('alert', true); },
     startWork: el => { audio(); const W = WORKOUTS.find(x => x.id === el.dataset.v); ui.work = { id: W.id, i: 0, end: Date.now() + W.steps[0][1] * 1000 }; beep(880); render(); },
     endWork: () => { ui.work = null; render(); },
+    sched: () => { ui.sched = !ui.sched; render(); },
     craving: () => { audio(); ui.craving = { end: Date.now() + 10 * 60000 }; render(); },
     cravingClose: () => { const now = new Date(); E.craving(S, today(now).key, false); logEv('c', now); ui.craving = null; save(); render(); },
     resisted: () => { const now = new Date(); E.craving(S, today(now).key, true); logEv('c', now); ui.craving = null; save(); render(); toast('برافو! +10 نقاط'); },
